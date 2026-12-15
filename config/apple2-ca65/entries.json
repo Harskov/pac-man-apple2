@@ -1,0 +1,276 @@
+{
+  "schema": 1,
+  "note": "addresses the trace cannot reach, each with the evidence that makes it code (inventory.py --add-entry)",
+  "entries": [
+    {
+      "addr": "0x4824",
+      "why": "code nothing in the program calls, after the jmp at $4821: it calls func_6F3C and func_4868 (which fills $0800-$0BFF with spaces), prints the 32 bytes of text at $4886, waits for the key B or C (RDKEY, cmp #$C2, cmp #$C4), stores bit 0 of it in $1D and jumps to func_48A6",
+      "at": "2026-12-15T22:57:48Z"
+    },
+    {
+      "addr": "0x4854",
+      "why": "code nothing in the program calls: lda $25, jsr $FC24 (the Monitor's VTABZ), jmp $485F, which is the instruction after func_485C's own jsr VTAB",
+      "at": "2026-12-15T22:57:49Z"
+    },
+    {
+      "addr": "0x5695",
+      "why": "code nothing in the program calls: it turns $55 into two decimal digits (the sed loop at $56C3, its own jsr target) and passes each to func_7159, which func_43D2, func_556E and func_70F5 also call",
+      "at": "2026-12-15T22:57:50Z"
+    },
+    {
+      "addr": "0x591B",
+      "why": "code nothing in the program calls: lda $592C,x, and ($12),y, ora $1E, sta ($12),y, rts; $592C holds seven masks, the complements of the seven at $5925 that func_5913 reads for its ora ($12),y",
+      "at": "2026-12-15T22:57:51Z"
+    },
+    {
+      "addr": "0x7CF0",
+      "why": "code only the uncalled routine at $858C calls (jsr $7CF0 at $866F, $8690, $86B1 and $86D2): lda #$9D, ldy #$7C, jmp func_7BBC, the form of func_7BDC, with the address of the tone list at $7C9D",
+      "at": "2026-12-15T22:57:47Z"
+    },
+    {
+      "addr": "0x858C",
+      "why": "code nothing in the program calls: $858C-$86E9 decodes to one routine ending in rts, and its calls go to routines the game uses elsewhere (func_6F46, func_6F2F, func_8180, func_8189, func_7D80, func_699E, func_86FC, func_8712), as those of the three routines func_8155 jumps to ($81AE, $83D0, $8486); func_8155 does not jump to this one",
+      "at": "2026-12-15T22:57:46Z"
+    },
+    {
+      "addr": "0x8E1E",
+      "why": "word $00 of the 48-word jump table at $8DBE: func_8C50 loads it ($8C7B lda $8DBE,x; $8C81 lda $8DBF,x) and stores it into the operand of its jsr at $8CA6; the index $00 is in the table at $8CBE (36 of its 256 bytes, first at $8CBE)",
+      "at": "2026-12-15T22:56:53Z"
+    },
+    {
+      "addr": "0x8E28",
+      "why": "word $01 of the 48-word jump table at $8DBE: func_8C50 loads it ($8C7B lda $8DBE,x; $8C81 lda $8DBF,x) and stores it into the operand of its jsr at $8CA6; the index $01 is in the table at $8CBE (36 of its 256 bytes, first at $8CC6)",
+      "at": "2026-12-15T22:56:54Z"
+    },
+    {
+      "addr": "0x8E32",
+      "why": "word $02 of the 48-word jump table at $8DBE: func_8C50 loads it ($8C7B lda $8DBE,x; $8C81 lda $8DBF,x) and stores it into the operand of its jsr at $8CA6; the index $02 is in the table at $8CBE (24 of its 256 bytes, first at $8CF6)",
+      "at": "2026-12-15T22:56:55Z"
+    },
+    {
+      "addr": "0x8E3C",
+      "why": "word $03 of the 48-word jump table at $8DBE: func_8C50 loads it ($8C7B lda $8DBE,x; $8C81 lda $8DBF,x) and stores it into the operand of its jsr at $8CA6; the index $03 is in the table at $8CBE (24 of its 256 bytes, first at $8D0A)",
+      "at": "2026-12-15T22:56:56Z"
+    },
+    {
+      "addr": "0x8E46",
+      "why": "word $04 of the 48-word jump table at $8DBE: func_8C50 loads it ($8C7B lda $8DBE,x; $8C81 lda $8DBF,x) and stores it into the operand of its jsr at $8CA6; the index $04 is in the table at $8CBE (4 of its 256 bytes, first at $8CC2)",
+      "at": "2026-12-15T22:56:57Z"
+    },
+    {
+      "addr": "0x8E6B",
+      "why": "word $05 of the 48-word jump table at $8DBE: func_8C50 loads it ($8C7B lda $8DBE,x; $8C81 lda $8DBF,x) and stores it into the operand of its jsr at $8CA6; the index $05 is in the table at $8CBE (4 of its 256 bytes, first at $8CCE)",
+      "at": "2026-12-15T22:56:58Z"
+    },
+    {
+      "addr": "0x8E90",
+      "why": "word $06 of the 48-word jump table at $8DBE: func_8C50 loads it ($8C7B lda $8DBE,x; $8C81 lda $8DBF,x) and stores it into the operand of its jsr at $8CA6; the index $06 is in the table at $8CBE (4 of its 256 bytes, first at $8CD6)",
+      "at": "2026-12-15T22:56:59Z"
+    },
+    {
+      "addr": "0x8EB3",
+      "why": "word $07 of the 48-word jump table at $8DBE: func_8C50 loads it ($8C7B lda $8DBE,x; $8C81 lda $8DBF,x) and stores it into the operand of its jsr at $8CA6; the index $07 is in the table at $8CBE (4 of its 256 bytes, first at $8CF2)",
+      "at": "2026-12-15T22:57:00Z"
+    },
+    {
+      "addr": "0x8ED6",
+      "why": "word $08 of the 48-word jump table at $8DBE: func_8C50 loads it ($8C7B lda $8DBE,x; $8C81 lda $8DBF,x) and stores it into the operand of its jsr at $8CA6; the index $08 is in the table at $8CBE (4 of its 256 bytes, first at $8CDA)",
+      "at": "2026-12-15T22:57:01Z"
+    },
+    {
+      "addr": "0x8F20",
+      "why": "word $09 of the 48-word jump table at $8DBE: func_8C50 loads it ($8C7B lda $8DBE,x; $8C81 lda $8DBF,x) and stores it into the operand of its jsr at $8CA6; the index $09 is in the table at $8CBE (3 of its 256 bytes, first at $8CEF)",
+      "at": "2026-12-15T22:57:02Z"
+    },
+    {
+      "addr": "0x8F6C",
+      "why": "word $0A of the 48-word jump table at $8DBE: func_8C50 loads it ($8C7B lda $8DBE,x; $8C81 lda $8DBF,x) and stores it into the operand of its jsr at $8CA6; the index $0A is in the table at $8CBE (3 of its 256 bytes, first at $8CDE)",
+      "at": "2026-12-15T22:57:03Z"
+    },
+    {
+      "addr": "0x8F95",
+      "why": "word $0B of the 48-word jump table at $8DBE: func_8C50 loads it ($8C7B lda $8DBE,x; $8C81 lda $8DBF,x) and stores it into the operand of its jsr at $8CA6; the index $0B is in the table at $8CBE (4 of its 256 bytes, first at $8CEA)",
+      "at": "2026-12-15T22:57:04Z"
+    },
+    {
+      "addr": "0x8FBE",
+      "why": "word $0C of the 48-word jump table at $8DBE: func_8C50 loads it ($8C7B lda $8DBE,x; $8C81 lda $8DBF,x) and stores it into the operand of its jsr at $8CA6; the index $0C is in the table at $8CBE (4 of its 256 bytes, first at $8CE2)",
+      "at": "2026-12-15T22:57:06Z"
+    },
+    {
+      "addr": "0x8FED",
+      "why": "word $0D of the 48-word jump table at $8DBE: func_8C50 loads it ($8C7B lda $8DBE,x; $8C81 lda $8DBF,x) and stores it into the operand of its jsr at $8CA6; the index $0D is in the table at $8CBE (3 of its 256 bytes, first at $8CE6)",
+      "at": "2026-12-15T22:57:07Z"
+    },
+    {
+      "addr": "0x901A",
+      "why": "word $0E of the 48-word jump table at $8DBE: func_8C50 loads it ($8C7B lda $8DBE,x; $8C81 lda $8DBF,x) and stores it into the operand of its jsr at $8CA6; the index $0E is in the table at $8CBE (4 of its 256 bytes, first at $8CFA)",
+      "at": "2026-12-15T22:57:08Z"
+    },
+    {
+      "addr": "0x903B",
+      "why": "word $0F of the 48-word jump table at $8DBE: func_8C50 loads it ($8C7B lda $8DBE,x; $8C81 lda $8DBF,x) and stores it into the operand of its jsr at $8CA6; the index $0F is in the table at $8CBE (3 of its 256 bytes, first at $8D0E)",
+      "at": "2026-12-15T22:57:09Z"
+    },
+    {
+      "addr": "0x905E",
+      "why": "word $10 of the 48-word jump table at $8DBE: func_8C50 loads it ($8C7B lda $8DBE,x; $8C81 lda $8DBF,x) and stores it into the operand of its jsr at $8CA6; the index $10 is in the table at $8CBE (4 of its 256 bytes, first at $8D1A)",
+      "at": "2026-12-15T22:57:10Z"
+    },
+    {
+      "addr": "0x905F",
+      "why": "word $11 of the 48-word jump table at $8DBE: func_8C50 loads it ($8C7B lda $8DBE,x; $8C81 lda $8DBF,x) and stores it into the operand of its jsr at $8CA6; the index $11 is in the table at $8CBE (4 of its 256 bytes, first at $8D1E)",
+      "at": "2026-12-15T22:57:11Z"
+    },
+    {
+      "addr": "0x9073",
+      "why": "word $12 of the 48-word jump table at $8DBE: func_8C50 loads it ($8C7B lda $8DBE,x; $8C81 lda $8DBF,x) and stores it into the operand of its jsr at $8CA6; the index $12 is in the table at $8CBE (3 of its 256 bytes, first at $8D26)",
+      "at": "2026-12-15T22:57:12Z"
+    },
+    {
+      "addr": "0x90B7",
+      "why": "word $13 of the 48-word jump table at $8DBE: func_8C50 loads it ($8C7B lda $8DBE,x; $8C81 lda $8DBF,x) and stores it into the operand of its jsr at $8CA6; the index $13 is in the table at $8CBE (4 of its 256 bytes, first at $8D32)",
+      "at": "2026-12-15T22:57:13Z"
+    },
+    {
+      "addr": "0x90CF",
+      "why": "word $14 of the 48-word jump table at $8DBE: func_8C50 loads it ($8C7B lda $8DBE,x; $8C81 lda $8DBF,x) and stores it into the operand of its jsr at $8CA6; the index $14 is in the table at $8CBE (4 of its 256 bytes, first at $8D2A)",
+      "at": "2026-12-15T22:57:14Z"
+    },
+    {
+      "addr": "0x90F0",
+      "why": "word $15 of the 48-word jump table at $8DBE: func_8C50 loads it ($8C7B lda $8DBE,x; $8C81 lda $8DBF,x) and stores it into the operand of its jsr at $8CA6; the index $15 is in the table at $8CBE (4 of its 256 bytes, first at $8D2E)",
+      "at": "2026-12-15T22:57:15Z"
+    },
+    {
+      "addr": "0x9111",
+      "why": "word $16 of the 48-word jump table at $8DBE: func_8C50 loads it ($8C7B lda $8DBE,x; $8C81 lda $8DBF,x) and stores it into the operand of its jsr at $8CA6; the index $16 is in the table at $8CBE (3 of its 256 bytes, first at $8D36)",
+      "at": "2026-12-15T22:57:16Z"
+    },
+    {
+      "addr": "0x9136",
+      "why": "word $17 of the 48-word jump table at $8DBE: func_8C50 loads it ($8C7B lda $8DBE,x; $8C81 lda $8DBF,x) and stores it into the operand of its jsr at $8CA6; the index $17 is in the table at $8CBE (4 of its 256 bytes, first at $8D3A)",
+      "at": "2026-12-15T22:57:17Z"
+    },
+    {
+      "addr": "0x915D",
+      "why": "word $18 of the 48-word jump table at $8DBE: func_8C50 loads it ($8C7B lda $8DBE,x; $8C81 lda $8DBF,x) and stores it into the operand of its jsr at $8CA6; the index $18 is in the table at $8CBE (3 of its 256 bytes, first at $8D42)",
+      "at": "2026-12-15T22:57:18Z"
+    },
+    {
+      "addr": "0x91C3",
+      "why": "word $19 of the 48-word jump table at $8DBE: func_8C50 loads it ($8C7B lda $8DBE,x; $8C81 lda $8DBF,x) and stores it into the operand of its jsr at $8CA6; the index $19 is in the table at $8CBE (4 of its 256 bytes, first at $8D56)",
+      "at": "2026-12-15T22:57:19Z"
+    },
+    {
+      "addr": "0x922B",
+      "why": "word $1A of the 48-word jump table at $8DBE: func_8C50 loads it ($8C7B lda $8DBE,x; $8C81 lda $8DBF,x) and stores it into the operand of its jsr at $8CA6; the index $1A is in the table at $8CBE (4 of its 256 bytes, first at $8D46)",
+      "at": "2026-12-15T22:57:20Z"
+    },
+    {
+      "addr": "0x9266",
+      "why": "word $1B of the 48-word jump table at $8DBE: func_8C50 loads it ($8C7B lda $8DBE,x; $8C81 lda $8DBF,x) and stores it into the operand of its jsr at $8CA6; the index $1B is in the table at $8CBE (3 of its 256 bytes, first at $8D52)",
+      "at": "2026-12-15T22:57:22Z"
+    },
+    {
+      "addr": "0x92A3",
+      "why": "word $1C of the 48-word jump table at $8DBE: func_8C50 loads it ($8C7B lda $8DBE,x; $8C81 lda $8DBF,x) and stores it into the operand of its jsr at $8CA6; the index $1C is in the table at $8CBE (4 of its 256 bytes, first at $8D66)",
+      "at": "2026-12-15T22:57:23Z"
+    },
+    {
+      "addr": "0x92F2",
+      "why": "word $1D of the 48-word jump table at $8DBE: func_8C50 loads it ($8C7B lda $8DBE,x; $8C81 lda $8DBF,x) and stores it into the operand of its jsr at $8CA6; the index $1D is in the table at $8CBE (4 of its 256 bytes, first at $8D7A)",
+      "at": "2026-12-15T22:57:24Z"
+    },
+    {
+      "addr": "0x933D",
+      "why": "word $1E of the 48-word jump table at $8DBE: func_8C50 loads it ($8C7B lda $8DBE,x; $8C81 lda $8DBF,x) and stores it into the operand of its jsr at $8CA6; the index $1E is in the table at $8CBE (4 of its 256 bytes, first at $8D6A)",
+      "at": "2026-12-15T22:57:26Z"
+    },
+    {
+      "addr": "0x936A",
+      "why": "word $1F of the 48-word jump table at $8DBE: func_8C50 loads it ($8C7B lda $8DBE,x; $8C81 lda $8DBF,x) and stores it into the operand of its jsr at $8CA6; the index $1F is in the table at $8CBE (4 of its 256 bytes, first at $8D76)",
+      "at": "2026-12-15T22:57:27Z"
+    },
+    {
+      "addr": "0x9399",
+      "why": "word $20 of the 48-word jump table at $8DBE: func_8C50 loads it ($8C7B lda $8DBE,x; $8C81 lda $8DBF,x) and stores it into the operand of its jsr at $8CA6; the index $20 is in the table at $8CBE (3 of its 256 bytes, first at $8D6E)",
+      "at": "2026-12-15T22:57:28Z"
+    },
+    {
+      "addr": "0x93DE",
+      "why": "word $21 of the 48-word jump table at $8DBE: func_8C50 loads it ($8C7B lda $8DBE,x; $8C81 lda $8DBF,x) and stores it into the operand of its jsr at $8CA6; the index $21 is in the table at $8CBE (4 of its 256 bytes, first at $8D72)",
+      "at": "2026-12-15T22:57:29Z"
+    },
+    {
+      "addr": "0x941D",
+      "why": "word $22 of the 48-word jump table at $8DBE: func_8C50 loads it ($8C7B lda $8DBE,x; $8C81 lda $8DBF,x) and stores it into the operand of its jsr at $8CA6; the index $22 is in the table at $8CBE (4 of its 256 bytes, first at $8D8A)",
+      "at": "2026-12-15T22:57:30Z"
+    },
+    {
+      "addr": "0x9458",
+      "why": "word $23 of the 48-word jump table at $8DBE: func_8C50 loads it ($8C7B lda $8DBE,x; $8C81 lda $8DBF,x) and stores it into the operand of its jsr at $8CA6; the index $23 is in the table at $8CBE (4 of its 256 bytes, first at $8DA6)",
+      "at": "2026-12-15T22:57:31Z"
+    },
+    {
+      "addr": "0x9493",
+      "why": "word $24 of the 48-word jump table at $8DBE: func_8C50 loads it ($8C7B lda $8DBE,x; $8C81 lda $8DBF,x) and stores it into the operand of its jsr at $8CA6; the index $24 is in the table at $8CBE (4 of its 256 bytes, first at $8DB2)",
+      "at": "2026-12-15T22:57:32Z"
+    },
+    {
+      "addr": "0x94C6",
+      "why": "word $25 of the 48-word jump table at $8DBE: func_8C50 loads it ($8C7B lda $8DBE,x; $8C81 lda $8DBF,x) and stores it into the operand of its jsr at $8CA6; the index $25 is in the table at $8CBE (3 of its 256 bytes, first at $8DB6)",
+      "at": "2026-12-15T22:57:33Z"
+    },
+    {
+      "addr": "0x94F7",
+      "why": "word $26 of the 48-word jump table at $8DBE: func_8C50 loads it ($8C7B lda $8DBE,x; $8C81 lda $8DBF,x) and stores it into the operand of its jsr at $8CA6; the index $26 is in the table at $8CBE (1 of its 256 bytes, first at $8CEE)",
+      "at": "2026-12-15T22:57:34Z"
+    },
+    {
+      "addr": "0x951F",
+      "why": "word $2D of the 48-word jump table at $8DBE: func_8C50 loads it ($8C7B lda $8DBE,x; $8C81 lda $8DBF,x) and stores it into the operand of its jsr at $8CA6; the index $2D is in the table at $8CBE (1 of its 256 bytes, first at $8CE9)",
+      "at": "2026-12-15T22:57:42Z"
+    },
+    {
+      "addr": "0x954A",
+      "why": "word $2E of the 48-word jump table at $8DBE: func_8C50 loads it ($8C7B lda $8DBE,x; $8C81 lda $8DBF,x) and stores it into the operand of its jsr at $8CA6; the index $2E is in the table at $8CBE (1 of its 256 bytes, first at $8D11)",
+      "at": "2026-12-15T22:57:43Z"
+    },
+    {
+      "addr": "0x956B",
+      "why": "word $2F of the 48-word jump table at $8DBE: func_8C50 loads it ($8C7B lda $8DBE,x; $8C81 lda $8DBF,x) and stores it into the operand of its jsr at $8CA6; the index $2F is in the table at $8CBE (1 of its 256 bytes, first at $8D39)",
+      "at": "2026-12-15T22:57:45Z"
+    },
+    {
+      "addr": "0x9590",
+      "why": "word $2C of the 48-word jump table at $8DBE: func_8C50 loads it ($8C7B lda $8DBE,x; $8C81 lda $8DBF,x) and stores it into the operand of its jsr at $8CA6; the index $2C is in the table at $8CBE (1 of its 256 bytes, first at $8D44)",
+      "at": "2026-12-15T22:57:41Z"
+    },
+    {
+      "addr": "0x95EA",
+      "why": "word $27 of the 48-word jump table at $8DBE: func_8C50 loads it ($8C7B lda $8DBE,x; $8C81 lda $8DBF,x) and stores it into the operand of its jsr at $8CA6; the index $27 is in the table at $8CBE (1 of its 256 bytes, first at $8D53)",
+      "at": "2026-12-15T22:57:36Z"
+    },
+    {
+      "addr": "0x9627",
+      "why": "word $2B of the 48-word jump table at $8DBE: func_8C50 loads it ($8C7B lda $8DBE,x; $8C81 lda $8DBF,x) and stores it into the operand of its jsr at $8CA6; the index $2B is in the table at $8CBE (1 of its 256 bytes, first at $8D70)",
+      "at": "2026-12-15T22:57:40Z"
+    },
+    {
+      "addr": "0x966C",
+      "why": "word $2A of the 48-word jump table at $8DBE: func_8C50 loads it ($8C7B lda $8DBE,x; $8C81 lda $8DBF,x) and stores it into the operand of its jsr at $8CA6; the index $2A is in the table at $8CBE (1 of its 256 bytes, first at $8DB8)",
+      "at": "2026-12-15T22:57:39Z"
+    },
+    {
+      "addr": "0x969D",
+      "why": "word $29 of the 48-word jump table at $8DBE: func_8C50 loads it ($8C7B lda $8DBE,x; $8C81 lda $8DBF,x) and stores it into the operand of its jsr at $8CA6; the index $29 is in the table at $8CBE (1 of its 256 bytes, first at $8CDF)",
+      "at": "2026-12-15T22:57:38Z"
+    },
+    {
+      "addr": "0x96C0",
+      "why": "word $28 of the 48-word jump table at $8DBE: func_8C50 loads it ($8C7B lda $8DBE,x; $8C81 lda $8DBF,x) and stores it into the operand of its jsr at $8CA6; the index $28 is in the table at $8CBE (1 of its 256 bytes, first at $8D27)",
+      "at": "2026-12-15T22:57:37Z"
+    }
+  ]
+}

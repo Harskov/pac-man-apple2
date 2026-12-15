@@ -215,36 +215,32 @@
       "unit": "code_4821",
       "file": "src/code_4821.s",
       "start": 18465,
-      "end": 18468,
+      "end": 18566,
       "functions": [
         {
           "name": "func_4821",
           "addr": 18465,
           "size": 3
-        }
-      ]
-    },
-    {
-      "kind": "data",
-      "segment": 1,
-      "name": "D_4824",
-      "start": 18468,
-      "end": 18524,
-      "block": "bytes",
-      "file": "src/data/D_4824.s"
-    },
-    {
-      "kind": "code",
-      "segment": 1,
-      "unit": "code_485C",
-      "file": "src/code_485C.s",
-      "start": 18524,
-      "end": 18566,
-      "functions": [
+        },
+        {
+          "name": "func_4824",
+          "addr": 18468,
+          "size": 48
+        },
+        {
+          "name": "func_4854",
+          "addr": 18516,
+          "size": 8
+        },
         {
           "name": "func_485C",
           "addr": 18524,
-          "size": 12
+          "size": 3
+        },
+        {
+          "name": "func_485F",
+          "addr": 18527,
+          "size": 9
         },
         {
           "name": "func_4868",
@@ -468,7 +464,7 @@
       "unit": "code_5659",
       "file": "src/code_5659.s",
       "start": 22105,
-      "end": 22165,
+      "end": 22323,
       "functions": [
         {
           "name": "func_5659",
@@ -479,26 +475,17 @@
           "name": "func_5692",
           "addr": 22162,
           "size": 3
-        }
-      ]
-    },
-    {
-      "kind": "data",
-      "segment": 1,
-      "name": "D_5695",
-      "start": 22165,
-      "end": 22223,
-      "block": "bytes",
-      "file": "src/data/D_5695.s"
-    },
-    {
-      "kind": "code",
-      "segment": 1,
-      "unit": "code_56CF",
-      "file": "src/code_56CF.s",
-      "start": 22223,
-      "end": 22323,
-      "functions": [
+        },
+        {
+          "name": "func_5695",
+          "addr": 22165,
+          "size": 46
+        },
+        {
+          "name": "func_56C3",
+          "addr": 22211,
+          "size": 12
+        },
         {
           "name": "func_56CF",
           "addr": 22223,
@@ -604,32 +591,18 @@
       "unit": "code_5913",
       "file": "src/code_5913.s",
       "start": 22803,
-      "end": 22811,
+      "end": 22872,
       "functions": [
         {
           "name": "func_5913",
           "addr": 22803,
           "size": 8
-        }
-      ]
-    },
-    {
-      "kind": "data",
-      "segment": 1,
-      "name": "D_591B",
-      "start": 22811,
-      "end": 22835,
-      "block": "bytes",
-      "file": "src/data/D_591B.s"
-    },
-    {
-      "kind": "code",
-      "segment": 1,
-      "unit": "code_5933",
-      "file": "src/code_5933.s",
-      "start": 22835,
-      "end": 22872,
-      "functions": [
+        },
+        {
+          "name": "func_591B",
+          "addr": 22811,
+          "size": 24
+        },
         {
           "name": "func_5933",
           "addr": 22835,
@@ -1339,18 +1312,23 @@
       "segment": 1,
       "name": "D_7C8F",
       "start": 31887,
-      "end": 31991,
+      "end": 31984,
       "block": "bytes",
       "file": "src/data/D_7C8F.s"
     },
     {
       "kind": "code",
       "segment": 1,
-      "unit": "code_7CF7",
-      "file": "src/code_7CF7.s",
-      "start": 31991,
+      "unit": "code_7CF0",
+      "file": "src/code_7CF0.s",
+      "start": 31984,
       "end": 32063,
       "functions": [
+        {
+          "name": "func_7CF0",
+          "addr": 31984,
+          "size": 7
+        },
         {
           "name": "func_7CF7",
           "addr": 31991,
@@ -1525,7 +1503,12 @@
         {
           "name": "func_8155",
           "addr": 33109,
-          "size": 43
+          "size": 30
+        },
+        {
+          "name": "func_8173",
+          "addr": 33139,
+          "size": 13
         },
         {
           "name": "func_8180",
@@ -1588,18 +1571,23 @@
       "segment": 1,
       "name": "D_854A",
       "start": 34122,
-      "end": 34538,
+      "end": 34188,
       "block": "bytes",
       "file": "src/data/D_854A.s"
     },
     {
       "kind": "code",
       "segment": 1,
-      "unit": "code_86EA",
-      "file": "src/code_86EA.s",
-      "start": 34538,
+      "unit": "code_858C",
+      "file": "src/code_858C.s",
+      "start": 34188,
       "end": 34595,
       "functions": [
+        {
+          "name": "func_858C",
+          "addr": 34188,
+          "size": 350
+        },
         {
           "name": "func_86EA",
           "addr": 34538,
@@ -1739,9 +1727,313 @@
       "segment": 1,
       "name": "D_8CB4",
       "start": 36020,
-      "end": 43520,
+      "end": 36382,
       "block": "bytes",
       "file": "src/data/D_8CB4.s"
+    },
+    {
+      "kind": "code",
+      "segment": 1,
+      "unit": "code_8E1E",
+      "file": "src/code_8E1E.s",
+      "start": 36382,
+      "end": 38632,
+      "functions": [
+        {
+          "name": "func_8E1E",
+          "addr": 36382,
+          "size": 10
+        },
+        {
+          "name": "func_8E28",
+          "addr": 36392,
+          "size": 10
+        },
+        {
+          "name": "func_8E32",
+          "addr": 36402,
+          "size": 10
+        },
+        {
+          "name": "func_8E3C",
+          "addr": 36412,
+          "size": 10
+        },
+        {
+          "name": "func_8E46",
+          "addr": 36422,
+          "size": 37
+        },
+        {
+          "name": "func_8E6B",
+          "addr": 36459,
+          "size": 37
+        },
+        {
+          "name": "func_8E90",
+          "addr": 36496,
+          "size": 35
+        },
+        {
+          "name": "func_8EB3",
+          "addr": 36531,
+          "size": 35
+        },
+        {
+          "name": "func_8ED6",
+          "addr": 36566,
+          "size": 74
+        },
+        {
+          "name": "func_8F20",
+          "addr": 36640,
+          "size": 76
+        },
+        {
+          "name": "func_8F6C",
+          "addr": 36716,
+          "size": 41
+        },
+        {
+          "name": "func_8F95",
+          "addr": 36757,
+          "size": 41
+        },
+        {
+          "name": "func_8FBE",
+          "addr": 36798,
+          "size": 47
+        },
+        {
+          "name": "func_8FED",
+          "addr": 36845,
+          "size": 45
+        },
+        {
+          "name": "func_901A",
+          "addr": 36890,
+          "size": 33
+        },
+        {
+          "name": "func_903B",
+          "addr": 36923,
+          "size": 35
+        },
+        {
+          "name": "func_905E",
+          "addr": 36958,
+          "size": 1
+        },
+        {
+          "name": "func_905F",
+          "addr": 36959,
+          "size": 20
+        },
+        {
+          "name": "func_9073",
+          "addr": 36979,
+          "size": 68
+        },
+        {
+          "name": "func_90B7",
+          "addr": 37047,
+          "size": 24
+        },
+        {
+          "name": "func_90CF",
+          "addr": 37071,
+          "size": 33
+        },
+        {
+          "name": "func_90F0",
+          "addr": 37104,
+          "size": 33
+        },
+        {
+          "name": "func_9111",
+          "addr": 37137,
+          "size": 37
+        },
+        {
+          "name": "func_9136",
+          "addr": 37174,
+          "size": 39
+        },
+        {
+          "name": "func_915D",
+          "addr": 37213,
+          "size": 8
+        },
+        {
+          "name": "func_9165",
+          "addr": 37221,
+          "size": 3
+        },
+        {
+          "name": "func_9168",
+          "addr": 37224,
+          "size": 16
+        },
+        {
+          "name": "func_9178",
+          "addr": 37240,
+          "size": 3
+        },
+        {
+          "name": "func_917B",
+          "addr": 37243,
+          "size": 3
+        },
+        {
+          "name": "func_917E",
+          "addr": 37246,
+          "size": 10
+        },
+        {
+          "name": "func_9188",
+          "addr": 37256,
+          "size": 3
+        },
+        {
+          "name": "func_918B",
+          "addr": 37259,
+          "size": 18
+        },
+        {
+          "name": "func_919D",
+          "addr": 37277,
+          "size": 6
+        },
+        {
+          "name": "func_91A3",
+          "addr": 37283,
+          "size": 32
+        },
+        {
+          "name": "func_91C3",
+          "addr": 37315,
+          "size": 104
+        },
+        {
+          "name": "func_922B",
+          "addr": 37419,
+          "size": 59
+        },
+        {
+          "name": "func_9266",
+          "addr": 37478,
+          "size": 61
+        },
+        {
+          "name": "func_92A3",
+          "addr": 37539,
+          "size": 79
+        },
+        {
+          "name": "func_92F2",
+          "addr": 37618,
+          "size": 75
+        },
+        {
+          "name": "func_933D",
+          "addr": 37693,
+          "size": 45
+        },
+        {
+          "name": "func_936A",
+          "addr": 37738,
+          "size": 47
+        },
+        {
+          "name": "func_9399",
+          "addr": 37785,
+          "size": 69
+        },
+        {
+          "name": "func_93DE",
+          "addr": 37854,
+          "size": 63
+        },
+        {
+          "name": "func_941D",
+          "addr": 37917,
+          "size": 59
+        },
+        {
+          "name": "func_9458",
+          "addr": 37976,
+          "size": 59
+        },
+        {
+          "name": "func_9493",
+          "addr": 38035,
+          "size": 51
+        },
+        {
+          "name": "func_94C6",
+          "addr": 38086,
+          "size": 49
+        },
+        {
+          "name": "func_94F7",
+          "addr": 38135,
+          "size": 40
+        },
+        {
+          "name": "func_951F",
+          "addr": 38175,
+          "size": 43
+        },
+        {
+          "name": "func_954A",
+          "addr": 38218,
+          "size": 33
+        },
+        {
+          "name": "func_956B",
+          "addr": 38251,
+          "size": 37
+        },
+        {
+          "name": "func_9590",
+          "addr": 38288,
+          "size": 90
+        },
+        {
+          "name": "func_95EA",
+          "addr": 38378,
+          "size": 61
+        },
+        {
+          "name": "func_9627",
+          "addr": 38439,
+          "size": 69
+        },
+        {
+          "name": "func_966C",
+          "addr": 38508,
+          "size": 49
+        },
+        {
+          "name": "func_969D",
+          "addr": 38557,
+          "size": 35
+        },
+        {
+          "name": "func_96C0",
+          "addr": 38592,
+          "size": 40
+        }
+      ]
+    },
+    {
+      "kind": "data",
+      "segment": 1,
+      "name": "D_96E8",
+      "start": 38632,
+      "end": 43520,
+      "block": "bytes",
+      "file": "src/data/D_96E8.s"
     }
   ]
 }

@@ -41,7 +41,8 @@ A soft switch acts on the access itself: a read and a write do the same.
 | Name | Address | What it does | Calls and jumps | Functions |
 |---|---|---|---|---|
 | VTAB | $FC22 | tab to row specified in CV | 1 | 1 |
-| RDKEY | $FD0C | read key from input device via $38-39 | 9 | 3 |
+| VTABZ | $FC24 | tab to row specified in Acc | 1 | 1 |
+| RDKEY | $FD0C | read key from input device via $38-39 | 10 | 4 |
 | GETLN1 | $FD6F | GETLN with no prompt char | 3 | 1 |
 | COUT1 | $FDF0 | print Acc to screen | 1 | 1 |
 | SETKBD | $FE89 | reset char input handler to ROM | 1 | 1 |

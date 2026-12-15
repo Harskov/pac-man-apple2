@@ -8,8 +8,8 @@
     "matched_code_percent": 0.0,
     "matched_functions": 0,
     "matched_functions_percent": 0.0,
-    "total_code": 8342,
-    "total_functions": 166
+    "total_code": 11087,
+    "total_functions": 232
    },
    "name": "unlabelled"
   }
@@ -21,9 +21,9 @@
   "matched_code_percent": 0.0,
   "matched_functions": 0,
   "matched_functions_percent": 0.0,
-  "total_code": 8342,
-  "total_functions": 166,
-  "total_units": 47
+  "total_code": 11087,
+  "total_functions": 232,
+  "total_units": 45
  },
  "units": [
   {
@@ -265,6 +265,31 @@
      "fuzzy_match_percent": 0.0,
      "name": "func_4821",
      "size": 3
+    },
+    {
+     "fuzzy_match_percent": 0.0,
+     "name": "func_485C",
+     "size": 3
+    },
+    {
+     "fuzzy_match_percent": 0.0,
+     "name": "func_4868",
+     "size": 30
+    },
+    {
+     "fuzzy_match_percent": 0.0,
+     "name": "func_4824",
+     "size": 48
+    },
+    {
+     "fuzzy_match_percent": 0.0,
+     "name": "func_4854",
+     "size": 8
+    },
+    {
+     "fuzzy_match_percent": 0.0,
+     "name": "func_485F",
+     "size": 9
     }
    ],
    "measures": {
@@ -274,8 +299,8 @@
     "matched_code_percent": 0.0,
     "matched_functions": 0,
     "matched_functions_percent": 0.0,
-    "total_code": 3,
-    "total_functions": 1,
+    "total_code": 101,
+    "total_functions": 6,
     "total_units": 1
    },
    "metadata": {
@@ -287,40 +312,6 @@
     "source_path": "src/code_4821.s"
    },
    "name": "code_4821"
-  },
-  {
-   "functions": [
-    {
-     "fuzzy_match_percent": 0.0,
-     "name": "func_485C",
-     "size": 12
-    },
-    {
-     "fuzzy_match_percent": 0.0,
-     "name": "func_4868",
-     "size": 30
-    }
-   ],
-   "measures": {
-    "complete_units": 0,
-    "fuzzy_match_percent": 0.0,
-    "matched_code": 0,
-    "matched_code_percent": 0.0,
-    "matched_functions": 0,
-    "matched_functions_percent": 0.0,
-    "total_code": 42,
-    "total_functions": 2,
-    "total_units": 1
-   },
-   "metadata": {
-    "complete": false,
-    "module_name": "code_485C",
-    "progress_categories": [
-     "unlabelled"
-    ],
-    "source_path": "src/code_485C.s"
-   },
-   "name": "code_485C"
   },
   {
    "functions": [
@@ -558,31 +549,7 @@
      "fuzzy_match_percent": 0.0,
      "name": "func_5692",
      "size": 3
-    }
-   ],
-   "measures": {
-    "complete_units": 0,
-    "fuzzy_match_percent": 0.0,
-    "matched_code": 0,
-    "matched_code_percent": 0.0,
-    "matched_functions": 0,
-    "matched_functions_percent": 0.0,
-    "total_code": 60,
-    "total_functions": 2,
-    "total_units": 1
-   },
-   "metadata": {
-    "complete": false,
-    "module_name": "code_5659",
-    "progress_categories": [
-     "unlabelled"
-    ],
-    "source_path": "src/code_5659.s"
-   },
-   "name": "code_5659"
-  },
-  {
-   "functions": [
+    },
     {
      "fuzzy_match_percent": 0.0,
      "name": "func_56CF",
@@ -597,6 +564,16 @@
      "fuzzy_match_percent": 0.0,
      "name": "func_570C",
      "size": 39
+    },
+    {
+     "fuzzy_match_percent": 0.0,
+     "name": "func_5695",
+     "size": 46
+    },
+    {
+     "fuzzy_match_percent": 0.0,
+     "name": "func_56C3",
+     "size": 12
     }
    ],
    "measures": {
@@ -606,19 +583,19 @@
     "matched_code_percent": 0.0,
     "matched_functions": 0,
     "matched_functions_percent": 0.0,
-    "total_code": 100,
-    "total_functions": 3,
+    "total_code": 218,
+    "total_functions": 7,
     "total_units": 1
    },
    "metadata": {
     "complete": false,
-    "module_name": "code_56CF",
+    "module_name": "code_5659",
     "progress_categories": [
      "unlabelled"
     ],
-    "source_path": "src/code_56CF.s"
+    "source_path": "src/code_5659.s"
    },
-   "name": "code_56CF"
+   "name": "code_5659"
   },
   {
    "functions": [
@@ -709,6 +686,16 @@
      "fuzzy_match_percent": 0.0,
      "name": "func_5913",
      "size": 8
+    },
+    {
+     "fuzzy_match_percent": 0.0,
+     "name": "func_5933",
+     "size": 37
+    },
+    {
+     "fuzzy_match_percent": 0.0,
+     "name": "func_591B",
+     "size": 24
     }
    ],
    "measures": {
@@ -718,8 +705,8 @@
     "matched_code_percent": 0.0,
     "matched_functions": 0,
     "matched_functions_percent": 0.0,
-    "total_code": 8,
-    "total_functions": 1,
+    "total_code": 69,
+    "total_functions": 3,
     "total_units": 1
    },
    "metadata": {
@@ -731,35 +718,6 @@
     "source_path": "src/code_5913.s"
    },
    "name": "code_5913"
-  },
-  {
-   "functions": [
-    {
-     "fuzzy_match_percent": 0.0,
-     "name": "func_5933",
-     "size": 37
-    }
-   ],
-   "measures": {
-    "complete_units": 0,
-    "fuzzy_match_percent": 0.0,
-    "matched_code": 0,
-    "matched_code_percent": 0.0,
-    "matched_functions": 0,
-    "matched_functions_percent": 0.0,
-    "total_code": 37,
-    "total_functions": 1,
-    "total_units": 1
-   },
-   "metadata": {
-    "complete": false,
-    "module_name": "code_5933",
-    "progress_categories": [
-     "unlabelled"
-    ],
-    "source_path": "src/code_5933.s"
-   },
-   "name": "code_5933"
   },
   {
    "functions": [
@@ -1550,6 +1508,11 @@
      "fuzzy_match_percent": 0.0,
      "name": "func_7D38",
      "size": 7
+    },
+    {
+     "fuzzy_match_percent": 0.0,
+     "name": "func_7CF0",
+     "size": 7
     }
    ],
    "measures": {
@@ -1559,19 +1522,19 @@
     "matched_code_percent": 0.0,
     "matched_functions": 0,
     "matched_functions_percent": 0.0,
-    "total_code": 72,
-    "total_functions": 3,
+    "total_code": 79,
+    "total_functions": 4,
     "total_units": 1
    },
    "metadata": {
     "complete": false,
-    "module_name": "code_7CF7",
+    "module_name": "code_7CF0",
     "progress_categories": [
      "unlabelled"
     ],
-    "source_path": "src/code_7CF7.s"
+    "source_path": "src/code_7CF0.s"
    },
-   "name": "code_7CF7"
+   "name": "code_7CF0"
   },
   {
    "functions": [
@@ -1730,7 +1693,7 @@
     {
      "fuzzy_match_percent": 0.0,
      "name": "func_8155",
-     "size": 43
+     "size": 30
     },
     {
      "fuzzy_match_percent": 0.0,
@@ -1756,6 +1719,11 @@
      "fuzzy_match_percent": 0.0,
      "name": "func_82B1",
      "size": 39
+    },
+    {
+     "fuzzy_match_percent": 0.0,
+     "name": "func_8173",
+     "size": 13
     }
    ],
    "measures": {
@@ -1766,7 +1734,7 @@
     "matched_functions": 0,
     "matched_functions_percent": 0.0,
     "total_code": 387,
-    "total_functions": 6,
+    "total_functions": 7,
     "total_units": 1
    },
    "metadata": {
@@ -1829,6 +1797,11 @@
      "fuzzy_match_percent": 0.0,
      "name": "func_8712",
      "size": 17
+    },
+    {
+     "fuzzy_match_percent": 0.0,
+     "name": "func_858C",
+     "size": 350
     }
    ],
    "measures": {
@@ -1838,19 +1811,19 @@
     "matched_code_percent": 0.0,
     "matched_functions": 0,
     "matched_functions_percent": 0.0,
-    "total_code": 57,
-    "total_functions": 3,
+    "total_code": 407,
+    "total_functions": 4,
     "total_units": 1
    },
    "metadata": {
     "complete": false,
-    "module_name": "code_86EA",
+    "module_name": "code_858C",
     "progress_categories": [
      "unlabelled"
     ],
-    "source_path": "src/code_86EA.s"
+    "source_path": "src/code_858C.s"
    },
-   "name": "code_86EA"
+   "name": "code_858C"
   },
   {
    "functions": [
@@ -1983,6 +1956,315 @@
     "source_path": "src/code_8B9D.s"
    },
    "name": "code_8B9D"
+  },
+  {
+   "functions": [
+    {
+     "fuzzy_match_percent": 0.0,
+     "name": "func_8E1E",
+     "size": 10
+    },
+    {
+     "fuzzy_match_percent": 0.0,
+     "name": "func_8E28",
+     "size": 10
+    },
+    {
+     "fuzzy_match_percent": 0.0,
+     "name": "func_8E32",
+     "size": 10
+    },
+    {
+     "fuzzy_match_percent": 0.0,
+     "name": "func_8E3C",
+     "size": 10
+    },
+    {
+     "fuzzy_match_percent": 0.0,
+     "name": "func_8E46",
+     "size": 37
+    },
+    {
+     "fuzzy_match_percent": 0.0,
+     "name": "func_8E6B",
+     "size": 37
+    },
+    {
+     "fuzzy_match_percent": 0.0,
+     "name": "func_8E90",
+     "size": 35
+    },
+    {
+     "fuzzy_match_percent": 0.0,
+     "name": "func_8EB3",
+     "size": 35
+    },
+    {
+     "fuzzy_match_percent": 0.0,
+     "name": "func_8ED6",
+     "size": 74
+    },
+    {
+     "fuzzy_match_percent": 0.0,
+     "name": "func_8F20",
+     "size": 76
+    },
+    {
+     "fuzzy_match_percent": 0.0,
+     "name": "func_8F6C",
+     "size": 41
+    },
+    {
+     "fuzzy_match_percent": 0.0,
+     "name": "func_8F95",
+     "size": 41
+    },
+    {
+     "fuzzy_match_percent": 0.0,
+     "name": "func_8FBE",
+     "size": 47
+    },
+    {
+     "fuzzy_match_percent": 0.0,
+     "name": "func_8FED",
+     "size": 45
+    },
+    {
+     "fuzzy_match_percent": 0.0,
+     "name": "func_901A",
+     "size": 33
+    },
+    {
+     "fuzzy_match_percent": 0.0,
+     "name": "func_903B",
+     "size": 35
+    },
+    {
+     "fuzzy_match_percent": 0.0,
+     "name": "func_905E",
+     "size": 1
+    },
+    {
+     "fuzzy_match_percent": 0.0,
+     "name": "func_9073",
+     "size": 68
+    },
+    {
+     "fuzzy_match_percent": 0.0,
+     "name": "func_905F",
+     "size": 20
+    },
+    {
+     "fuzzy_match_percent": 0.0,
+     "name": "func_90B7",
+     "size": 24
+    },
+    {
+     "fuzzy_match_percent": 0.0,
+     "name": "func_90CF",
+     "size": 33
+    },
+    {
+     "fuzzy_match_percent": 0.0,
+     "name": "func_90F0",
+     "size": 33
+    },
+    {
+     "fuzzy_match_percent": 0.0,
+     "name": "func_9111",
+     "size": 37
+    },
+    {
+     "fuzzy_match_percent": 0.0,
+     "name": "func_9136",
+     "size": 39
+    },
+    {
+     "fuzzy_match_percent": 0.0,
+     "name": "func_915D",
+     "size": 8
+    },
+    {
+     "fuzzy_match_percent": 0.0,
+     "name": "func_9165",
+     "size": 3
+    },
+    {
+     "fuzzy_match_percent": 0.0,
+     "name": "func_9168",
+     "size": 16
+    },
+    {
+     "fuzzy_match_percent": 0.0,
+     "name": "func_9178",
+     "size": 3
+    },
+    {
+     "fuzzy_match_percent": 0.0,
+     "name": "func_917B",
+     "size": 3
+    },
+    {
+     "fuzzy_match_percent": 0.0,
+     "name": "func_917E",
+     "size": 10
+    },
+    {
+     "fuzzy_match_percent": 0.0,
+     "name": "func_9188",
+     "size": 3
+    },
+    {
+     "fuzzy_match_percent": 0.0,
+     "name": "func_918B",
+     "size": 18
+    },
+    {
+     "fuzzy_match_percent": 0.0,
+     "name": "func_919D",
+     "size": 6
+    },
+    {
+     "fuzzy_match_percent": 0.0,
+     "name": "func_91A3",
+     "size": 32
+    },
+    {
+     "fuzzy_match_percent": 0.0,
+     "name": "func_91C3",
+     "size": 104
+    },
+    {
+     "fuzzy_match_percent": 0.0,
+     "name": "func_922B",
+     "size": 59
+    },
+    {
+     "fuzzy_match_percent": 0.0,
+     "name": "func_9266",
+     "size": 61
+    },
+    {
+     "fuzzy_match_percent": 0.0,
+     "name": "func_92A3",
+     "size": 79
+    },
+    {
+     "fuzzy_match_percent": 0.0,
+     "name": "func_92F2",
+     "size": 75
+    },
+    {
+     "fuzzy_match_percent": 0.0,
+     "name": "func_933D",
+     "size": 45
+    },
+    {
+     "fuzzy_match_percent": 0.0,
+     "name": "func_936A",
+     "size": 47
+    },
+    {
+     "fuzzy_match_percent": 0.0,
+     "name": "func_9399",
+     "size": 69
+    },
+    {
+     "fuzzy_match_percent": 0.0,
+     "name": "func_93DE",
+     "size": 63
+    },
+    {
+     "fuzzy_match_percent": 0.0,
+     "name": "func_941D",
+     "size": 59
+    },
+    {
+     "fuzzy_match_percent": 0.0,
+     "name": "func_9458",
+     "size": 59
+    },
+    {
+     "fuzzy_match_percent": 0.0,
+     "name": "func_9493",
+     "size": 51
+    },
+    {
+     "fuzzy_match_percent": 0.0,
+     "name": "func_94C6",
+     "size": 49
+    },
+    {
+     "fuzzy_match_percent": 0.0,
+     "name": "func_94F7",
+     "size": 40
+    },
+    {
+     "fuzzy_match_percent": 0.0,
+     "name": "func_95EA",
+     "size": 61
+    },
+    {
+     "fuzzy_match_percent": 0.0,
+     "name": "func_96C0",
+     "size": 40
+    },
+    {
+     "fuzzy_match_percent": 0.0,
+     "name": "func_969D",
+     "size": 35
+    },
+    {
+     "fuzzy_match_percent": 0.0,
+     "name": "func_966C",
+     "size": 49
+    },
+    {
+     "fuzzy_match_percent": 0.0,
+     "name": "func_9627",
+     "size": 69
+    },
+    {
+     "fuzzy_match_percent": 0.0,
+     "name": "func_9590",
+     "size": 90
+    },
+    {
+     "fuzzy_match_percent": 0.0,
+     "name": "func_951F",
+     "size": 43
+    },
+    {
+     "fuzzy_match_percent": 0.0,
+     "name": "func_954A",
+     "size": 33
+    },
+    {
+     "fuzzy_match_percent": 0.0,
+     "name": "func_956B",
+     "size": 37
+    }
+   ],
+   "measures": {
+    "complete_units": 0,
+    "fuzzy_match_percent": 0.0,
+    "matched_code": 0,
+    "matched_code_percent": 0.0,
+    "matched_functions": 0,
+    "matched_functions_percent": 0.0,
+    "total_code": 2250,
+    "total_functions": 57,
+    "total_units": 1
+   },
+   "metadata": {
+    "complete": false,
+    "module_name": "code_8E1E",
+    "progress_categories": [
+     "unlabelled"
+    ],
+    "source_path": "src/code_8E1E.s"
+   },
+   "name": "code_8E1E"
   }
  ],
  "version": 2
