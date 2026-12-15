@@ -1,1 +1,1 @@
-; @reference func_492F
+; @reference NormalOrCustomizedKeyboard

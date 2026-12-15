@@ -52,9 +52,9 @@ A soft switch acts on the access itself: a read and a write do the same.
 
 | Vector | Handler |
 |---|---|
-| SOFTEVEC | func_43D2 |
-| NMIVEC | func_43D2 |
-| IRQADDR | func_43D2 |
+| SOFTEVEC | ResetHandler |
+| NMIVEC | ResetHandler |
+| IRQADDR | ResetHandler |
 
 ## Zero page the Monitor's routines use
 

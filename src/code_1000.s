@@ -1,1 +1,1 @@
-; @reference func_1000
+; @reference RelocateProgram

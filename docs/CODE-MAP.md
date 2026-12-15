@@ -6,19 +6,19 @@ function's branch target; a data block is bytes no path of the trace reached.
 
 | Address | Name | Kind | Size (bytes) | File |
 |---|---|---|---|---|
-| $1000 | func_1000 | function | 39 | src/code_1000.s |
-| $4027 | func_4027 | function | 61 | src/code_4027.s |
+| $1000 | RelocateProgram | function | 39 | src/code_1000.s |
+| $4027 | MainProgramStart | function | 61 | src/code_4027.s |
 | $4064 | D_4064 | data (bytes) | 224 | — |
 | $4144 | func_4144 | function | 3 | src/code_4144.s |
-| $4147 | func_4147 | function | 149 | src/code_4144.s |
+| $4147 | RankOrCartoonNumber | function | 149 | src/code_4144.s |
 | $41DC | D_41DC | data (text) | 59 | — |
-| $4217 | func_4217 | function | 101 | src/code_4217.s |
+| $4217 | HowManyPlayers | function | 101 | src/code_4217.s |
 | $427C | D_427C | data (text) | 84 | — |
 | $42D0 | func_42D0 | function | 70 | src/code_42D0.s |
 | $4316 | func_4316 | function | 34 | src/code_42D0.s |
 | $4338 | func_4338 | function | 23 | src/code_42D0.s |
 | $434F | D_434F | data (bytes) | 131 | — |
-| $43D2 | func_43D2 | function | 278 | src/code_43D2.s |
+| $43D2 | ResetHandler | function | 278 | src/code_43D2.s |
 | $44E8 | func_44E8 | function | 9 | src/code_43D2.s |
 | $44F1 | func_44F1 | function | 25 | src/code_43D2.s |
 | $450A | D_450A | data (bytes) | 370 | — |
@@ -26,7 +26,7 @@ function's branch target; a data block is bytes no path of the trace reached.
 | $4689 | func_4689 | function | 337 | src/code_467C.s |
 | $47DA | D_47DA | data (bytes) | 71 | — |
 | $4821 | func_4821 | function | 3 | src/code_4821.s |
-| $4824 | func_4824 | function | 48 | src/code_4821.s |
+| $4824 | BlackWhiteOrColor | function | 48 | src/code_4821.s |
 | $4854 | func_4854 | function | 8 | src/code_4821.s |
 | $485C | func_485C | function | 3 | src/code_4821.s |
 | $485F | func_485F | function | 9 | src/code_4821.s |
@@ -34,7 +34,7 @@ function's branch target; a data block is bytes no path of the trace reached.
 | $4886 | D_4886 | data (bytes) | 32 | — |
 | $48A6 | func_48A6 | function | 51 | src/code_48A6.s |
 | $48D9 | D_48D9 | data (bytes) | 86 | — |
-| $492F | func_492F | function | 210 | src/code_492F.s |
+| $492F | NormalOrCustomizedKeyboard | function | 210 | src/code_492F.s |
 | $4A01 | D_4A01 | data (text) | 105 | — |
 | $4A6A | func_4A6A | function | 16 | src/code_4A6A.s |
 | $4A7A | D_4A7A | data (bytes) | 2022 | — |

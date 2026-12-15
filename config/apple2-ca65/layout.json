@@ -29,7 +29,7 @@
       "end": 4135,
       "functions": [
         {
-          "name": "func_1000",
+          "name": "RelocateProgram",
           "addr": 4096,
           "size": 39
         }
@@ -44,7 +44,7 @@
       "end": 16484,
       "functions": [
         {
-          "name": "func_4027",
+          "name": "MainProgramStart",
           "addr": 16423,
           "size": 61
         }
@@ -73,7 +73,7 @@
           "size": 3
         },
         {
-          "name": "func_4147",
+          "name": "RankOrCartoonNumber",
           "addr": 16711,
           "size": 149
         }
@@ -97,7 +97,7 @@
       "end": 17020,
       "functions": [
         {
-          "name": "func_4217",
+          "name": "HowManyPlayers",
           "addr": 16919,
           "size": 101
         }
@@ -155,7 +155,7 @@
       "end": 17674,
       "functions": [
         {
-          "name": "func_43D2",
+          "name": "ResetHandler",
           "addr": 17362,
           "size": 278
         },
@@ -223,7 +223,7 @@
           "size": 3
         },
         {
-          "name": "func_4824",
+          "name": "BlackWhiteOrColor",
           "addr": 18468,
           "size": 48
         },
@@ -291,7 +291,7 @@
       "end": 18945,
       "functions": [
         {
-          "name": "func_492F",
+          "name": "NormalOrCustomizedKeyboard",
           "addr": 18735,
           "size": 210
         }
