@@ -1,0 +1,412 @@
+{
+  "schema": 1,
+  "at": "2026-12-15T23:08:01Z",
+  "assets": [
+    {
+      "name": "D_4064",
+      "addr": "$4064",
+      "size": 224,
+      "kind": "bytes",
+      "sha256": "1b71bb8dfa60d4ef1a2a264275a7e289311650ef5fe4e29ae4143691f27b86f8",
+      "source": false,
+      "path": "assets/D_4064.bin"
+    },
+    {
+      "name": "D_41DC",
+      "addr": "$41DC",
+      "size": 59,
+      "kind": "text",
+      "sha256": "3fa02771a0958fff9ccd8aa9a486cdfcf05134ec5295439dec90a1cbaec55008",
+      "source": false,
+      "path": "assets/D_41DC.bin"
+    },
+    {
+      "name": "D_427C",
+      "addr": "$427C",
+      "size": 84,
+      "kind": "text",
+      "sha256": "883547ccfc62406946e3228a5e8035dc2c205dbefd93d06d59f60257ee5227c1",
+      "source": false,
+      "path": "assets/D_427C.bin"
+    },
+    {
+      "name": "D_434F",
+      "addr": "$434F",
+      "size": 131,
+      "kind": "bytes",
+      "sha256": "e727b512abb5ab1ba77c7606efbde875e0d054e50573786e6c2cceabdc4fbd02",
+      "source": false,
+      "path": "assets/D_434F.bin"
+    },
+    {
+      "name": "D_450A",
+      "addr": "$450A",
+      "size": 370,
+      "kind": "bytes",
+      "sha256": "7953494a908ca81d4edb1763a2f69fdb28634df7e21e4aa007dc8787ae31bb99",
+      "source": false,
+      "path": "assets/D_450A.bin"
+    },
+    {
+      "name": "D_47DA",
+      "addr": "$47DA",
+      "size": 71,
+      "kind": "bytes",
+      "sha256": "10a02fffe98bdc060322dcacb3d063783279e00ceab30f4af3580ad612a4994a",
+      "source": false,
+      "path": "assets/D_47DA.bin"
+    },
+    {
+      "name": "D_4886",
+      "addr": "$4886",
+      "size": 32,
+      "kind": "bytes",
+      "sha256": "61442c0bc1636addc31ca28c26c1a439ae0bad58681d58323a5043520743a60b",
+      "source": false,
+      "path": "assets/D_4886.bin"
+    },
+    {
+      "name": "D_48D9",
+      "addr": "$48D9",
+      "size": 86,
+      "kind": "bytes",
+      "sha256": "d63eb9951272670a7be6517754be90ff2a31a55633416515f2e3f904db8439b9",
+      "source": false,
+      "path": "assets/D_48D9.bin"
+    },
+    {
+      "name": "D_4A01",
+      "addr": "$4A01",
+      "size": 105,
+      "kind": "text",
+      "sha256": "28603e6e3185e3c4e7620ad82aa837af490d3ca466b561285d1c23f4ed4d2bdc",
+      "source": false,
+      "path": "assets/D_4A01.bin"
+    },
+    {
+      "name": "D_4A7A",
+      "addr": "$4A7A",
+      "size": 2022,
+      "kind": "bytes",
+      "sha256": "0debf6a779530c727bcb16434f4d58f2a506c0c9c6704aa1639d41ca2f62992f",
+      "source": false,
+      "path": "assets/D_4A7A.bin"
+    },
+    {
+      "name": "D_5446",
+      "addr": "$5446",
+      "size": 142,
+      "kind": "bytes",
+      "sha256": "f894843663d84b6171d7ed2b1ebebaa8c22bc2dc0a0b6e0fc159ee0397a6e455",
+      "source": false,
+      "path": "assets/D_5446.bin"
+    },
+    {
+      "name": "D_55C7",
+      "addr": "$55C7",
+      "size": 146,
+      "kind": "bytes",
+      "sha256": "7e6e5295c49b5f948a3ec4526ad29ec6840ae5c1665d115eb63a60d79f1d4060",
+      "source": false,
+      "path": "assets/D_55C7.bin"
+    },
+    {
+      "name": "D_5733",
+      "addr": "$5733",
+      "size": 16,
+      "kind": "pointers",
+      "sha256": "03e28622b9281ae3b0d39a13133e1e1c01903a0a876ca05d73b3b79136b91d75",
+      "source": false,
+      "path": "assets/D_5733.bin"
+    },
+    {
+      "name": "D_5890",
+      "addr": "$5890",
+      "size": 35,
+      "kind": "bytes",
+      "sha256": "151c12cb4cff571fa1f44becd8c65dacf7fb4565fb697c6f25acd37c88b8bd0e",
+      "source": false,
+      "path": "assets/D_5890.bin"
+    },
+    {
+      "name": "D_5903",
+      "addr": "$5903",
+      "size": 16,
+      "kind": "bytes",
+      "sha256": "07942d5f6ddd9f547de37fb792a8f81ac5a90ccfea094b17293b099996540879",
+      "source": false,
+      "path": "assets/D_5903.bin"
+    },
+    {
+      "name": "D_5958",
+      "addr": "$5958",
+      "size": 512,
+      "kind": "bytes",
+      "sha256": "8f65d3590ccf3f85681ecd7a4bc2c53c81d0ecfb08dea11e2474068aa4bb926d",
+      "source": false,
+      "path": "assets/D_5958.bin"
+    },
+    {
+      "name": "D_5B67",
+      "addr": "$5B67",
+      "size": 384,
+      "kind": "bytes",
+      "sha256": "5ddd841d21fc464c23f13dea7f17cc13effbdb1dce412a02f5ef4f064d2d3796",
+      "source": false,
+      "path": "assets/D_5B67.bin"
+    },
+    {
+      "name": "D_5DBF",
+      "addr": "$5DBF",
+      "size": 852,
+      "kind": "bytes",
+      "sha256": "c640a88086e8505f9c8a0dd7f82034b986828d392ae82bb9b2c4b5b64a08648d",
+      "source": false,
+      "path": "assets/D_5DBF.bin"
+    },
+    {
+      "name": "D_61CA",
+      "addr": "$61CA",
+      "size": 1870,
+      "kind": "bytes",
+      "sha256": "fa1ecd960f2b90f746edcd4f68617386eb5be180ae983e66568c198590478b05",
+      "source": false,
+      "path": "assets/D_61CA.bin"
+    },
+    {
+      "name": "D_6918",
+      "addr": "$6918",
+      "size": 34,
+      "kind": "fill",
+      "sha256": "eb142b0cae0baa72a767ebc0823d1be94e14c5bfc52d8e417fc4302fceb6240c",
+      "source": true,
+      "path": "assets/D_6918.bin"
+    },
+    {
+      "name": "D_69CD",
+      "addr": "$69CD",
+      "size": 28,
+      "kind": "bytes",
+      "sha256": "6219186ac16f24744aa61d488c76843e0e53d522f80d820a7b94260e26ab4b53",
+      "source": false,
+      "path": "assets/D_69CD.bin"
+    },
+    {
+      "name": "D_6A04",
+      "addr": "$6A04",
+      "size": 28,
+      "kind": "bytes",
+      "sha256": "2677b2f3c841ce0f94f7d36fca31332c4baaf4c4fd8539cdce7b502d16320c0d",
+      "source": false,
+      "path": "assets/D_6A04.bin"
+    },
+    {
+      "name": "D_6AFE",
+      "addr": "$6AFE",
+      "size": 436,
+      "kind": "bytes",
+      "sha256": "ca5d13dfce2b616e083ebf86745a215fce2b9c6d290b02a3a7b4965c8d97992e",
+      "source": false,
+      "path": "assets/D_6AFE.bin"
+    },
+    {
+      "name": "D_6CD4",
+      "addr": "$6CD4",
+      "size": 18,
+      "kind": "bytes",
+      "sha256": "c1fd02aae7d06807b3287397333f657d5c745abd5e8a44750a5741c963f20ecb",
+      "source": false,
+      "path": "assets/D_6CD4.bin"
+    },
+    {
+      "name": "D_6DEF",
+      "addr": "$6DEF",
+      "size": 138,
+      "kind": "bytes",
+      "sha256": "9f0f42a552ca2fec4bbd06907fb5ae58f47eac399dd156f86fa5f82e539a7960",
+      "source": false,
+      "path": "assets/D_6DEF.bin"
+    },
+    {
+      "name": "D_700E",
+      "addr": "$700E",
+      "size": 16,
+      "kind": "bytes",
+      "sha256": "5efaca73fe4fa868280d616fef2596515fa6c5faaaa13f4a5285adc78d1d1c6c",
+      "source": false,
+      "path": "assets/D_700E.bin"
+    },
+    {
+      "name": "D_7141",
+      "addr": "$7141",
+      "size": 24,
+      "kind": "bytes",
+      "sha256": "90bbc0d9ce680010a624da4dfde33e26969149aa259eb58439809224ed36c566",
+      "source": false,
+      "path": "assets/D_7141.bin"
+    },
+    {
+      "name": "D_717D",
+      "addr": "$717D",
+      "size": 1140,
+      "kind": "pointers",
+      "sha256": "1ca0f98135273770fe50ce7dd48033393511d0837d21a4cb9e27505b19eac6b5",
+      "source": false,
+      "path": "assets/D_717D.bin"
+    },
+    {
+      "name": "D_760A",
+      "addr": "$760A",
+      "size": 512,
+      "kind": "bytes",
+      "sha256": "47b34e9dd48aa9a46c00f40754b220014465f6e71fbda2a4faa4ff0c30a750dc",
+      "source": false,
+      "path": "assets/D_760A.bin"
+    },
+    {
+      "name": "D_7843",
+      "addr": "$7843",
+      "size": 30,
+      "kind": "bytes",
+      "sha256": "ca96c19ec78f7327686eea2f1cb392e0118bf33d7d61b6e2b7a0b434bf71bd96",
+      "source": false,
+      "path": "assets/D_7843.bin"
+    },
+    {
+      "name": "D_7A8C",
+      "addr": "$7A8C",
+      "size": 32,
+      "kind": "bytes",
+      "sha256": "727abbb2ecd33d0ab6a1c7c29fc8b012bb92de81f3bd33e6879901e85e4e79dd",
+      "source": false,
+      "path": "assets/D_7A8C.bin"
+    },
+    {
+      "name": "D_7BED",
+      "addr": "$7BED",
+      "size": 88,
+      "kind": "bytes",
+      "sha256": "a6dd30a007a73f69c8a8371e0b2fe75a08e639c70c18a285cc723843147887d1",
+      "source": false,
+      "path": "assets/D_7BED.bin"
+    },
+    {
+      "name": "D_7C68",
+      "addr": "$7C68",
+      "size": 26,
+      "kind": "text",
+      "sha256": "e92dd21b9d06170557cb74d52e2644fdc91426236ae7626737b0f4bad0b45dbc",
+      "source": false,
+      "path": "assets/D_7C68.bin"
+    },
+    {
+      "name": "D_7C8F",
+      "addr": "$7C8F",
+      "size": 97,
+      "kind": "bytes",
+      "sha256": "1019a392b6226e11110b8a2225dd8479602a531a7e0d7a3b841f9265a1f18f9b",
+      "source": false,
+      "path": "assets/D_7C8F.bin"
+    },
+    {
+      "name": "D_7D3F",
+      "addr": "$7D3F",
+      "size": 60,
+      "kind": "bytes",
+      "sha256": "82d6170344c5ec7220cc0e487e1fbe6ce6a48d73d3fcfd486d39293fb5f3cee0",
+      "source": false,
+      "path": "assets/D_7D3F.bin"
+    },
+    {
+      "name": "D_7E70",
+      "addr": "$7E70",
+      "size": 80,
+      "kind": "bytes",
+      "sha256": "d5d1a2cd8e35b1ff63339ad2413fd2ef0025865dd2fed1710a1b800a7761d2aa",
+      "source": false,
+      "path": "assets/D_7E70.bin"
+    },
+    {
+      "name": "D_7F05",
+      "addr": "$7F05",
+      "size": 329,
+      "kind": "bytes",
+      "sha256": "819d9864632e76798df0d9ecbe34c1fa281ebdb16628a6b371bd8225285ec0fd",
+      "source": false,
+      "path": "assets/D_7F05.bin"
+    },
+    {
+      "name": "D_811D",
+      "addr": "$811D",
+      "size": 56,
+      "kind": "bytes",
+      "sha256": "b643bb624ac5ddc38ecbae47eebb9ab97e43159b444f7a79e9a079682112b98d",
+      "source": false,
+      "path": "assets/D_811D.bin"
+    },
+    {
+      "name": "D_82D8",
+      "addr": "$82D8",
+      "size": 248,
+      "kind": "bytes",
+      "sha256": "b04cd282116b8c860bcd766bb233a84de56d852d83fc231c6d5f42594c4202c3",
+      "source": false,
+      "path": "assets/D_82D8.bin"
+    },
+    {
+      "name": "D_854A",
+      "addr": "$854A",
+      "size": 66,
+      "kind": "bytes",
+      "sha256": "09a7059ae84c87dbce55a1e3123390b9711b6d7cd010d6c2f67ac9ac009ec0e1",
+      "source": false,
+      "path": "assets/D_854A.bin"
+    },
+    {
+      "name": "D_8723",
+      "addr": "$8723",
+      "size": 64,
+      "kind": "bytes",
+      "sha256": "f934954ac9750bfe88a3791af152cfde00aa36b7b9d1811e904023871ae1b490",
+      "source": false,
+      "path": "assets/D_8723.bin"
+    },
+    {
+      "name": "D_8A3B",
+      "addr": "$8A3B",
+      "size": 66,
+      "kind": "bytes",
+      "sha256": "133352839095025706a488301d8c963ba304bfbc2dd72757301fb9ed3889555d",
+      "source": false,
+      "path": "assets/D_8A3B.bin"
+    },
+    {
+      "name": "D_8B83",
+      "addr": "$8B83",
+      "size": 26,
+      "kind": "bytes",
+      "sha256": "e1819cb2cb2d2a0048d9a16c30b84de773d3e6b1f77649db01e555bafef8604e",
+      "source": false,
+      "path": "assets/D_8B83.bin"
+    },
+    {
+      "name": "D_8CB4",
+      "addr": "$8CB4",
+      "size": 362,
+      "kind": "bytes",
+      "sha256": "67549091d114e9430af32d1534de7c1379bde657765c7bbd25bc90557e4f1cd7",
+      "source": false,
+      "path": "assets/D_8CB4.bin"
+    },
+    {
+      "name": "D_96E8",
+      "addr": "$96E8",
+      "size": 4888,
+      "kind": "bytes",
+      "sha256": "c82d5864e17087119aa96d91f3c52d1234770c8266ed16e6f8a9b4eaf54c8690",
+      "source": false,
+      "path": "assets/D_96E8.bin"
+    }
+  ],
+  "note": "the program's data blocks; their bytes are extracted from the user's copy (data --extract) and never committed"
+}
