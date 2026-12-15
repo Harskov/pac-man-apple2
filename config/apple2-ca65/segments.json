@@ -1,0 +1,32 @@
+{
+  "schema": 1,
+  "note": "the program the disk starts and where its bytes run (extract.py): byte `offset` of the file runs at `address`",
+  "program": "PACMAN",
+  "load": 4096,
+  "size": 27136,
+  "sha256": "eff5b2635edf0e3b6a227bee0a477eb697aaebc29ebc57089167df5f10ee182c",
+  "image_sha1": "5c71d5856c14758d53b80f59500b72703b210598",
+  "segments": [
+    {
+      "offset": 0,
+      "size": 39,
+      "address": 4096
+    },
+    {
+      "offset": 39,
+      "size": 27097,
+      "address": 16423
+    }
+  ],
+  "how": "it moves itself: 116175 instructions from $1000 copy it by +$3000 and enter the copy at $4027",
+  "starts": [
+    {
+      "addr": 4096,
+      "why": "the program's load address, where DOS's BRUN enters it"
+    },
+    {
+      "addr": 16423,
+      "why": "where the loader at $1000 hands over, after copying the program up $3000 bytes"
+    }
+  ]
+}
