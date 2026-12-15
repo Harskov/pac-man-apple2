@@ -1,6 +1,8 @@
 # Pac-Man
 
 [![Audit](https://github.com/Harskov/pac-man-apple2/actions/workflows/audit.yml/badge.svg)](https://github.com/Harskov/pac-man-apple2/actions/workflows/audit.yml)
+[![Code](https://bytematch.dev/Harskov/pac-man-apple2.svg?label=Code&measure=matched_code_percent)](https://bytematch.dev/Harskov/pac-man-apple2)
+[![Functions](https://bytematch.dev/Harskov/pac-man-apple2.svg?label=Functions&measure=matched_functions)](https://bytematch.dev/Harskov/pac-man-apple2)
 
 A decompilation of Pac-Man (Apple II). It builds the following file:
 
@@ -24,22 +26,24 @@ with AI assistance, and accepted only when the pinned toolchain rebuilt it to ma
 
 ## Progress
 
-**0 of 0 game functions are matched** (0 of 0 bytes of code, 0.0 %). 0 of the matched and 0 of all game functions carry a name whose evidence a script checked; 0 functions carry a subsystem label. Every name and its evidence: [docs/NAMES.md](docs/NAMES.md).
+**0 of 166 game functions are matched** (0 of 8,342 bytes of code, 0.0 %). 0 of the matched and 0 of all game functions carry a name whose evidence a script checked; so do 0 of 181 globals the matched code reaches; 0 functions carry a subsystem label. Every name and its evidence: [docs/NAMES.md](docs/NAMES.md).
 
 | Milestone | Status | Exit judged on |
 |---|---|---|
 | M1 Contributable | current | public-build.json ok=None; matched outside their unit: 0 |
-| M2 Identified | later | name pass closed: False; unlabelled game functions: 0; review pending: 0 |
+| M2 Identified | later | name pass closed: False; unlabelled game functions: 166; review pending: 0 |
 | M3 Platform boundary | later | 0/0 platform functions matched (no function carries the label; the labels are not all written yet); PLATFORM.md missing |
 | M4 Core | later | 0/0 core functions matched (no function carries the label; the labels are not all written yet); FORMATS.md missing |
 | M5 Gameplay | later | 0/0 gameplay functions matched (no function carries the label; the labels are not all written yet) |
-| M6 Complete | later | 0/0 game functions matched; check ok=None |
+| M6 Complete | later | 0/166 game functions matched; check ok=True |
 | M7 Documented | later | docs.py check on the tree as it stands: 3 gap(s), first: docs/ARCHITECTURE.md missing; no game function matched yet; last recorded ok=None (never run) |
 | M8 Behaviour-verified | not required | last behaviour compare ok=None at never |
 | M9 Reverse-engineered | later | names without checked evidence: 0; matches since the last name pass: no name pass closed; named types with two layouts: 0 |
 | M10 Designed | later | no design document yet |
 
 The milestones and why they come in this order: [ROADMAP.md](ROADMAP.md).
+
+The same reports are tracked on [ByteMatch](https://bytematch.dev/Harskov/pac-man-apple2): the report workflow uploads it on every push (`disk_report`).
 
 ## How the source was made, and the AI disclosure
 

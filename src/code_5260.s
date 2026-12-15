@@ -1,0 +1,14 @@
+; @reference func_5260
+; @reference func_52BB
+; @reference func_52FC
+; @reference func_5303
+; @reference func_5306
+; @reference func_530F
+; @reference func_531E
+; @reference func_5331
+; @reference func_5360
+; @reference func_537C
+; @reference func_5394
+; @reference func_53BE
+; @reference func_53CF
+; @reference func_53E6

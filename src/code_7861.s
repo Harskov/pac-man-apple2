@@ -1,0 +1,9 @@
+; @reference func_7861
+; @reference func_79A4
+; @reference func_79CD
+; @reference func_79FD
+; @reference func_7A1E
+; @reference func_7A1F
+; @reference func_7A31
+; @reference func_7A5F
+; @reference func_7A6B
