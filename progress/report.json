@@ -29,11 +29,11 @@
   {
    "id": "platform",
    "measures": {
-    "fuzzy_match_percent": 0.0,
-    "matched_code": 0,
-    "matched_code_percent": 0.0,
-    "matched_functions": 0,
-    "matched_functions_percent": 0.0,
+    "fuzzy_match_percent": 41.85,
+    "matched_code": 580,
+    "matched_code_percent": 41.85,
+    "matched_functions": 12,
+    "matched_functions_percent": 63.16,
     "total_code": 1386,
     "total_functions": 19
    },
@@ -41,12 +41,12 @@
   }
  ],
  "measures": {
-  "complete_units": 0,
-  "fuzzy_match_percent": 0.0,
-  "matched_code": 0,
-  "matched_code_percent": 0.0,
-  "matched_functions": 0,
-  "matched_functions_percent": 0.0,
+  "complete_units": 4,
+  "fuzzy_match_percent": 5.22,
+  "matched_code": 580,
+  "matched_code_percent": 5.22,
+  "matched_functions": 12,
+  "matched_functions_percent": 5.15,
   "total_code": 11111,
   "total_functions": 233,
   "total_units": 44
@@ -55,24 +55,24 @@
   {
    "functions": [
     {
-     "fuzzy_match_percent": 0.0,
+     "fuzzy_match_percent": 100.0,
      "name": "RelocateProgram",
      "size": 39
     }
    ],
    "measures": {
-    "complete_units": 0,
-    "fuzzy_match_percent": 0.0,
-    "matched_code": 0,
-    "matched_code_percent": 0.0,
-    "matched_functions": 0,
-    "matched_functions_percent": 0.0,
+    "complete_units": 1,
+    "fuzzy_match_percent": 100.0,
+    "matched_code": 39,
+    "matched_code_percent": 100.0,
+    "matched_functions": 1,
+    "matched_functions_percent": 100.0,
     "total_code": 39,
     "total_functions": 1,
     "total_units": 1
    },
    "metadata": {
-    "complete": false,
+    "complete": true,
     "module_name": "code_1000",
     "progress_categories": [
      "platform"
@@ -84,24 +84,24 @@
   {
    "functions": [
     {
-     "fuzzy_match_percent": 0.0,
+     "fuzzy_match_percent": 100.0,
      "name": "MainProgramStart",
      "size": 61
     }
    ],
    "measures": {
-    "complete_units": 0,
-    "fuzzy_match_percent": 0.0,
-    "matched_code": 0,
-    "matched_code_percent": 0.0,
-    "matched_functions": 0,
-    "matched_functions_percent": 0.0,
+    "complete_units": 1,
+    "fuzzy_match_percent": 100.0,
+    "matched_code": 61,
+    "matched_code_percent": 100.0,
+    "matched_functions": 1,
+    "matched_functions_percent": 100.0,
     "total_code": 61,
     "total_functions": 1,
     "total_units": 1
    },
    "metadata": {
-    "complete": false,
+    "complete": true,
     "module_name": "code_4027",
     "progress_categories": [
      "platform"
@@ -118,18 +118,18 @@
      "size": 3
     },
     {
-     "fuzzy_match_percent": 0.0,
+     "fuzzy_match_percent": 100.0,
      "name": "RankOrCartoonNumber",
      "size": 149
     }
    ],
    "measures": {
     "complete_units": 0,
-    "fuzzy_match_percent": 0.0,
-    "matched_code": 0,
-    "matched_code_percent": 0.0,
-    "matched_functions": 0,
-    "matched_functions_percent": 0.0,
+    "fuzzy_match_percent": 98.03,
+    "matched_code": 149,
+    "matched_code_percent": 98.03,
+    "matched_functions": 1,
+    "matched_functions_percent": 50.0,
     "total_code": 152,
     "total_functions": 2,
     "total_units": 1
@@ -148,24 +148,24 @@
   {
    "functions": [
     {
-     "fuzzy_match_percent": 0.0,
+     "fuzzy_match_percent": 100.0,
      "name": "HowManyPlayers",
      "size": 101
     }
    ],
    "measures": {
-    "complete_units": 0,
-    "fuzzy_match_percent": 0.0,
-    "matched_code": 0,
-    "matched_code_percent": 0.0,
-    "matched_functions": 0,
-    "matched_functions_percent": 0.0,
+    "complete_units": 1,
+    "fuzzy_match_percent": 100.0,
+    "matched_code": 101,
+    "matched_code_percent": 100.0,
+    "matched_functions": 1,
+    "matched_functions_percent": 100.0,
     "total_code": 101,
     "total_functions": 1,
     "total_units": 1
    },
    "metadata": {
-    "complete": false,
+    "complete": true,
     "module_name": "code_4217",
     "progress_categories": [
      "platform"
@@ -295,7 +295,7 @@
      "size": 3
     },
     {
-     "fuzzy_match_percent": 0.0,
+     "fuzzy_match_percent": 100.0,
      "name": "func_485C",
      "size": 3
     },
@@ -305,12 +305,12 @@
      "size": 30
     },
     {
-     "fuzzy_match_percent": 0.0,
+     "fuzzy_match_percent": 100.0,
      "name": "BlackWhiteOrColor",
      "size": 48
     },
     {
-     "fuzzy_match_percent": 0.0,
+     "fuzzy_match_percent": 100.0,
      "name": "func_4854",
      "size": 8
     },
@@ -322,11 +322,11 @@
    ],
    "measures": {
     "complete_units": 0,
-    "fuzzy_match_percent": 0.0,
-    "matched_code": 0,
-    "matched_code_percent": 0.0,
-    "matched_functions": 0,
-    "matched_functions_percent": 0.0,
+    "fuzzy_match_percent": 58.42,
+    "matched_code": 59,
+    "matched_code_percent": 58.42,
+    "matched_functions": 3,
+    "matched_functions_percent": 50.0,
     "total_code": 101,
     "total_functions": 6,
     "total_units": 1
@@ -345,24 +345,24 @@
   {
    "functions": [
     {
-     "fuzzy_match_percent": 0.0,
+     "fuzzy_match_percent": 100.0,
      "name": "ChooseKeyboardJoystickMode",
      "size": 51
     }
    ],
    "measures": {
-    "complete_units": 0,
-    "fuzzy_match_percent": 0.0,
-    "matched_code": 0,
-    "matched_code_percent": 0.0,
-    "matched_functions": 0,
-    "matched_functions_percent": 0.0,
+    "complete_units": 1,
+    "fuzzy_match_percent": 100.0,
+    "matched_code": 51,
+    "matched_code_percent": 100.0,
+    "matched_functions": 1,
+    "matched_functions_percent": 100.0,
     "total_code": 51,
     "total_functions": 1,
     "total_units": 1
    },
    "metadata": {
-    "complete": false,
+    "complete": true,
     "module_name": "code_48A6",
     "progress_categories": [
      "platform"
@@ -1130,12 +1130,12 @@
      "size": 28
     },
     {
-     "fuzzy_match_percent": 0.0,
+     "fuzzy_match_percent": 100.0,
      "name": "func_6F2F",
      "size": 13
     },
     {
-     "fuzzy_match_percent": 0.0,
+     "fuzzy_match_percent": 100.0,
      "name": "func_6F3C",
      "size": 10
     },
@@ -1155,18 +1155,18 @@
      "size": 89
     },
     {
-     "fuzzy_match_percent": 0.0,
+     "fuzzy_match_percent": 100.0,
      "name": "func_6FD0",
      "size": 62
     }
    ],
    "measures": {
     "complete_units": 0,
-    "fuzzy_match_percent": 0.0,
-    "matched_code": 0,
-    "matched_code_percent": 0.0,
-    "matched_functions": 0,
-    "matched_functions_percent": 0.0,
+    "fuzzy_match_percent": 20.99,
+    "matched_code": 85,
+    "matched_code_percent": 20.99,
+    "matched_functions": 3,
+    "matched_functions_percent": 25.0,
     "total_code": 405,
     "total_functions": 12,
     "total_units": 1
@@ -1185,7 +1185,7 @@
   {
    "functions": [
     {
-     "fuzzy_match_percent": 0.0,
+     "fuzzy_match_percent": 100.0,
      "name": "func_701E",
      "size": 35
     },
@@ -1222,11 +1222,11 @@
    ],
    "measures": {
     "complete_units": 0,
-    "fuzzy_match_percent": 0.0,
-    "matched_code": 0,
-    "matched_code_percent": 0.0,
-    "matched_functions": 0,
-    "matched_functions_percent": 0.0,
+    "fuzzy_match_percent": 12.03,
+    "matched_code": 35,
+    "matched_code_percent": 12.03,
+    "matched_functions": 1,
+    "matched_functions_percent": 14.29,
     "total_code": 291,
     "total_functions": 7,
     "total_units": 1

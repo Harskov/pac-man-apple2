@@ -1,9 +1,9 @@
 name	unit	kind	status	label	evidence
-RelocateProgram	code_1000	function	asm	platform	DOS enters the program here; renamed from func_1000
-MainProgramStart	code_4027	function	asm	platform	the loader hands over to it; renamed from func_4027
+RelocateProgram	code_1000	function	matched	platform	DOS enters the program here; renamed from func_1000
+MainProgramStart	code_4027	function	matched	platform	the loader hands over to it; renamed from func_4027
 func_4144	code_4144	function	asm	core	called from RankOrCartoonNumber, func_6F77; it reaches no soft switch and no ROM routine
-RankOrCartoonNumber	code_4144	function	asm	platform	it reaches the machine through GETLN1 at $4163; renamed from func_4147
-HowManyPlayers	code_4217	function	asm	platform	it reaches the machine through RDKEY at $4233; renamed from func_4217
+RankOrCartoonNumber	code_4144	function	matched	platform	it reaches the machine through GETLN1 at $4163; renamed from func_4147
+HowManyPlayers	code_4217	function	matched	platform	it reaches the machine through RDKEY at $4233; renamed from func_4217
 func_42D0	code_42D0	function	asm	core	called from ResetHandler; it reaches no soft switch and no ROM routine
 func_4316	code_42D0	function	asm	core	called from func_42D0; it reaches no soft switch and no ROM routine
 func_4338	code_42D0	function	asm	core	called from func_42D0, func_4316; it reaches no soft switch and no ROM routine
@@ -13,9 +13,9 @@ func_44F1	code_43D2	function	asm	core	called from ResetHandler; it reaches no so
 func_467C	code_467C	function	asm	core	called from func_4689; it reaches no soft switch and no ROM routine
 func_4689	code_467C	function	asm	core	called from ResetHandler; it reaches no soft switch and no ROM routine
 func_4821	code_4821	function	asm	core	called from MainProgramStart; it reaches no soft switch and no ROM routine
-func_485C	code_4821	function	asm	platform	it reaches the machine through VTAB at $485C
+func_485C	code_4821	function	matched	platform	it reaches the machine through VTAB at $485C
 func_4868	code_4821	function	asm	core	called from BlackWhiteOrColor, ChooseKeyboardJoystickMode, HowManyPlayers; it reaches no soft switch and no ROM routine
-ChooseKeyboardJoystickMode	code_48A6	function	asm	platform	it reaches the machine through RDKEY at $48C2; renamed from func_48A6
+ChooseKeyboardJoystickMode	code_48A6	function	matched	platform	it reaches the machine through RDKEY at $48C2; renamed from func_48A6
 NormalOrCustomizedKeyboard	code_492F	function	asm	platform	it reaches the machine through RDKEY at $494B; renamed from func_492F
 func_4A6A	code_4A6A	function	asm	platform	it reaches the machine through COUT1 at $4A77
 func_5260	code_5260	function	asm	platform	it reaches the machine through KBD at $5292
@@ -87,13 +87,13 @@ func_6EC3	code_6E79	function	asm	core	called from func_8B9D; it reaches no soft 
 func_6EDA	code_6E79	function	asm	core	called from func_6A7C; it reaches no soft switch and no ROM routine
 func_6EE2	code_6E79	function	asm	core	called from func_6F13; it reaches no soft switch and no ROM routine
 func_6F13	code_6E79	function	asm	core	called from func_5692; it reaches no soft switch and no ROM routine
-func_6F2F	code_6E79	function	asm	platform	it reaches the machine through TXTCLR at $6F2F
-func_6F3C	code_6E79	function	asm	platform	it reaches the machine through TXTSET at $6F3C
+func_6F2F	code_6E79	function	matched	platform	it reaches the machine through TXTCLR at $6F2F
+func_6F3C	code_6E79	function	matched	platform	it reaches the machine through TXTSET at $6F3C
 func_6F46	code_6E79	function	asm	core	called from ResetHandler, func_52BB, func_5659; it reaches no soft switch and no ROM routine
 func_6F5E	code_6E79	function	asm	core	called from func_4338, func_4689, func_5260; it reaches no soft switch and no ROM routine
 func_6F77	code_6E79	function	asm	platform	it reaches the machine through KBD at $6F77
-func_6FD0	code_6E79	function	asm	platform	it reaches the machine through SETAN0 at $6FD6
-func_701E	code_701E	function	asm	platform	it reaches the machine through PTRIG at $701E
+func_6FD0	code_6E79	function	matched	platform	it reaches the machine through SETAN0 at $6FD6
+func_701E	code_701E	function	matched	platform	it reaches the machine through PTRIG at $701E
 func_7041	code_701E	function	asm	core	called from func_6F5E; it reaches no soft switch and no ROM routine
 func_7091	code_701E	function	asm	core	called from func_6CB2, func_7AAC, func_8B9D; it reaches no soft switch and no ROM routine
 func_70CC	code_701E	function	asm	core	called from func_550A, func_7091; it reaches no soft switch and no ROM routine
@@ -225,8 +225,8 @@ func_956B	code_8E1E	function	asm	core	reached by the trace; it reaches no soft s
 func_7CF0	code_7CF0	function	asm	core	called from func_858C; it reaches no soft switch and no ROM routine
 func_8173	code_8155	function	asm	core	called from func_858C; it reaches no soft switch and no ROM routine
 func_858C	code_858C	function	asm	core	reached by the trace; it reaches no soft switch and no ROM routine
-BlackWhiteOrColor	code_4821	function	asm	platform	it reaches the machine through RDKEY at $4842; renamed from func_4824
-func_4854	code_4821	function	asm	platform	it reaches the machine through VTABZ at $4856
+BlackWhiteOrColor	code_4821	function	matched	platform	it reaches the machine through RDKEY at $4842; renamed from func_4824
+func_4854	code_4821	function	matched	platform	it reaches the machine through VTABZ at $4856
 func_485F	code_4821	function	asm	core	called from func_4854; it reaches no soft switch and no ROM routine
 func_5695	code_5659	function	asm	core	reached by the trace; it reaches no soft switch and no ROM routine
 func_56C3	code_5659	function	asm	core	called from func_5695; it reaches no soft switch and no ROM routine
