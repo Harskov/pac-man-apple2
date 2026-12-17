@@ -1,5 +1,6 @@
 {
   "schema": 1,
+  "reader": "a2dis-2",
   "original": "Pac-Man (1983)(Atari).woz",
   "image_sha1": "5c71d5856c14758d53b80f59500b72703b210598",
   "program": "PACMAN",
@@ -509,7 +510,7 @@
       "name": "D_5733",
       "start": 22323,
       "end": 22339,
-      "block": "pointers",
+      "block": "bytes",
       "file": "src/data/D_5733.s"
     },
     {
@@ -872,7 +873,7 @@
       "unit": "code_6CE6",
       "file": "src/code_6CE6.s",
       "start": 27878,
-      "end": 28143,
+      "end": 28142,
       "functions": [
         {
           "name": "func_6CE6",
@@ -922,18 +923,18 @@
         {
           "name": "func_6DA1",
           "addr": 28065,
-          "size": 78
+          "size": 77
         }
       ]
     },
     {
       "kind": "data",
       "segment": 1,
-      "name": "D_6DEF",
-      "start": 28143,
+      "name": "D_6DEE",
+      "start": 28142,
       "end": 28281,
       "block": "bytes",
-      "file": "src/data/D_6DEF.s"
+      "file": "src/data/D_6DEE.s"
     },
     {
       "kind": "code",
@@ -1088,9 +1089,18 @@
       "segment": 1,
       "name": "D_717D",
       "start": 29053,
-      "end": 30193,
+      "end": 29073,
       "block": "pointers",
       "file": "src/data/D_717D.s"
+    },
+    {
+      "kind": "data",
+      "segment": 1,
+      "name": "D_7191",
+      "start": 29073,
+      "end": 30193,
+      "block": "bytes",
+      "file": "src/data/D_7191.s"
     },
     {
       "kind": "code",
@@ -1289,7 +1299,7 @@
       "name": "D_7C68",
       "start": 31848,
       "end": 31874,
-      "block": "text",
+      "block": "bytes",
       "file": "src/data/D_7C68.s"
     },
     {
@@ -1312,9 +1322,18 @@
       "segment": 1,
       "name": "D_7C8F",
       "start": 31887,
+      "end": 31901,
+      "block": "pointers",
+      "file": "src/data/D_7C8F.s"
+    },
+    {
+      "kind": "data",
+      "segment": 1,
+      "name": "D_7C9D",
+      "start": 31901,
       "end": 31984,
       "block": "bytes",
-      "file": "src/data/D_7C8F.s"
+      "file": "src/data/D_7C9D.s"
     },
     {
       "kind": "code",
@@ -1434,9 +1453,18 @@
       "segment": 1,
       "name": "D_7F05",
       "start": 32517,
+      "end": 32531,
+      "block": "pointers",
+      "file": "src/data/D_7F05.s"
+    },
+    {
+      "kind": "data",
+      "segment": 1,
+      "name": "D_7F13",
+      "start": 32531,
       "end": 32846,
       "block": "bytes",
-      "file": "src/data/D_7F05.s"
+      "file": "src/data/D_7F13.s"
     },
     {
       "kind": "code",
@@ -1542,9 +1570,18 @@
       "segment": 1,
       "name": "D_82D8",
       "start": 33496,
+      "end": 33504,
+      "block": "pointers",
+      "file": "src/data/D_82D8.s"
+    },
+    {
+      "kind": "data",
+      "segment": 1,
+      "name": "D_82E0",
+      "start": 33504,
       "end": 33744,
       "block": "bytes",
-      "file": "src/data/D_82D8.s"
+      "file": "src/data/D_82E0.s"
     },
     {
       "kind": "code",
@@ -1571,9 +1608,18 @@
       "segment": 1,
       "name": "D_854A",
       "start": 34122,
+      "end": 34126,
+      "block": "pointers",
+      "file": "src/data/D_854A.s"
+    },
+    {
+      "kind": "data",
+      "segment": 1,
+      "name": "D_854E",
+      "start": 34126,
       "end": 34188,
       "block": "bytes",
-      "file": "src/data/D_854A.s"
+      "file": "src/data/D_854E.s"
     },
     {
       "kind": "code",
@@ -1620,7 +1666,7 @@
       "unit": "code_8763",
       "file": "src/code_8763.s",
       "start": 34659,
-      "end": 35387,
+      "end": 35386,
       "functions": [
         {
           "name": "func_8763",
@@ -1650,18 +1696,27 @@
         {
           "name": "func_8988",
           "addr": 35208,
-          "size": 179
+          "size": 178
         }
       ]
     },
     {
       "kind": "data",
       "segment": 1,
-      "name": "D_8A3B",
-      "start": 35387,
+      "name": "D_8A3A",
+      "start": 35386,
+      "end": 35396,
+      "block": "pointers",
+      "file": "src/data/D_8A3A.s"
+    },
+    {
+      "kind": "data",
+      "segment": 1,
+      "name": "D_8A44",
+      "start": 35396,
       "end": 35453,
       "block": "bytes",
-      "file": "src/data/D_8A3B.s"
+      "file": "src/data/D_8A44.s"
     },
     {
       "kind": "code",
@@ -1669,7 +1724,7 @@
       "unit": "code_8A7D",
       "file": "src/code_8A7D.s",
       "start": 35453,
-      "end": 35715,
+      "end": 36020,
       "functions": [
         {
           "name": "func_8A7D",
@@ -1690,26 +1745,12 @@
           "name": "func_8B34",
           "addr": 35636,
           "size": 79
-        }
-      ]
-    },
-    {
-      "kind": "data",
-      "segment": 1,
-      "name": "D_8B83",
-      "start": 35715,
-      "end": 35741,
-      "block": "bytes",
-      "file": "src/data/D_8B83.s"
-    },
-    {
-      "kind": "code",
-      "segment": 1,
-      "unit": "code_8B9D",
-      "file": "src/code_8B9D.s",
-      "start": 35741,
-      "end": 36020,
-      "functions": [
+        },
+        {
+          "name": "func_8B83",
+          "addr": 35715,
+          "size": 26
+        },
         {
           "name": "func_8B9D",
           "addr": 35741,
@@ -1727,9 +1768,18 @@
       "segment": 1,
       "name": "D_8CB4",
       "start": 36020,
-      "end": 36382,
+      "end": 36286,
       "block": "bytes",
       "file": "src/data/D_8CB4.s"
+    },
+    {
+      "kind": "data",
+      "segment": 1,
+      "name": "D_8DBE",
+      "start": 36286,
+      "end": 36382,
+      "block": "pointers",
+      "file": "src/data/D_8DBE.s"
     },
     {
       "kind": "code",
@@ -2031,9 +2081,36 @@
       "segment": 1,
       "name": "D_96E8",
       "start": 38632,
+      "end": 38650,
+      "block": "pointers",
+      "file": "src/data/D_96E8.s"
+    },
+    {
+      "kind": "data",
+      "segment": 1,
+      "name": "D_96FA",
+      "start": 38650,
+      "end": 40540,
+      "block": "bytes",
+      "file": "src/data/D_96FA.s"
+    },
+    {
+      "kind": "data",
+      "segment": 1,
+      "name": "D_9E5C",
+      "start": 40540,
+      "end": 40564,
+      "block": "pointers",
+      "file": "src/data/D_9E5C.s"
+    },
+    {
+      "kind": "data",
+      "segment": 1,
+      "name": "D_9E74",
+      "start": 40564,
       "end": 43520,
       "block": "bytes",
-      "file": "src/data/D_96E8.s"
+      "file": "src/data/D_9E74.s"
     }
   ]
 }

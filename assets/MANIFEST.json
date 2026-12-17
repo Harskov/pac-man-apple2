@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "at": "2026-12-15T23:08:01Z",
+  "at": "2026-12-17T04:28:19Z",
   "assets": [
     {
       "name": "D_4064",
@@ -114,7 +114,7 @@
       "name": "D_5733",
       "addr": "$5733",
       "size": 16,
-      "kind": "pointers",
+      "kind": "bytes",
       "sha256": "03e28622b9281ae3b0d39a13133e1e1c01903a0a876ca05d73b3b79136b91d75",
       "source": false,
       "path": "assets/D_5733.bin"
@@ -219,13 +219,13 @@
       "path": "assets/D_6CD4.bin"
     },
     {
-      "name": "D_6DEF",
-      "addr": "$6DEF",
-      "size": 138,
+      "name": "D_6DEE",
+      "addr": "$6DEE",
+      "size": 139,
       "kind": "bytes",
-      "sha256": "9f0f42a552ca2fec4bbd06907fb5ae58f47eac399dd156f86fa5f82e539a7960",
+      "sha256": "a8112c227e7ecf8d1c65e7957f0c684cbf258cbfdca27803f36cf2ea3b6d0b31",
       "source": false,
-      "path": "assets/D_6DEF.bin"
+      "path": "assets/D_6DEE.bin"
     },
     {
       "name": "D_700E",
@@ -248,11 +248,20 @@
     {
       "name": "D_717D",
       "addr": "$717D",
-      "size": 1140,
+      "size": 20,
       "kind": "pointers",
-      "sha256": "1ca0f98135273770fe50ce7dd48033393511d0837d21a4cb9e27505b19eac6b5",
+      "sha256": "ba278b5efdad1b241d4cfe426cc3406b3ca400361ad0f35cbf265a6c41561ca2",
       "source": false,
       "path": "assets/D_717D.bin"
+    },
+    {
+      "name": "D_7191",
+      "addr": "$7191",
+      "size": 1120,
+      "kind": "bytes",
+      "sha256": "9f6dce9a3c2b6248dd948578cdd425de81ba0ff4eccff42f5daf9f0e71837c99",
+      "source": false,
+      "path": "assets/D_7191.bin"
     },
     {
       "name": "D_760A",
@@ -294,7 +303,7 @@
       "name": "D_7C68",
       "addr": "$7C68",
       "size": 26,
-      "kind": "text",
+      "kind": "bytes",
       "sha256": "e92dd21b9d06170557cb74d52e2644fdc91426236ae7626737b0f4bad0b45dbc",
       "source": false,
       "path": "assets/D_7C68.bin"
@@ -302,11 +311,20 @@
     {
       "name": "D_7C8F",
       "addr": "$7C8F",
-      "size": 97,
-      "kind": "bytes",
-      "sha256": "1019a392b6226e11110b8a2225dd8479602a531a7e0d7a3b841f9265a1f18f9b",
+      "size": 14,
+      "kind": "pointers",
+      "sha256": "d384d57a19bad89cc9f7216c1062bf97861304639c04c441d76e2be95abadbb7",
       "source": false,
       "path": "assets/D_7C8F.bin"
+    },
+    {
+      "name": "D_7C9D",
+      "addr": "$7C9D",
+      "size": 83,
+      "kind": "bytes",
+      "sha256": "d90858fd34c16e41e6c2dba4f63b51d1685d2d480f3760af755bc1c1fe8549f7",
+      "source": false,
+      "path": "assets/D_7C9D.bin"
     },
     {
       "name": "D_7D3F",
@@ -329,11 +347,20 @@
     {
       "name": "D_7F05",
       "addr": "$7F05",
-      "size": 329,
-      "kind": "bytes",
-      "sha256": "819d9864632e76798df0d9ecbe34c1fa281ebdb16628a6b371bd8225285ec0fd",
+      "size": 14,
+      "kind": "pointers",
+      "sha256": "e56e932968170e72dff4dc84d749941b5f4661c92cb6d22488a5097bf9dbbcf2",
       "source": false,
       "path": "assets/D_7F05.bin"
+    },
+    {
+      "name": "D_7F13",
+      "addr": "$7F13",
+      "size": 315,
+      "kind": "bytes",
+      "sha256": "520754aa6cdeaf6b7cc2a3fed215b2032f7c944e6689fef7aead9b760fcb6242",
+      "source": false,
+      "path": "assets/D_7F13.bin"
     },
     {
       "name": "D_811D",
@@ -347,20 +374,38 @@
     {
       "name": "D_82D8",
       "addr": "$82D8",
-      "size": 248,
-      "kind": "bytes",
-      "sha256": "b04cd282116b8c860bcd766bb233a84de56d852d83fc231c6d5f42594c4202c3",
+      "size": 8,
+      "kind": "pointers",
+      "sha256": "2a456c5e67a140b15a372cf5a8bf6e026f390e0bc208183b795970dfe72b723f",
       "source": false,
       "path": "assets/D_82D8.bin"
     },
     {
+      "name": "D_82E0",
+      "addr": "$82E0",
+      "size": 240,
+      "kind": "bytes",
+      "sha256": "9009dc43d9aff8ff48562a38ef553aecb70783f09f5f07fa6f42aa654ebffc4f",
+      "source": false,
+      "path": "assets/D_82E0.bin"
+    },
+    {
       "name": "D_854A",
       "addr": "$854A",
-      "size": 66,
-      "kind": "bytes",
-      "sha256": "09a7059ae84c87dbce55a1e3123390b9711b6d7cd010d6c2f67ac9ac009ec0e1",
+      "size": 4,
+      "kind": "pointers",
+      "sha256": "435ffc3ec96f19e474137a1d3058d45adc47e954f287ce86a41ffa637fa512c7",
       "source": false,
       "path": "assets/D_854A.bin"
+    },
+    {
+      "name": "D_854E",
+      "addr": "$854E",
+      "size": 62,
+      "kind": "bytes",
+      "sha256": "448cdd4be32bf3123174a96172afb47caf2ea3ace5cc75f5373ef1bf007bd0c4",
+      "source": false,
+      "path": "assets/D_854E.bin"
     },
     {
       "name": "D_8723",
@@ -372,40 +417,76 @@
       "path": "assets/D_8723.bin"
     },
     {
-      "name": "D_8A3B",
-      "addr": "$8A3B",
-      "size": 66,
-      "kind": "bytes",
-      "sha256": "133352839095025706a488301d8c963ba304bfbc2dd72757301fb9ed3889555d",
+      "name": "D_8A3A",
+      "addr": "$8A3A",
+      "size": 10,
+      "kind": "pointers",
+      "sha256": "1e8eab89cade364f77d20c63ec57e615ebfd74055bfe6c715268b2ee88f484fb",
       "source": false,
-      "path": "assets/D_8A3B.bin"
+      "path": "assets/D_8A3A.bin"
     },
     {
-      "name": "D_8B83",
-      "addr": "$8B83",
-      "size": 26,
+      "name": "D_8A44",
+      "addr": "$8A44",
+      "size": 57,
       "kind": "bytes",
-      "sha256": "e1819cb2cb2d2a0048d9a16c30b84de773d3e6b1f77649db01e555bafef8604e",
+      "sha256": "e760e0659c5a8a61f8efbf064dc3574dd5881ec1e1989abb1b3a6c9c6213d924",
       "source": false,
-      "path": "assets/D_8B83.bin"
+      "path": "assets/D_8A44.bin"
     },
     {
       "name": "D_8CB4",
       "addr": "$8CB4",
-      "size": 362,
+      "size": 266,
       "kind": "bytes",
-      "sha256": "67549091d114e9430af32d1534de7c1379bde657765c7bbd25bc90557e4f1cd7",
+      "sha256": "77ed814e25a46b844e2b64580a669bd27f5f4329f72f9ac090edd72fb69aa04e",
       "source": false,
       "path": "assets/D_8CB4.bin"
     },
     {
+      "name": "D_8DBE",
+      "addr": "$8DBE",
+      "size": 96,
+      "kind": "pointers",
+      "sha256": "fcfe7d2839f96c9ccb13639c9879d961a521035131d49c0809a1e0aec32787eb",
+      "source": false,
+      "path": "assets/D_8DBE.bin"
+    },
+    {
       "name": "D_96E8",
       "addr": "$96E8",
-      "size": 4888,
-      "kind": "bytes",
-      "sha256": "c82d5864e17087119aa96d91f3c52d1234770c8266ed16e6f8a9b4eaf54c8690",
+      "size": 18,
+      "kind": "pointers",
+      "sha256": "2d74976574cafeba1315ec207a0f17888820239310284443f07824604224b22e",
       "source": false,
       "path": "assets/D_96E8.bin"
+    },
+    {
+      "name": "D_96FA",
+      "addr": "$96FA",
+      "size": 1890,
+      "kind": "bytes",
+      "sha256": "f02e32cfb852b5a71ce06c714df9e78bbf716ba7b65112bc48f0c9ab99b3391a",
+      "source": false,
+      "path": "assets/D_96FA.bin"
+    },
+    {
+      "name": "D_9E5C",
+      "addr": "$9E5C",
+      "size": 24,
+      "kind": "pointers",
+      "sha256": "37265d1e78df418a7623c93b9515dc58b4f724123200b69af36d2842420b6f28",
+      "source": false,
+      "path": "assets/D_9E5C.bin"
+    },
+    {
+      "name": "D_9E74",
+      "addr": "$9E74",
+      "size": 2956,
+      "kind": "bytes",
+      "sha256": "dec21ea2f336a73f33221356cfcee30bbb40a3355399037f7ad883658f5bcd60",
+      "source": false,
+      "path": "assets/D_9E74.bin"
     }
   ],
   "note": "the program's data blocks; their bytes are extracted from the user's copy (data --extract) and never committed"

@@ -65,7 +65,7 @@ function's branch target; a data block is bytes no path of the trace reached.
 | $56CF | func_56CF | function | 46 | src/code_5659.s |
 | $56FD | func_56FD | function | 15 | src/code_5659.s |
 | $570C | func_570C | function | 39 | src/code_5659.s |
-| $5733 | D_5733 | data (pointers) | 16 | — |
+| $5733 | D_5733 | data (bytes) | 16 | — |
 | $5743 | func_5743 | function | 123 | src/code_5743.s |
 | $57BE | func_57BE | function | 123 | src/code_5743.s |
 | $5839 | func_5839 | function | 23 | src/code_5743.s |
@@ -117,8 +117,8 @@ function's branch target; a data block is bytes no path of the trace reached.
 | $6D30 | func_6D30 | function | 25 | src/code_6CE6.s |
 | $6D49 | func_6D49 | function | 23 | src/code_6CE6.s |
 | $6D60 | func_6D60 | function | 65 | src/code_6CE6.s |
-| $6DA1 | func_6DA1 | function | 78 | src/code_6CE6.s |
-| $6DEF | D_6DEF | data (bytes) | 138 | — |
+| $6DA1 | func_6DA1 | function | 77 | src/code_6CE6.s |
+| $6DEE | D_6DEE | data (bytes) | 139 | — |
 | $6E79 | func_6E79 | function | 44 | src/code_6E79.s |
 | $6EA5 | func_6EA5 | function | 30 | src/code_6E79.s |
 | $6EC3 | func_6EC3 | function | 23 | src/code_6E79.s |
@@ -141,7 +141,8 @@ function's branch target; a data block is bytes no path of the trace reached.
 | $7124 | func_7124 | function | 29 | src/code_701E.s |
 | $7141 | D_7141 | data (bytes) | 24 | — |
 | $7159 | func_7159 | function | 36 | src/code_7159.s |
-| $717D | D_717D | data (pointers) | 1140 | — |
+| $717D | D_717D | data (pointers) | 20 | — |
+| $7191 | D_7191 | data (bytes) | 1120 | — |
 | $75F1 | func_75F1 | function | 25 | src/code_75F1.s |
 | $760A | D_760A | data (bytes) | 512 | — |
 | $780A | func_780A | function | 15 | src/code_780A.s |
@@ -167,9 +168,10 @@ function's branch target; a data block is bytes no path of the trace reached.
 | $7C45 | func_7C45 | function | 12 | src/code_7C45.s |
 | $7C51 | func_7C51 | function | 16 | src/code_7C45.s |
 | $7C61 | func_7C61 | function | 7 | src/code_7C45.s |
-| $7C68 | D_7C68 | data (text) | 26 | — |
+| $7C68 | D_7C68 | data (bytes) | 26 | — |
 | $7C82 | func_7C82 | function | 13 | src/code_7C82.s |
-| $7C8F | D_7C8F | data (bytes) | 97 | — |
+| $7C8F | D_7C8F | data (pointers) | 14 | — |
+| $7C9D | D_7C9D | data (bytes) | 83 | — |
 | $7CF0 | func_7CF0 | function | 7 | src/code_7CF0.s |
 | $7CF7 | func_7CF7 | function | 22 | src/code_7CF0.s |
 | $7D0D | func_7D0D | function | 43 | src/code_7CF0.s |
@@ -185,7 +187,8 @@ function's branch target; a data block is bytes no path of the trace reached.
 | $7E4F | func_7E4F | function | 33 | src/code_7D7B.s |
 | $7E70 | D_7E70 | data (bytes) | 80 | — |
 | $7EC0 | func_7EC0 | function | 69 | src/code_7EC0.s |
-| $7F05 | D_7F05 | data (bytes) | 329 | — |
+| $7F05 | D_7F05 | data (pointers) | 14 | — |
+| $7F13 | D_7F13 | data (bytes) | 315 | — |
 | $804E | func_804E | function | 15 | src/code_804E.s |
 | $805D | func_805D | function | 47 | src/code_804E.s |
 | $808C | func_808C | function | 53 | src/code_804E.s |
@@ -201,10 +204,12 @@ function's branch target; a data block is bytes no path of the trace reached.
 | $81AE | func_81AE | function | 171 | src/code_8155.s |
 | $8259 | func_8259 | function | 88 | src/code_8155.s |
 | $82B1 | func_82B1 | function | 39 | src/code_8155.s |
-| $82D8 | D_82D8 | data (bytes) | 248 | — |
+| $82D8 | D_82D8 | data (pointers) | 8 | — |
+| $82E0 | D_82E0 | data (bytes) | 240 | — |
 | $83D0 | func_83D0 | function | 182 | src/code_83D0.s |
 | $8486 | func_8486 | function | 196 | src/code_83D0.s |
-| $854A | D_854A | data (bytes) | 66 | — |
+| $854A | D_854A | data (pointers) | 4 | — |
+| $854E | D_854E | data (bytes) | 62 | — |
 | $858C | func_858C | function | 350 | src/code_858C.s |
 | $86EA | func_86EA | function | 18 | src/code_858C.s |
 | $86FC | func_86FC | function | 22 | src/code_858C.s |
@@ -215,16 +220,18 @@ function's branch target; a data block is bytes no path of the trace reached.
 | $88A2 | func_88A2 | function | 189 | src/code_8763.s |
 | $895F | func_895F | function | 34 | src/code_8763.s |
 | $8981 | func_8981 | function | 7 | src/code_8763.s |
-| $8988 | func_8988 | function | 179 | src/code_8763.s |
-| $8A3B | D_8A3B | data (bytes) | 66 | — |
+| $8988 | func_8988 | function | 178 | src/code_8763.s |
+| $8A3A | D_8A3A | data (pointers) | 10 | — |
+| $8A44 | D_8A44 | data (bytes) | 57 | — |
 | $8A7D | func_8A7D | function | 31 | src/code_8A7D.s |
 | $8A9C | func_8A9C | function | 119 | src/code_8A7D.s |
 | $8B13 | func_8B13 | function | 33 | src/code_8A7D.s |
 | $8B34 | func_8B34 | function | 79 | src/code_8A7D.s |
-| $8B83 | D_8B83 | data (bytes) | 26 | — |
-| $8B9D | func_8B9D | function | 179 | src/code_8B9D.s |
-| $8C50 | func_8C50 | function | 100 | src/code_8B9D.s |
-| $8CB4 | D_8CB4 | data (bytes) | 362 | — |
+| $8B83 | func_8B83 | function | 26 | src/code_8A7D.s |
+| $8B9D | func_8B9D | function | 179 | src/code_8A7D.s |
+| $8C50 | func_8C50 | function | 100 | src/code_8A7D.s |
+| $8CB4 | D_8CB4 | data (bytes) | 266 | — |
+| $8DBE | D_8DBE | data (pointers) | 96 | — |
 | $8E1E | func_8E1E | function | 10 | src/code_8E1E.s |
 | $8E28 | func_8E28 | function | 10 | src/code_8E1E.s |
 | $8E32 | func_8E32 | function | 10 | src/code_8E1E.s |
@@ -282,4 +289,7 @@ function's branch target; a data block is bytes no path of the trace reached.
 | $966C | func_966C | function | 49 | src/code_8E1E.s |
 | $969D | func_969D | function | 35 | src/code_8E1E.s |
 | $96C0 | func_96C0 | function | 40 | src/code_8E1E.s |
-| $96E8 | D_96E8 | data (bytes) | 4888 | — |
+| $96E8 | D_96E8 | data (pointers) | 18 | — |
+| $96FA | D_96FA | data (bytes) | 1890 | — |
+| $9E5C | D_9E5C | data (pointers) | 24 | — |
+| $9E74 | D_9E74 | data (bytes) | 2956 | — |

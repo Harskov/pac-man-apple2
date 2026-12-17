@@ -11,11 +11,11 @@ Classes of evidence:
 
 | Named with checked evidence | Count |
 |---|---|
-| Game functions | 7 of 232 (225 placeholders, 0 awaiting evidence) |
-| Functions, library included | 7 of 232 (225 placeholders, 0 awaiting evidence) |
+| Game functions | 7 of 233 (226 placeholders, 0 awaiting evidence) |
+| Functions, library included | 7 of 233 (226 placeholders, 0 awaiting evidence) |
 | Types | 0 of 0 (0 placeholders, 0 awaiting evidence) |
 | Members the matched code reaches | 0 of 0 (0 placeholders, 0 awaiting evidence) |
-| Globals the matched code reaches | 9 of 184 (175 placeholders, 0 awaiting evidence) |
+| Globals the matched code reaches | 9 of 193 (184 placeholders, 0 awaiting evidence) |
 
 ## Functions
 

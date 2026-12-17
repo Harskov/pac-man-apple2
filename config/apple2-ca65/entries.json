@@ -33,6 +33,11 @@
       "at": "2026-12-15T22:57:46Z"
     },
     {
+      "addr": "0x8B83",
+      "why": "unreached: 26 bytes ($8B83-$8B9C) right after func_8B34's lda D_0067 / jmp func_8B9D; decodes cleanly as 14 instructions ending in rts with no byte left over, branches within itself ($8B8A, $8B92) and to func_8B9D, and reads/writes D_001F, D_0066, D_0067, D_0078",
+      "at": "2026-12-17T04:28:19Z"
+    },
+    {
       "addr": "0x8E1E",
       "why": "word $00 of the 48-word jump table at $8DBE: func_8C50 loads it ($8C7B lda $8DBE,x; $8C81 lda $8DBF,x) and stores it into the operand of its jsr at $8CA6; the index $00 is in the table at $8CBE (36 of its 256 bytes, first at $8CBE)",
       "at": "2026-12-15T22:56:53Z"
