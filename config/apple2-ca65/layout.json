@@ -268,7 +268,7 @@
       "end": 18649,
       "functions": [
         {
-          "name": "func_48A6",
+          "name": "ChooseKeyboardJoystickMode",
           "addr": 18598,
           "size": 51
         }

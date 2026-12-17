@@ -32,7 +32,7 @@ function's branch target; a data block is bytes no path of the trace reached.
 | $485F | func_485F | function | 9 | src/code_4821.s |
 | $4868 | func_4868 | function | 30 | src/code_4821.s |
 | $4886 | D_4886 | data (bytes) | 32 | — |
-| $48A6 | func_48A6 | function | 51 | src/code_48A6.s |
+| $48A6 | ChooseKeyboardJoystickMode | function | 51 | src/code_48A6.s |
 | $48D9 | D_48D9 | data (bytes) | 86 | — |
 | $492F | NormalOrCustomizedKeyboard | function | 210 | src/code_492F.s |
 | $4A01 | D_4A01 | data (text) | 105 | — |

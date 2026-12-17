@@ -21,8 +21,8 @@
     "matched_code_percent": 0.0,
     "matched_functions": 0,
     "matched_functions_percent": 0.0,
-    "total_code": 9661,
-    "total_functions": 211
+    "total_code": 9687,
+    "total_functions": 212
    },
    "name": "core"
   },
@@ -38,19 +38,6 @@
     "total_functions": 19
    },
    "name": "platform"
-  },
-  {
-   "id": "unlabelled",
-   "measures": {
-    "fuzzy_match_percent": 0.0,
-    "matched_code": 0,
-    "matched_code_percent": 0.0,
-    "matched_functions": 0,
-    "matched_functions_percent": 0.0,
-    "total_code": 26,
-    "total_functions": 1
-   },
-   "name": "unlabelled"
   }
  ],
  "measures": {
@@ -359,7 +346,7 @@
    "functions": [
     {
      "fuzzy_match_percent": 0.0,
-     "name": "func_48A6",
+     "name": "ChooseKeyboardJoystickMode",
      "size": 51
     }
    ],
@@ -1980,8 +1967,7 @@
     "complete": false,
     "module_name": "code_8A7D",
     "progress_categories": [
-     "core",
-     "unlabelled"
+     "core"
     ],
     "source_path": "src/code_8A7D.s"
    },

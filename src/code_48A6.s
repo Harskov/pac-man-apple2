@@ -1,1 +1,1 @@
-; @reference func_48A6
+; @reference ChooseKeyboardJoystickMode

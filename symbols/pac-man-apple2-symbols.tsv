@@ -14,8 +14,8 @@ func_467C	code_467C	function	asm	core	called from func_4689; it reaches no soft 
 func_4689	code_467C	function	asm	core	called from ResetHandler; it reaches no soft switch and no ROM routine
 func_4821	code_4821	function	asm	core	called from MainProgramStart; it reaches no soft switch and no ROM routine
 func_485C	code_4821	function	asm	platform	it reaches the machine through VTAB at $485C
-func_4868	code_4821	function	asm	core	called from BlackWhiteOrColor, HowManyPlayers, NormalOrCustomizedKeyboard; it reaches no soft switch and no ROM routine
-func_48A6	code_48A6	function	asm	platform	it reaches the machine through RDKEY at $48C2
+func_4868	code_4821	function	asm	core	called from BlackWhiteOrColor, ChooseKeyboardJoystickMode, HowManyPlayers; it reaches no soft switch and no ROM routine
+ChooseKeyboardJoystickMode	code_48A6	function	asm	platform	it reaches the machine through RDKEY at $48C2; renamed from func_48A6
 NormalOrCustomizedKeyboard	code_492F	function	asm	platform	it reaches the machine through RDKEY at $494B; renamed from func_492F
 func_4A6A	code_4A6A	function	asm	platform	it reaches the machine through COUT1 at $4A77
 func_5260	code_5260	function	asm	platform	it reaches the machine through KBD at $5292
@@ -163,7 +163,7 @@ func_8A7D	code_8A7D	function	asm	core	called from func_5659, func_8988; it reach
 func_8A9C	code_8A7D	function	asm	core	called from func_8763; it reaches no soft switch and no ROM routine
 func_8B13	code_8A7D	function	asm	core	called from func_895F; it reaches no soft switch and no ROM routine
 func_8B34	code_8A7D	function	asm	core	called from func_88A2; it reaches no soft switch and no ROM routine
-func_8B9D	code_8A7D	function	asm	core	called from func_8B34; it reaches no soft switch and no ROM routine
+func_8B9D	code_8A7D	function	asm	core	called from func_8B34, func_8B83; it reaches no soft switch and no ROM routine
 func_8C50	code_8A7D	function	asm	core	called from func_8763; it reaches no soft switch and no ROM routine
 func_8E1E	code_8E1E	function	asm	core	reached by the trace; it reaches no soft switch and no ROM routine
 func_8E28	code_8E1E	function	asm	core	reached by the trace; it reaches no soft switch and no ROM routine
@@ -231,4 +231,4 @@ func_485F	code_4821	function	asm	core	called from func_4854; it reaches no soft 
 func_5695	code_5659	function	asm	core	reached by the trace; it reaches no soft switch and no ROM routine
 func_56C3	code_5659	function	asm	core	called from func_5695; it reaches no soft switch and no ROM routine
 func_591B	code_5913	function	asm	core	reached by the trace; it reaches no soft switch and no ROM routine
-func_8B83	code_8A7D	function	asm		
+func_8B83	code_8A7D	function	asm	core	reached by the trace; it reaches no soft switch and no ROM routine

@@ -11,8 +11,8 @@ Classes of evidence:
 
 | Named with checked evidence | Count |
 |---|---|
-| Game functions | 7 of 233 (226 placeholders, 0 awaiting evidence) |
-| Functions, library included | 7 of 233 (226 placeholders, 0 awaiting evidence) |
+| Game functions | 8 of 233 (225 placeholders, 0 awaiting evidence) |
+| Functions, library included | 8 of 233 (225 placeholders, 0 awaiting evidence) |
 | Types | 0 of 0 (0 placeholders, 0 awaiting evidence) |
 | Members the matched code reaches | 0 of 0 (0 placeholders, 0 awaiting evidence) |
 | Globals the matched code reaches | 9 of 193 (184 placeholders, 0 awaiting evidence) |
@@ -27,6 +27,7 @@ Classes of evidence:
 | `HowManyPlayers` | 0x4217 | anchored | prints "HOW MANY PLAYERS?" and reads the number, 1 to 5 — checked: references the string 'HOW MANY PLAYERS? (1 - 5) PRESS' |
 | `ResetHandler` | 0x43D2 | anchored | MainProgramStart stores this routine's address in SOFTEVEC, the RESET vector, and in IRQADDR and NMIVEC — checked: its address is stored to SOFTEVEC |
 | `BlackWhiteOrColor` | 0x4824 | anchored | prints "BLACK & WHITE OR COLOR? (B / C)"; no code in the program calls it — checked: references the string 'BLACK & WHITE OR COLOR? (B / C)' |
+| `ChooseKeyboardJoystickMode` | 0x48A6 | anchored | prints "PACMAN CAN BE PLAYED WITH 1. KEYBOAR…", reads 1 or 2 into D_00F5, and jumps to NormalOrCustomizedKeyboard on 1 — checked: references the string 'PACMAN CAN BE PLAYED WITH 1. KEYBOAR…' |
 | `NormalOrCustomizedKeyboard` | 0x492F | anchored | prints "NORMAL OR CUSTOMIZED KEYBOARD (N/C)?", then reads the four movement keys — checked: references the string 'NORMAL OR CUSTOMIZED KEYBOARD (N/C)?…' |
 
 ## Globals
