@@ -12,7 +12,7 @@ The project serves four purposes — preservation, recompilation, porting and le
 | M6 | Complete | later | 229/233 game functions matched; check ok=True |
 | M7 | Documented | later | docs.py check on the tree as it stands: 7 gap(s), first: 229 matched function(s) without a purpose line: ['RelocateProgram', 'MainProgramStart', 'func_4144', 'RankOrCartoonNu...; last recorded ok=None (never run) |
 | M8 | Behaviour-verified | not required | last behaviour compare ok=None at never |
-| M9 | Reverse-engineered | later | names without checked evidence: 0; matches since the last name pass: 229; named types with two layouts: 0 |
+| M9 | Reverse-engineered | done | names without checked evidence: 0; matches since the last name pass: 0; named types with two layouts: 0 |
 | M10 | Designed | later | no design document yet |
 
 Readability debt: 0 function(s) carry a `// !FAKE:` body and 0 carry a lint finding (see CONTRIBUTING.md); a pull request that replaces one with plain source that still matches is welcome.
