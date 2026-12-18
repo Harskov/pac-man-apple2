@@ -1,4 +1,5 @@
-; @reference func_4821
+func_4821:
+        jmp     ChooseKeyboardJoystickMode
 ; prints "BLACK & WHITE OR COLOR? (B / C) " on text page 2, waits for B or C,
 ; stores 0 (B) or 1 (C) in D_001D, and jumps to ChooseKeyboardJoystickMode
 BlackWhiteOrColor:
@@ -35,5 +36,28 @@ func_4854:
 ; func_485F to redirect the row pointer onto text page 2 ($0800-$0BFF)
 func_485C:
         jsr     VTAB
-; @reference func_485F
-; @reference func_4868
+func_485F:
+        lda     D_0029
+        and     #$03
+        ora     #$08
+        sta     D_0029
+        rts
+; fills text page 2 ($0800-$0BFF) with spaces and sets D_0024 and D_0025 to 0
+func_4868:
+        lda     #$00
+        sta     D_0025
+        sta     D_0024
+        ldx     #$04
+        ldy     #$00
+@L_4872:
+        lda     #$A0
+@L_4874:
+        sta     D_0800,y   ; the inc below steps the high byte from $08 to $0B, then it is set back to $08
+        iny
+        bne     @L_4874
+        inc     @L_4874+2
+        dex
+        bne     @L_4872
+        lda     #$08
+        sta     @L_4874+2
+        rts
