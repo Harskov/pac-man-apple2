@@ -7,9 +7,8 @@ func_467C:
         sta     D_0068
         cld
         rts
-; Moves the objects at $60 and $70 left two pixels per step until $60 falls below $4F.
-; Then moves them right, and stops when $70 comes within 5 of $60 and $68 reaches $32.
-; Probably a cartoon between levels; the evidence for that is only the shape of the two loops.
+; The title page's chase, after ResetHandler: the ghosts follow Pac-Man ($60) left until he passes $4F,
+; then he turns and eats each ghost he reaches, doubling $68; at $68 = $32 the demonstration game starts.
 func_4689:
         lda     #$70
         sta     D_005E

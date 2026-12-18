@@ -7,10 +7,10 @@ The project serves four purposes — preservation, recompilation, porting and le
 | M1 | Contributable | done | public-build.json ok=True; matched outside their unit: 0 |
 | M2 | Identified | done | name pass closed: True; unlabelled game functions: 0; review pending: 0 |
 | M3 | Platform boundary | done | 19/19 platform functions matched; PLATFORM.md present |
-| M4 | Core | current | 208/212 core functions matched; FORMATS.md missing |
+| M4 | Core | current | 208/212 core functions matched; FORMATS.md present |
 | M5 | Gameplay | done | 0/0 gameplay functions matched (no function carries the label) |
 | M6 | Complete | later | 229/233 game functions matched; check ok=True |
-| M7 | Documented | later | docs.py check on the tree as it stands: 7 gap(s), first: 229 matched function(s) without a purpose line: ['RelocateProgram', 'MainProgramStart', 'func_4144', 'RankOrCartoonNu...; last recorded ok=None (never run) |
+| M7 | Documented | done | docs.py check ok on the tree as it stands; last recorded ok=True (2026-12-18T19:03:54Z) |
 | M8 | Behaviour-verified | not required | last behaviour compare ok=None at never |
 | M9 | Reverse-engineered | done | names without checked evidence: 0; matches since the last name pass: 0; named types with two layouts: 0 |
 | M10 | Designed | later | no design document yet |
