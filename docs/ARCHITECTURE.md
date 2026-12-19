@@ -49,7 +49,7 @@ goes back to the demonstration. Ctrl-V followed by Ctrl-C opens `RankOrCartoonNu
   - `func_86EA` moves the four ghosts. Each ghost's 20-byte record is copied into D_0070-D_0083, moved by `func_8763`, and
     copied back. Moving a ghost also checks whether it has caught Pac-Man (`func_8B34`).
   - `func_6A7C` shows, times and removes the bonus item.
-  - `func_570C` makes the energizers flash and the current player's label flash until the turn starts.
+  - `func_570C` makes the energizers flash and, through `func_58B3`, flashes the current player's label throughout the turn (once per Pac-Man movement step, when `D_0059` reaches 1).
 
 The loop has no frame clock. Each mover counts its own delay down once per pass. The delays come from tables indexed by the
 rank (`func_6D1E` returns the rank, at most 15), so Pac-Man and the ghosts speed up as the rank rises.
@@ -91,5 +91,4 @@ rank (`func_6D1E` returns the rank, at most 15), so Pac-Man and the ghosts speed
 - **$0C00-$1DFF**, below the relocated program, holds each player's saved maze. The word table after `func_5394` gives
   the areas: $0C00, $1000, $1380, $1700 and $1A80 for players 1-5.
 
-What is not known: the order of the ghosts' records does not say which ghost is which character. The tables behind the
-junction routines (D_8CB4, D_8DBE) are read but not decoded on this page.
+What is not known: the tables behind the junction routines (D_8CB4, D_8DBE) are read but not decoded on this page. `ResetHandler` pairs ghost records 1–4 with the title-screen names Shadow/Inky (1), Speedy/Pinky (2), Bashful/Blinky (3) and Pokey/Clyde (4).

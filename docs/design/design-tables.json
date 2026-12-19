@@ -1,0 +1,32 @@
+{
+  "schema": 1,
+  "levels": {
+    "label": "Rank",
+    "source": "prose",
+    "reason": "The Apple II binary stores a single maze in data blocks (D_5DBF walls, D_61CA+$3F0 cells, D_760A junctions) and varies ranks through rank-indexed tables; section 10 is written from the matched loaders rather than generated from design-facts.json.",
+    "order": [],
+    "exclude": [],
+    "display": {}
+  },
+  "groups": {},
+  "beat": {
+    "columns": []
+  },
+  "pacing": {
+    "title": "Rank difficulty parameters",
+    "y_label": "Value",
+    "group": null,
+    "axis": {}
+  },
+  "schedule": {
+    "columns": []
+  },
+  "elements": {
+    "rows": []
+  },
+  "seeds": {
+    "cell": 1,
+    "columns": [],
+    "idea": {}
+  }
+}
