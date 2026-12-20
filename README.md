@@ -26,7 +26,7 @@ with AI assistance, and accepted only when the pinned toolchain rebuilt it to ma
 
 ## Progress
 
-**233 of 233 game functions are matched** (11,111 of 11,111 bytes of code, 100.0 %). 8 of the matched and 8 of all game functions carry a name whose evidence a script checked; so do 9 of 193 globals the matched code reaches; 233 functions carry a subsystem label. Every name and its evidence: [docs/NAMES.md](docs/NAMES.md).
+**233 of 233 game functions are matched** (11,111 of 11,111 bytes of code, 100.0 %). 10 of the matched and 10 of all game functions carry a name whose evidence a script checked; so do 9 of 193 globals the matched code reaches; 233 functions carry a subsystem label. Every name and its evidence: [docs/NAMES.md](docs/NAMES.md).
 
 | Milestone | Status | Exit judged on |
 |---|---|---|
@@ -38,8 +38,8 @@ with AI assistance, and accepted only when the pinned toolchain rebuilt it to ma
 | M6 Complete | done | 233/233 game functions matched; check ok=True |
 | M7 Documented | done | docs.py check ok on the tree as it stands; last recorded ok=True (2026-12-20T06:20:14Z) |
 | M8 Behaviour-verified | not required | last behaviour compare ok=None at never |
-| M9 Reverse-engineered | current | names without checked evidence: 0; matches since the last name pass: 3; named types with two layouts: 0 |
-| M10 Designed | later | GAME-DESIGN-DOCUMENT.md Draft; gdd.py check ok=True; written at 229 of 233 game functions matched; last name pass 2026-12-18T02:42:44Z; now 233 of 233 game functions matched; last name pass 2026-12-18T02:42:44Z |
+| M9 Reverse-engineered | done | names without checked evidence: 0; matches since the last name pass: 0; named types with two layouts: 0 |
+| M10 Designed | current | GAME-DESIGN-DOCUMENT.md Draft; gdd.py check ok=True; written at 229 of 233 game functions matched; last name pass 2026-12-18T02:42:44Z; now 233 of 233 game functions matched; last name pass 2026-12-20T06:24:25Z; former names: 2 |
 
 The milestones and why they come in this order: [ROADMAP.md](ROADMAP.md).
 

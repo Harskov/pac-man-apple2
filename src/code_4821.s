@@ -1,4 +1,4 @@
-func_4821:
+ToChooseKeyboardJoystickMode:
         jmp     ChooseKeyboardJoystickMode
 ; prints "BLACK & WHITE OR COLOR? (B / C) " on text page 2, waits for B or C,
 ; stores 0 (B) or 1 (C) in D_001D, and jumps to ChooseKeyboardJoystickMode

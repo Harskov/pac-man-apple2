@@ -69,7 +69,7 @@
       "end": 16860,
       "functions": [
         {
-          "name": "func_4144",
+          "name": "ToHowManyPlayers",
           "addr": 16708,
           "size": 3
         },
@@ -219,7 +219,7 @@
       "end": 18566,
       "functions": [
         {
-          "name": "func_4821",
+          "name": "ToChooseKeyboardJoystickMode",
           "addr": 18465,
           "size": 3
         },

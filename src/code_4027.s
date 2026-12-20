@@ -24,5 +24,5 @@ MainProgramStart:
         sta     PWREDUP
         lda     #$4C            ; JMP opcode for NMIVEC
         sta     NMIVEC
-        jsr     func_4821
+        jsr     ToChooseKeyboardJoystickMode
         jmp     ResetHandler

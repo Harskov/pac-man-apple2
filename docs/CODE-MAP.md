@@ -5,7 +5,7 @@
 | `RelocateProgram` | `src/code_1000.s` | code_1000 | code_1000 | matched | platform |
 | `MainProgramStart` | `src/code_4027.s` | code_4027 | code_4027 | matched | platform |
 | `RankOrCartoonNumber` | `src/code_4144.s` | code_4144 | code_4144 | matched | platform |
-| `func_4144` | `src/code_4144.s` | code_4144 | code_4144 | matched | core |
+| `ToHowManyPlayers` | `src/code_4144.s` | code_4144 | code_4144 | matched | core |
 | `HowManyPlayers` | `src/code_4217.s` | code_4217 | code_4217 | matched | platform |
 | `func_42D0` | `src/code_42D0.s` | code_42D0 | code_42D0 | matched | core |
 | `func_4316` | `src/code_42D0.s` | code_42D0 | code_42D0 | matched | core |
@@ -16,7 +16,7 @@
 | `func_467C` | `src/code_467C.s` | code_467C | code_467C | matched | core |
 | `func_4689` | `src/code_467C.s` | code_467C | code_467C | matched | core |
 | `BlackWhiteOrColor` | `src/code_4821.s` | code_4821 | code_4821 | matched | platform |
-| `func_4821` | `src/code_4821.s` | code_4821 | code_4821 | matched | core |
+| `ToChooseKeyboardJoystickMode` | `src/code_4821.s` | code_4821 | code_4821 | matched | core |
 | `func_4854` | `src/code_4821.s` | code_4821 | code_4821 | matched | platform |
 | `func_485C` | `src/code_4821.s` | code_4821 | code_4821 | matched | platform |
 | `func_485F` | `src/code_4821.s` | code_4821 | code_4821 | matched | core |

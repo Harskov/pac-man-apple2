@@ -120,7 +120,7 @@ positions and pictures named here.
 
 ## Functions
 
-- `func_4144`
+- `ToHowManyPlayers`
 - `func_42D0`
 - `func_4316`
 - `func_4338`
@@ -128,7 +128,7 @@ positions and pictures named here.
 - `func_44F1`
 - `func_467C`
 - `func_4689`
-- `func_4821`
+- `ToChooseKeyboardJoystickMode`
 - `func_485F`
 - `func_4868`
 - `func_52FC`

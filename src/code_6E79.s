@@ -149,7 +149,7 @@ func_6F5E:
 @L_6F76:
         rts
 ; reads a waiting key: returns its direction (0 down, 1 up, 2 right, 3 left) with the carry clear,
-; else the carry set; Ctrl-S and Esc act here, and Space jumps to func_4144 while D_00E8 is set
+; else the carry set; Ctrl-S and Esc act here, and Space jumps to ToHowManyPlayers while D_00E8 is set
 func_6F77:
         lda     KBD
         bpl     @L_6FCE
@@ -178,7 +178,7 @@ func_6F77:
         cmp     #$A0
         bne     @L_6FCE
 @L_6FAE:
-        jmp     func_4144
+        jmp     ToHowManyPlayers
 @L_6FB1:
         cmp     #$C1    ; 'A', the up key until NormalOrCustomizedKeyboard stores another
         beq     @L_6FCA

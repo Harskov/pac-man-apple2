@@ -1,7 +1,7 @@
 name	unit	kind	status	label	evidence
 RelocateProgram	code_1000	function	matched	platform	DOS enters the program here; renamed from func_1000
 MainProgramStart	code_4027	function	matched	platform	the loader hands over to it; renamed from func_4027
-func_4144	code_4144	function	matched	core	called from RankOrCartoonNumber, func_6F77; it reaches no soft switch and no ROM routine
+ToHowManyPlayers	code_4144	function	matched	core	called from RankOrCartoonNumber, func_6F77; it reaches no soft switch and no ROM routine; renamed from func_4144
 RankOrCartoonNumber	code_4144	function	matched	platform	it reaches the machine through GETLN1 at $4163; renamed from func_4147
 HowManyPlayers	code_4217	function	matched	platform	it reaches the machine through RDKEY at $4233; renamed from func_4217
 func_42D0	code_42D0	function	matched	core	called from ResetHandler; it reaches no soft switch and no ROM routine
@@ -12,7 +12,7 @@ func_44E8	code_43D2	function	matched	core	called from ResetHandler; it reaches n
 func_44F1	code_43D2	function	matched	core	called from ResetHandler; it reaches no soft switch and no ROM routine
 func_467C	code_467C	function	matched	core	called from func_4689; it reaches no soft switch and no ROM routine
 func_4689	code_467C	function	matched	core	called from ResetHandler; it reaches no soft switch and no ROM routine
-func_4821	code_4821	function	matched	core	called from MainProgramStart; it reaches no soft switch and no ROM routine
+ToChooseKeyboardJoystickMode	code_4821	function	matched	core	called from MainProgramStart; it reaches no soft switch and no ROM routine; renamed from func_4821
 func_485C	code_4821	function	matched	platform	it reaches the machine through VTAB at $485C
 func_4868	code_4821	function	matched	core	called from BlackWhiteOrColor, ChooseKeyboardJoystickMode, HowManyPlayers; it reaches no soft switch and no ROM routine
 ChooseKeyboardJoystickMode	code_48A6	function	matched	platform	it reaches the machine through RDKEY at $48C2; renamed from func_48A6

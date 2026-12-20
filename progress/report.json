@@ -114,7 +114,7 @@
    "functions": [
     {
      "fuzzy_match_percent": 100.0,
-     "name": "func_4144",
+     "name": "ToHowManyPlayers",
      "size": 3
     },
     {
@@ -291,7 +291,7 @@
    "functions": [
     {
      "fuzzy_match_percent": 100.0,
-     "name": "func_4821",
+     "name": "ToChooseKeyboardJoystickMode",
      "size": 3
     },
     {

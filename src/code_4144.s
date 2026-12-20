@@ -1,4 +1,4 @@
-func_4144:
+ToHowManyPlayers:
         jmp     HowManyPlayers
 ; asks "RANK OR CARTOON?": on 'C', plays cartoon 1-3 via D_0055 (2, 5, or 9);
 ; otherwise parses a 1-21 rank and patches func_54D4+$D before returning to HowManyPlayers
@@ -43,7 +43,7 @@ RankOrCartoonNumber:
 @L_4197:
         sta     D_0055
         jsr     func_8155
-        jmp     func_4144
+        jmp     ToHowManyPlayers
 @L_419F:
         ldx     #$00
 @L_41A1:
@@ -78,4 +78,4 @@ RankOrCartoonNumber:
         and     #$0F
         bne     @L_41CC
 @L_41D9:
-        jmp     func_4144
+        jmp     ToHowManyPlayers

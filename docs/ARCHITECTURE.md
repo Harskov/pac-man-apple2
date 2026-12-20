@@ -11,7 +11,7 @@ the parts and the memory they share. The subsystem pages are [core](core.md), [p
    Monitor's input and output routines (SETKBD, SETVID) and jumps to `MainProgramStart`.
 2. `MainProgramStart` (`src/code_4027.s`) sets one player, colour mode (D_001D = 1) and the demonstration flag (D_00E8 = 1).
    It points the RESET, NMI and IRQ vectors at `ResetHandler` and writes the power-up byte, so RESET restarts the game instead
-   of booting the disk. It then calls `func_4821`, which jumps to `ChooseKeyboardJoystickMode`.
+   of booting the disk. It then calls `ToChooseKeyboardJoystickMode`, which jumps to `ChooseKeyboardJoystickMode`.
 3. `ChooseKeyboardJoystickMode` asks "PACMAN CAN BE PLAYED WITH 1. KEYBOARD 2. APPLE JOYSTICK" on text page 2. After 1,
    `NormalOrCustomizedKeyboard` can store four other keys for left, right, up and down. Each key goes into a compare
    operand of `func_6F77`, the key reader.
@@ -30,7 +30,7 @@ and each ghost he reaches doubles the points value D_0068 (2, 4, 8, 16, in hundr
 When D_0068 reaches $32, `func_4689` sets D_00E8 and starts the demonstration game at `func_5303`. In this game Pac-Man
 takes his moves from the list at D_47DA (`func_7861` reads one byte through gPointer_1B at each junction) instead of from
 the player. While D_00E8 is set, no sound plays and no points are scored, and "GAME OVER" stays on the screen
-(`func_5850`, `func_58B3`). Space, read by `func_6F77`, jumps through `func_4144` to `HowManyPlayers`.
+(`func_5850`, `func_58B3`). Space, read by `func_6F77`, jumps through `ToHowManyPlayers` to `HowManyPlayers`.
 
 `HowManyPlayers` (`src/code_4217.s`) asks "HOW MANY PLAYERS? (1 - 5)". Return then starts a game at `func_52FC`, and Space
 goes back to the demonstration. Ctrl-V followed by Ctrl-C opens `RankOrCartoonNumber`. That question sets the starting rank
