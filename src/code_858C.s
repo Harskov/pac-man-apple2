@@ -1,6 +1,7 @@
 ; Draws a fixed set of segments with func_8173 and func_8180, then steps four 20-byte records at $84.
 ; Each pass copies a record to $70 and back. Every 18th pass, the code moves the record by 2.
-; The loop repeats until $85 reaches $43; the drawing and wait calls that follow probably finish the scene.
+; The loop repeats until $85 reaches $43. Then the code draws a short line on each side of
+; Pac-Man and turns him between the lines.
 func_858C:
         jsr     func_6F46
         jsr     func_6F2F

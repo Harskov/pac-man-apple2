@@ -1,5 +1,6 @@
 ; Counts down the delay at $59 and returns until it reaches zero. Then it reloads the delay from a table,
-; probably picks the next direction at $62 from the maze cell, and moves the position at $60/$61 by 2.
+; takes the next direction (D_0062) from the junction record at gPointer_16 when Pac-Man stands on a junction,
+; and moves his position (D_0060, D_0061) by 2.
 func_7861:
         lda     D_00F5
         bne     @L_7868

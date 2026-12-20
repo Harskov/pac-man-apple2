@@ -305,8 +305,8 @@ func_88A2:
         jsr     func_895F
         dec     D_007C
         rts
-; calls func_8B13, then, if bit 0 of the byte at (gPointer_16) is set, scales D_007B and D_007C
-; with func_8981 (x3), adds $3B and $05, stores them in D_000C and D_0010 and calls func_6172
+; redraws the dot in the ghost's cell when the maze table still holds one there (bit 0 of the cell):
+; x is 6 times the column D_007B plus $3B, and the row is 6 times D_007C plus $05
 func_895F:
         jsr     func_8B13
         ldy     #$00

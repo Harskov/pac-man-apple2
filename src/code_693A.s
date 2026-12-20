@@ -37,7 +37,7 @@ func_696A:
         sta     D_0004
         lda     func_6978+$1B,x
         sta     D_0010
-; fills 12 rows of 8 bytes of $80 each, starting at the column in D_0004 and the row in D_0010; probably blanks a block of the hi-res screen
+; fills 12 rows of 8 bytes of $80 each, starting at the column in D_0004 and the row in D_0010: a black block on hi-res page 1
 func_6978:
         lda     #$0C
         sta     D_0018
@@ -59,7 +59,7 @@ func_6978:
         .byte   $20,$33,$20,$5E
 func_699E:
         jsr     func_7D9A
-; Runs ten passes. Each pass ANDs three table bytes into the bytes at (gPointer_12),y and sets bit 7 of each; what it draws is not known.
+; Erases a figure, 10 rows of 3 bytes at x D_000C, row D_0010: ANDs each byte with a mask of the table at D_69CD and sets bit 7.
 func_69A1:
         lda     #$F6
         sta     D_0018

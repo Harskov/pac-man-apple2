@@ -1,4 +1,4 @@
-; Calls func_6A20 with D_96FA+$4EC in Y:A and func_6CE8 three times with X = $FF (probably a pause).
+; Calls func_6A20 with D_96FA+$4EC in Y:A and func_6CE8 three times with X = $FF, a wait.
 ; Then it walks the word table D_7F05 from entry 6 down to entry 1, setting the pointer at $16-$17 to each word before func_7E1F draws it.
 func_7EC0:
         jsr     func_7D80

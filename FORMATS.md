@@ -31,7 +31,11 @@ There is one maze. Every rank uses it, and the rank changes only the tables read
 - **Junctions.** D_760A holds 8-byte records: x, row, then the junction reached in each direction 0-3 ($FF for a wall).
   `func_7861` and `func_8763` read the first six bytes; the last two are not read by either. The first record is $41, $0B,
   then 6, $FF, 1, $FF. Junctions $1A and $1D are the ends of the side tunnel, and $17 and $18 are the door of the ghost
-  house.
+  house. The block holds 64 records.
+- **Junction routines.** D_8CB4 is 266 bytes. Its first five words give a target for each ghost number, the row and then
+  x; word 0 is unused, because the ghosts are numbered 1-4. From D_8CB4+$A there are 4 bytes for each of the 64 junctions,
+  one for each ghost: the number of the routine, 0 to $2F, that chooses the ghost's way there. D_8DBE holds the 48
+  addresses of those routines (`func_8C50`).
 - **Start positions.** D_5446 holds Pac-Man's 14 bytes (D_0060-D_006D) and the four ghosts' 20-byte records
   (`func_53E6`). Pac-Man starts at x $8B, row $8F, and the first ghost at the house door, x $8B, row $47.
 - **Tables by rank.** `func_6D1E` caps the rank at 15 for most tables; `func_6D27` caps it at 21, and `func_6F13` at 26.

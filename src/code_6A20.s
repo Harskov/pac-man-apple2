@@ -17,7 +17,7 @@ func_6A20:
         jsr     func_5933
         jsr     func_780A
 @L_6A3F:
-        jsr     func_5B58          ; probably points gPointer_12 at row D_0010
+        jsr     func_5B58          ; points gPointer_12 at row D_0010
         ldx     D_0003
         ldy     D_0004
         lda     D_001A

@@ -18,6 +18,6 @@ The game's own words come from its strings; the others name what the code does, 
 | eyes | a ghost's state after it is eaten (D_0079): it returns to the ghost house on its own way | `func_8B9D`, `func_8C50` |
 | ghost house | the box in the middle of the maze that the ghosts leave by the door at x $8B, row $47 | `func_8988`, `func_8A7D` |
 | direction list | each ghost's page in $0800-$0BFF holding the directions it takes at the next junctions | `func_6E79`, `func_8C50` |
-| junction routine | a routine in `src/code_8E1E.s` that returns a ghost's direction toward a target at one junction | `func_8C50` |
+| junction routine | one of 48 routines in `src/code_8E1E.s` that return a ghost's direction at a junction; four serve the 30 corners, and the others each serve one junction and compare the ghost's position with a target | `func_8C50`, D_8CB4, D_8DBE |
 | bonus item | the picture shown under the ghost house after 64 dots and every 96 after; its value grows with the rank | `func_6A7C`, `func_6CB2` |
 | colour group | bit 7 of a hi-res byte, which selects one of two pairs of colours | `func_5CF6`, `func_88A2` |

@@ -1,6 +1,5 @@
-; Tests four bytes: $625D, $6271, $657D and $6591.
-; For each nonzero byte, sets the position in D_000C/D_0010 and calls func_7819.
-; The positions are pairs of $3F or $D6 with $15 or $8D, probably the four corners of the maze.
+; Erases each energizer that the maze table still holds, through func_7819. The four cells are
+; D_61CA+$93, +$A7, +$3B3 and +$3C7, near the corners of the maze: x $3F or $D6, row $15 or $8D.
 func_5743:
         lda     #$00
         sta     D_000D
@@ -71,9 +70,8 @@ func_5743:
         jsr     func_7819
 @L_57BD:
         rts
-; Calls func_61B6 once for each of four table bytes at $625D, $6271, $657D and $6591 that is nonzero.
-; Before each call it sets D_000C and D_0010 to one of four corner pairs: $40 or $D6 with $16 or $8E.
-; The pairs are probably screen positions, and func_61B6 probably draws the item kept in that byte.
+; Draws each energizer that the maze table still holds, through func_61B6. The cells are the four
+; that func_5743 reads, and the positions are x $40 or $D6, row $16 or $8E.
 func_57BE:
         lda     #$00
         sta     D_000D

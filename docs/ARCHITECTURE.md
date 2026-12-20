@@ -91,4 +91,4 @@ rank (`func_6D1E` returns the rank, at most 15), so Pac-Man and the ghosts speed
 - **$0C00-$1DFF**, below the relocated program, holds each player's saved maze. The word table after `func_5394` gives
   the areas: $0C00, $1000, $1380, $1700 and $1A80 for players 1-5.
 
-What is not known: the tables behind the junction routines (D_8CB4, D_8DBE) are read but not decoded on this page. `ResetHandler` pairs ghost records 1–4 with the title-screen names Shadow/Inky (1), Speedy/Pinky (2), Bashful/Blinky (3) and Pokey/Clyde (4).
+What is not known: the device that `func_6FD0` reads through BUTN0 (see [platform](platform.md)). `ResetHandler` pairs ghost records 1–4 with the title-screen names Shadow/Inky (1), Speedy/Pinky (2), Bashful/Blinky (3) and Pokey/Clyde (4).

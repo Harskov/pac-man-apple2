@@ -51,15 +51,26 @@ Each ghost is a 20-byte record: D_0084, D_0098, D_00AC and D_00C0. `func_86FC` c
 longer while frightened, shorter as eyes, and doubled in the side tunnel.
 
 A ghost follows its direction list, one page of $0800-$0BFF each (gPointer_75, D_0077). At a junction whose list byte asks
-for a choice, `func_8C50` calls one of the junction routines in `src/code_8E1E.s` through the table D_8DBE. Each junction
-routine returns the direction toward a target. The target is Pac-Man's position, or the ghost's own point from D_8CB4
-while the ghost is frightened or while D_00E9 is set. `func_808C` switches D_00E9 on a timer (1 for $8C counts, then 0
+for a choice, `func_8C50` calls one of the 48 junction routines in `src/code_8E1E.s`. It reads the routine's number from
+D_8CB4+$A, which has one byte for each junction and ghost, and the routine's address from D_8DBE:
+
+- 30 junctions are corners with two exits. They share the first four routines (`func_8E1E`, `func_8E28`, `func_8E32`,
+  `func_8E3C`), one for each shape of corner. The routine returns the exit the ghost did not come in by and reads no target.
+- The other 34 junctions have three or four exits, and each has a routine of its own. The routine compares the ghost's
+  position with a target and returns a direction.
+- At 10 of those 34 junctions, one ghost has a second routine: ghost 1 at junction $0C, ghost 2 at $08, $1A and $25,
+  ghost 3 at $21, $2C and $3E, and ghost 4 at $0A, $14 and $1E.
+
+The target is Pac-Man's position. While the ghost is frightened or D_00E9 is set, the target is the ghost's own point near
+a corner of the maze, from the first words of D_8CB4: x $C9, row $19 for ghost 1, x $51, row $19 for ghost 2, x $51,
+row $87 for ghost 3 and x $C9, row $87 for ghost 4. `func_808C` switches D_00E9 on a timer (1 for $8C counts, then 0
 for $258) and reverses every ghost at each switch (`func_80C1`). Eyes take their way home from the table at
 D_9E74+$4EC. Inside the house `func_8988` moves the ghost along fixed points to the door at x $8B, row $47.
 
 `func_88A2` draws a ghost from the pointer table at D_9E5C: its own picture, the frightened one, or the eyes. Near the end
 of the frightened time, the frightened picture flashes. A ghost's picture can cover a dot, so `func_895F` redraws the dot
-of each cell a ghost leaves. `func_8B34` decides a catch when a ghost and Pac-Man share a column or row less than 6
+of each cell a ghost leaves, when the cell that `func_8B13` points at still holds one. `func_8B34` decides a catch when a
+ghost and Pac-Man share a column or row less than 6
 pixels apart. `func_8B9D` then either eats the ghost or kills Pac-Man (see ARCHITECTURE).
 
 ## Scores, lives and the bonus item
@@ -95,15 +106,17 @@ calls or jumps to it. The title chase is `func_4689`.
 Everything is drawn on hi-res page 1 by ORing bytes into place:
 
 - `func_5933` turns an x into a byte column and a bit position, because a hi-res byte holds 7 pixels.
-- `func_5B58` gives a row's address in gPointer_12.
+- `func_5B58` gives a row's address in gPointer_12, from the table of 192 row addresses at D_5B67.
+- `func_5913` sets one pixel of a line with a mask from the table after `func_591B`. `func_591B` itself would clear a pixel,
+  but no instruction calls or jumps to it.
 - Figures are 10 rows of 3 bytes, kept in seven copies, one for each bit position, $1E bytes apart (`func_780A`,
   `func_6A20`). `func_7E1F` shifts a single copy at run time instead.
 - Digits and the energizer are 8 rows of 2 bytes (`func_693A`).
 - `func_69A1` and `func_7819` erase by ANDing masks.
 - Bit 7 of each byte selects the colour group: `func_6A20` clears it for a figure, and D_001E sets it for a line.
 
-What is not known: which junction each routine of `src/code_8E1E.s` serves, which needs the tables D_8CB4 and D_8DBE
-decoded; and what the cartoons show beyond the positions and pictures named here.
+What is not known: why ten junctions have a second routine for one ghost; and what the cartoons show beyond the
+positions and pictures named here.
 
 ## Functions
 
@@ -174,5 +187,6 @@ decoded; and what the cartoons show beyond the positions and pictures named here
 - the maze table and its full copy: `func_5331` and `func_6113` in `src/code_5260.s` and `src/code_6113.s`; 248 non-zero cells, 244 of them 1 and 4 of them 2
 - the strings "READY!" and "GAME OVER" are pictures (D_5890, D_811D in `assets/MANIFEST.json`), drawn by `func_5850` and `func_80E3`
 - the ghost records and their copy: `func_86FC` and `func_8712` in `src/code_858C.s`
+- the junction routines: `func_8C50` in `src/code_8A7D.s` reads D_8CB4 (266 bytes: five words, then 64 junctions of 4 bytes) and D_8DBE (48 addresses)
 - the delays by rank: D_7843 and D_8723 in `assets/MANIFEST.json`, read by `func_7861` and `func_8763`
 - the bonus values: D_6CD4, read by `func_6CB2` in `src/code_6CB2.s`
