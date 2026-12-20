@@ -33,7 +33,7 @@
 | `func_531E` | `src/code_5260.s` | code_5260 | code_5260 | matched | core |
 | `func_5331` | `src/code_5260.s` | code_5260 | code_5260 | matched | core |
 | `func_5360` | `src/code_5260.s` | code_5260 | code_5260 | matched | core |
-| `func_537C` | `src/code_5260.s` | code_5260 | code_5260 | wip | core |
+| `func_537C` | `src/code_5260.s` | code_5260 | code_5260 | matched | core |
 | `func_5394` | `src/code_5260.s` | code_5260 | code_5260 | matched | core |
 | `func_53BE` | `src/code_5260.s` | code_5260 | code_5260 | matched | core |
 | `func_53CF` | `src/code_5260.s` | code_5260 | code_5260 | matched | core |
@@ -57,9 +57,9 @@
 | `func_58E7` | `src/code_58B3.s` | code_58B3 | code_58B3 | matched | core |
 | `func_58FA` | `src/code_58B3.s` | code_58B3 | code_58B3 | matched | core |
 | `func_5913` | `src/code_5913.s` | code_5913 | code_5913 | matched | core |
-| `func_591B` | `src/code_5913.s` | code_5913 | code_5913 | wip | core |
+| `func_591B` | `src/code_5913.s` | code_5913 | code_5913 | matched | core |
 | `func_5933` | `src/code_5913.s` | code_5913 | code_5913 | matched | core |
-| `func_5B58` | `src/code_5B58.s` | code_5B58 | code_5B58 | wip | core |
+| `func_5B58` | `src/code_5B58.s` | code_5B58 | code_5B58 | matched | core |
 | `func_5CE7` | `src/code_5CE7.s` | code_5CE7 | code_5CE7 | matched | core |
 | `func_5CF0` | `src/code_5CE7.s` | code_5CE7 | code_5CE7 | matched | core |
 | `func_5CF6` | `src/code_5CE7.s` | code_5CE7 | code_5CE7 | matched | core |
@@ -173,7 +173,7 @@
 | `func_8988` | `src/code_8763.s` | code_8763 | code_8763 | matched | core |
 | `func_8A7D` | `src/code_8A7D.s` | code_8A7D | code_8A7D | matched | core |
 | `func_8A9C` | `src/code_8A7D.s` | code_8A7D | code_8A7D | matched | core |
-| `func_8B13` | `src/code_8A7D.s` | code_8A7D | code_8A7D | wip | core |
+| `func_8B13` | `src/code_8A7D.s` | code_8A7D | code_8A7D | matched | core |
 | `func_8B34` | `src/code_8A7D.s` | code_8A7D | code_8A7D | matched | core |
 | `func_8B83` | `src/code_8A7D.s` | code_8A7D | code_8A7D | matched | core |
 | `func_8B9D` | `src/code_8A7D.s` | code_8A7D | code_8A7D | matched | core |

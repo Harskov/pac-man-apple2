@@ -81,7 +81,31 @@ func_8A9C:
         lda     #$00
         sta     D_007D
         beq     @L_8AB5
-; @reference func_8B13
+; points gPointer_16 at row D_007C of column D_007B in the maze table at D_61CA+$70, 32 bytes a column
+func_8B13:
+        lda     #>(D_61CA+$70)
+        sta     gPointerHi_17
+        lda     D_007B
+        asl     a
+        asl     a
+        asl     a
+        asl     a
+        bcc     @L_8B23
+        inc     gPointerHi_17           ; bit 4 of the column is worth two pages
+        inc     gPointerHi_17
+@L_8B23:
+        asl     a
+        bcc     @L_8B28
+        inc     gPointerHi_17           ; bit 3 is worth one
+@L_8B28:
+        clc
+        adc     D_007C
+        adc     #<(D_61CA+$70)
+        bcc     @L_8B31
+        inc     gPointerHi_17
+@L_8B31:
+        sta     gPointer_16
+        rts
 func_8B34:
         lda     D_0060
         cmp     D_0070

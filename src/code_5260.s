@@ -155,7 +155,24 @@ func_5360:
         clc
         adc     #$03
         sta     gPointerHi_17
-; @reference func_537C
+; copies $380 bytes from (gPointer_14) to (gPointer_16), the highest address first: the lower $80 bytes
+; of the last page, then the three whole pages below it; func_5360 and func_5394 add $300 to both pointers
+func_537C:
+        ldx     #$03
+        ldy     #$7F
+@L_5380:
+        lda     (gPointer_14),y
+        sta     (gPointer_16),y
+        dey
+        bne     @L_5380
+        lda     (gPointer_14),y
+        sta     (gPointer_16),y
+        dey                             ; $FF: each further page is copied whole
+        dec     gPointerHi_17
+        dec     gPointerHi_15
+        dex
+        bpl     @L_5380
+        rts
 ; Loads a pointer from a table of words indexed by D_0050 (adding 3 to its high byte),
 ; sets a second pointer to D_61CA+$70 plus $300 ($653A), then branches to func_537C (the bne is always taken).
 func_5394:

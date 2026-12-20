@@ -27,7 +27,7 @@ func_530F	code_5260	function	matched	core	called from func_6CF4; it reaches no s
 func_531E	code_5260	function	matched	core	called from func_5303, func_6CF4; it reaches no soft switch and no ROM routine
 func_5331	code_5260	function	matched	core	called from func_531E, func_54D4; it reaches no soft switch and no ROM routine
 func_5360	code_5260	function	matched	core	called from func_8B9D; it reaches no soft switch and no ROM routine
-func_537C	code_5260	function	wip	core	called from func_5394; it reaches no soft switch and no ROM routine
+func_537C	code_5260	function	matched	core	called from func_5394; it reaches no soft switch and no ROM routine
 func_5394	code_5260	function	matched	core	called from func_54D4, func_8B9D; it reaches no soft switch and no ROM routine
 func_53BE	code_5260	function	matched	core	called from func_531E, func_54D4, func_8B9D; it reaches no soft switch and no ROM routine
 func_53CF	code_5260	function	matched	core	called from func_53E6, func_550A, func_5659; it reaches no soft switch and no ROM routine
@@ -50,7 +50,7 @@ func_58E7	code_58B3	function	matched	core	called from func_58B3; it reaches no s
 func_58FA	code_58B3	function	matched	core	called from func_58B3, func_6CF4, func_8B9D; it reaches no soft switch and no ROM routine
 func_5913	code_5913	function	matched	core	called from func_5CF6, func_5D3D; it reaches no soft switch and no ROM routine
 func_5933	code_5913	function	matched	core	called from func_5CF6, func_5D3D, func_6172; it reaches no soft switch and no ROM routine
-func_5B58	code_5B58	function	wip	core	called from func_55A6, func_5CF6, func_5D3D; it reaches no soft switch and no ROM routine
+func_5B58	code_5B58	function	matched	core	called from func_55A6, func_5CF6, func_5D3D; it reaches no soft switch and no ROM routine
 func_5CE7	code_5CE7	function	matched	core	called from func_5CF6; it reaches no soft switch and no ROM routine
 func_5CF0	code_5CE7	function	matched	core	called from func_5260, func_5D53, func_8173; it reaches no soft switch and no ROM routine
 func_5CF6	code_5CE7	function	matched	core	called from func_550A; it reaches no soft switch and no ROM routine
@@ -161,7 +161,7 @@ func_8981	code_8763	function	matched	core	called from func_895F; it reaches no s
 func_8988	code_8763	function	matched	core	called from func_8763; it reaches no soft switch and no ROM routine
 func_8A7D	code_8A7D	function	matched	core	called from func_5659, func_8988; it reaches no soft switch and no ROM routine
 func_8A9C	code_8A7D	function	matched	core	called from func_8763; it reaches no soft switch and no ROM routine
-func_8B13	code_8A7D	function	wip	core	called from func_895F; it reaches no soft switch and no ROM routine
+func_8B13	code_8A7D	function	matched	core	called from func_895F; it reaches no soft switch and no ROM routine
 func_8B34	code_8A7D	function	matched	core	called from func_88A2; it reaches no soft switch and no ROM routine
 func_8B9D	code_8A7D	function	matched	core	called from func_8B34, func_8B83; it reaches no soft switch and no ROM routine
 func_8C50	code_8A7D	function	matched	core	called from func_8763; it reaches no soft switch and no ROM routine
@@ -230,5 +230,5 @@ func_4854	code_4821	function	matched	platform	it reaches the machine through VTA
 func_485F	code_4821	function	matched	core	called from func_4854; it reaches no soft switch and no ROM routine
 func_5695	code_5659	function	matched	core	reached by the trace; it reaches no soft switch and no ROM routine
 func_56C3	code_5659	function	matched	core	called from func_5695; it reaches no soft switch and no ROM routine
-func_591B	code_5913	function	wip	core	reached by the trace; it reaches no soft switch and no ROM routine
+func_591B	code_5913	function	matched	core	reached by the trace; it reaches no soft switch and no ROM routine
 func_8B83	code_8A7D	function	matched	core	reached by the trace; it reaches no soft switch and no ROM routine

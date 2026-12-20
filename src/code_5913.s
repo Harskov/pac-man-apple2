@@ -3,7 +3,19 @@ func_5913:
         ora     (gPointer_12),y
         sta     (gPointer_12),y
         rts
-; @reference func_591B
+; clears the pixel at bit X of the byte at (gPointer_12),y and ORs in D_001E;
+; no instruction of the program calls or jumps to it
+func_591B:
+        lda     @L_592C,x
+        and     (gPointer_12),y
+        ora     D_001E
+        sta     (gPointer_12),y
+        rts
+; the mask that sets each of a byte's seven pixels, which func_5913 reads
+        .byte   $01,$02,$04,$08,$10,$20,$40
+; the mask that clears each of them
+@L_592C:
+        .byte   $FE,$FD,$FB,$F7,$EF,$DF,$BF
 func_5933:
         lda     D_000D
         beq     @L_594B
