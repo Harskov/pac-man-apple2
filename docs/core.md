@@ -95,8 +95,8 @@ screen:
 
 - `func_81AE`: a ghost chases Pac-Man off to the left. A large Pac-Man (`func_8259`, 20 rows of 4 bytes) then follows
   the ghost back.
-- `func_83D0`: a ghost following Pac-Man stops at a small post, and lines change beside it.
-- `func_8486`: a ghost leaving vertical marks behind it chases Pac-Man left. A second figure, drawn from D_854A, then runs right ahead of Pac-Man while he chases it back.
+- `func_83D0`: a ghost following Pac-Man past a small post slows down while its hem stretches back to the post. The hem tears and the ghost stops.
+- `func_8486`: a ghost with a small patch on its hem chases Pac-Man left. The patch is a 3-pixel line that moves with the ghost. A second figure, drawn from D_854A, then runs right ahead of Pac-Man while he chases it back.
 
 `func_858C` draws a fourth scene, a crossing with all four ghosts closing in on Pac-Man. No instruction of the program
 calls or jumps to it. The title chase is `func_4689`.

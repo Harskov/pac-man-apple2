@@ -4,15 +4,16 @@
 |---|---|
 | **Document** | Game Design Document (GDD), retrospective |
 | **Game** | Pac-Man (Apple II) |
-| **Version** | 0.2, 2026-12-19 |
-| **Status** | Draft |
-| **Coverage** | 229 of 233 game functions matched; last name pass 2026-12-18T02:42:44Z |
+| **Version** | 1.0, 2026-12-20 |
+| **Status** | Final |
+| **Coverage** | 233 of 233 game functions matched; last name pass 2026-12-20T06:24:25Z |
 | **Source of truth** | The matched source in `src/` and the original's records. Where this document and the source disagree, the source wins |
 
 | Version | Date | Change |
 |---|---|---|
 | 0.1 | 2026-12-19 | Skeleton |
 | 0.2 | 2026-12-19 | First full Draft covering all 17 sections from 229 of 233 matched functions, decoded tables, and unmarked art renders |
+| 1.0 | 2026-12-20 | all 233 functions read; real speeds, frightened and release times, the demo's fixed course and the junction routines measured on a processor model; cartoons, splash logo, READY! and bonus screens corrected |
 
 **Contents.** [1 About this document](#1-about-this-document) · [2 One-page design](#2-one-page-design) ·
 [3 Game concept](#3-game-concept) · [4 Core gameplay](#4-core-gameplay) · [5 Player character and controls](#5-player-character-and-controls) ·
@@ -27,9 +28,7 @@
 
 This document records the finished design of the 1983 Atari Apple II release of Pac-Man from the matched source in `src/`
 and the original data blocks listed in `assets/MANIFEST.json`. It is written for designers, porters and students of the
-game who need exact rules, timings, layouts and quirks without reading 6502 assembly first. At this Draft issue, 229 of
-233 functions are matched; four low-level utility routines (`func_537C`, `func_591B`, `func_5B58`, `func_8B13`) remain
-unmatched, though every gameplay, menu, drawing, AI and audio caller is matched.
+game who need exact rules, timings, layouts and quirks without reading 6502 assembly first. All 233 functions are matched.
 
 Every statement carries one of four certainty levels:
 
@@ -40,9 +39,11 @@ Every statement carries one of four certainty levels:
 | **Derived** | Calculated from implemented values; nobody has measured it | Arithmetic shown with its inputs |
 | **Inferred** | A reading of intent by the writer of this document | Rules, tables and layout patterns |
 
-**Not play-tested.** The game has not been run on an Apple II or emulator for this document. Timings and audio pitches are
-Derived from 6502 instruction cycle counts, routes are read from the maze and junction tables, and difficulty is reported as
-implemented speed, timer and release counts rather than measured feel.
+**Not play-tested.** Nobody has played the game for this document, on an Apple II or in an emulator. Timings and audio
+pitches are Derived from 6502 instruction cycle counts. Where a figure says "counted on a processor model", the program's own
+instructions were executed on a model of the 6502 alone, with no player at the controls, and their cycles were added up at
+1.022727 MHz. Routes are read from the maze and junction tables. Difficulty is reported as speeds, timers and release counts
+rather than measured feel.
 
 **Left out on purpose.** Market analysis, budget, schedule, team and monetisation sections belong to a studio proposal; no
 record of them exists on the disk, so none is invented. No screenshots or pixel art copies appear here, because this
@@ -75,7 +76,7 @@ ghosts, turning the tables with corner energizers across up to five hot-seat pla
 | Players | 1 to 5 alternating hot-seat turns (`HowManyPlayers`, `D_0051`) |
 | Controls | Keyboard (default A/Z/Left/Right, or four custom keys), Apple II analog joystick (`PADDL0`/`PADDL1`), or annunciator/button adapter (`func_6FD0`) |
 | Maze size | 1 maze layout: 244 dots, 4 corner energizers (248 cells), 64 junctions, 1 horizontal side tunnel |
-| Progression | Ranks starting at 1 (secret menu selects 1–21); speed tables cap at rank 15, frightened table at rank 20, bonus table at rank 26; 3 intermission cartoons |
+| Progression | Ranks starting at 1 (secret menu selects 1–21); speed tables cap at rank 15, energizers stop working at rank 21, bonus table caps at rank 26; 3 intermission cartoons |
 | Lives | 3 starting lives per player; 1 extra life awarded once at 10,000 points (`func_7124`) |
 | Win / lose | Endless score chase; clearing all 248 cells advances to the next rank (`func_6CF4`); losing all lives across all players ends the game (`func_6EC3`) |
 | Save / high score | RAM only; 6-digit BCD high score resets to 0 when the program reloads (`MainProgramStart`) |
@@ -84,10 +85,10 @@ ghosts, turning the tables with corner energizers across up to five hot-seat pla
 flowchart TD
     A["Splash screen and Title screen"] --> B["Title chase and Demo game"]
     B -->|Space| C["How Many Players 1-5"]
-    C -->|Space| A
+    C -->|Digit, then Space| A
     C -->|Ctrl-V then Ctrl-C| D["Rank 1-21 or Cartoon 1-3"]
     D --> C
-    C -->|Return| E["Draw maze and Opening tune"]
+    C -->|Digit, then Return| E["Draw maze and Opening tune"]
     E --> F["Play turn: eat dots, evade or eat ghosts"]
     F -->|All 248 cells eaten| G["Cartoon after ranks 2, 5, 9, +13"]
     G --> H["Advance rank and refill maze"]
@@ -103,8 +104,9 @@ flowchart TD
 
 1. **Tight one-screen maze readability.** Every turn takes place on one hi-res screen with the maze centred between five
    player score slots and the high score, keeping all four ghosts, all remaining dots and the bonus item visible at once.
-2. **Escalating tempo without changing the arena.** The maze geometry never changes; instead, each rank tightens Pac-Man's
-   and the ghosts' delays, shortens ghost-house release timers and shrinks frightened durations while raising bonus values.
+2. **Escalating tempo without changing the arena.** The maze geometry never changes; instead, rising ranks shorten Pac-Man's
+   and the ghosts' delays and, with a few exceptions, the ghost-house release timers, and raise the bonus value. The frightened
+   time falls unevenly: it rises again at ranks 7, 11, 15, 18 and 20 (§10.2).
 3. **Predictable ghost pursuit with corner relief.** Ghosts switch between timed scatter phases (targeting four distinct
    corners) and chase phases (targeting Pac-Man through per-junction decision routines), rewarding memorized routes and
    timed energizer use.
@@ -130,11 +132,12 @@ You guide Pac-Man, a white circle with an opening and closing mouth, around a bl
 dots and 4 flashing corner energizers. Your goal on every rank is to eat every dot and energizer in the maze while staying
 out of reach of four colour-coded ghosts: orange Shadow, violet Speedy, white Bashful and green Pokey.
 
-When your turn starts, the opening melody plays once at the start of a new game and READY! appears below the central ghost
-house. Pac-Man starts directly below the house facing left, Shadow starts just outside the house door, and the other three
+A new game opens with a short melody. Before each turn READY! appears below the central ghost house. Pac-Man starts directly
+below the house facing left, Shadow starts just outside the house door, and the other three
 ghosts bounce inside the box before stepping out one by one. You steer Pac-Man along the corridors, turning at any of 64
-junctions or reversing direction mid-corridor at any time. Passing through the open side tunnel halfway down the maze
-wraps you across from one edge to the other while cutting ghost speed in half.
+junctions or reversing direction mid-corridor at any time. On the keyboard you can press a direction early: Pac-Man remembers
+the last key and takes the turn when he reaches a junction that allows it. Passing through the open side tunnel halfway down the maze
+wraps you across from one edge to the other at full speed, while a ghost in it moves at about half speed.
 
 Eating a dot scores 10 points and pauses Pac-Man slightly; eating one of the four flashing energizers scores
 50 points and, on ranks 1 through 20, turns every active ghost blue and reverses their direction. While the ghosts are blue,
@@ -143,11 +146,11 @@ points in place, and sends the ghost back to the house as a pair of fast-moving 
 ghosts flash white to warn you.
 
 After you eat 64 dots, and a second time after 96 more (160 eaten in total), a rank-specific bonus item appears below the
-ghost house for a limited number of Pac-Man delay ticks. Eating it scores between 100 and 5,000 points. Clearing all 248
+ghost house for about 10 seconds, or 15 from rank 23 on (Derived, §6.2). Eating it scores between 100 and 5,000 points. Clearing all 248
 dots and energizers pauses the maze, plays one of three short animated cartoons after ranks 2, 5 and 9 (and every 13 ranks
-thereafter), and starts the next rank with faster movement and tighter timers. If an unfrightened ghost catches you within
-6 pixels along the same row or column, Pac-Man shrinks away in a six-frame animation and you lose one of your three lives
-(plus one bonus life earned at 10,000 points). In a multi-player game, your remaining dots and score are saved in RAM and
+thereafter), and starts the next rank, usually with faster movement or tighter timers. If an unfrightened ghost comes within
+6 pixels of you along the same row or column, you are caught: Pac-Man's mouth opens upward until he folds away, a small burst
+marks the spot, and you lose one of your three lives (a fourth is awarded at 10,000 points). In a multi-player game, your remaining dots and score are saved in RAM and
 play passes to the next player with lives remaining.
 
 ### 3.3 Key features
@@ -161,8 +164,8 @@ play passes to the next player with lives remaining.
   Ctrl-C, letting the player start at any rank from 1 to 21 or watch any of the three cartoons directly.
 - **Automated title chase and demonstration mode** (`func_4689`, `D_47DA`) that plays the maze silently while showing
   GAME OVER until Space is pressed.
-- **Rank 23 Easter-egg bonus sprite** (`D_6AFE` entry 23 at $6C8E), displaying "HAL" over four small box-like glyphs for
-  5,000 points on rank 23 alone before returning to the key on rank 24.
+- **A bonus sprite for one rank only** (`D_6AFE` entry 23 at $6C8E), displaying "HAL" over four small box-like glyphs for
+  5,000 points on rank 23 alone before the key returns on rank 24.
 
 ### 3.4 Genre, platform and audience
 
@@ -193,7 +196,7 @@ and the title-screen and demonstration attract sequence.
 
 - **No final victory screen exists.** Clearing rank N increments the 8-bit rank byte `D_0055` (`func_6CF4`), refills all
   248 cells (`func_531E`), redraws the screen (`func_5659`), resets actor positions (`func_53E6`), and re-enters the main
-  loop (`func_530F`). After rank 255, `D_0055` wraps to 0.
+  loop (`func_530F`) without showing READY!. After rank 255, `D_0055` wraps to 0.
 - **Losing a life:** When an unfrightened, non-eyes ghost comes within 6 pixels of Pac-Man on the same x or y coordinate
   (`func_8B34`), `func_8B9D` erases all four ghosts, plays the six-frame death animation (`func_7EC0`), and decrements the
   active player's life counter (the low 7 bits of `D_0058`). If the player's low 7 bits reach 0, `D_0058` is cleared to 0
@@ -209,27 +212,29 @@ and the title-screen and demonstration attract sequence.
 
 1. **Boot (`RelocateProgram`, `MainProgramStart`):** Relocates the program by +$3000 to $4027, clears high score to 0,
    sets colour mode (`D_001D` = 1) and demo flag (`D_00E8` = 1), installs `ResetHandler` on `SOFTEVEC`, `NMIVEC` and
-   `IRQADDR`, and calls `func_4821` → `ChooseKeyboardJoystickMode`.
+   `IRQADDR`, and calls `ToChooseKeyboardJoystickMode`, which jumps to `ChooseKeyboardJoystickMode`.
 2. **Input setup (`ChooseKeyboardJoystickMode`, `NormalOrCustomizedKeyboard`):** Runs once at program start (not repeated
    on Reset or Game Over). Prompts for keyboard (1) or Apple joystick (2), storing 0 or 1 in `D_00F5`. Choosing keyboard
    prompts for normal or customized keys; pressing C lets the player assign four distinct keys for left, right, up and down
    by patching `func_6F77`'s compare immediates. Any key other than C keeps the default keys.
-3. **Splash screen (`ResetHandler` → `func_52BB`):** Displays a lo-res page 2 fill ($DD) while drawing the giant two-line
-   PAC / MAN logo (`D_4A7A`) onto hi-res page 1, switches to hi-res page 1, and waits 11 delays of `func_6CE8` with X =
+3. **Splash screen (`ResetHandler` → `func_52BB`):** Displays a plain lo-res page 2 filled with $DD (colour 13, yellow) while
+   it draws the giant two-line PAC / MAN logo (`D_4A7A`) onto hi-res page 1, switches to hi-res page 1, and waits 11 delays of `func_6CE8` with X =
    250 (Derived: 11 × 250 × 1,014 = 2,788,500 cycles, ~2.73 s at 1.022727 MHz) unless Space is pressed.
 4. **Title screen (`ResetHandler`) and title chase (`func_4689`):** Draws the cast table, point values, title, copyright
    and "Press Space bar" prompt, then runs the automated chase scene. Pressing Space at any point during the splash screen,
-   title glyph draw (`func_4338`), title chase (`func_4689`) or demo game jumps through `func_6F77` → `func_4144` to
-   `HowManyPlayers`.
-5. **Player select (`HowManyPlayers`):** Prompts for 1–5 players (`D_0051`). Pressing Return starts a new game (`func_52FC`);
-   pressing Space returns to `ResetHandler`. Pressing Ctrl-V followed by Ctrl-C opens `RankOrCartoonNumber`.
+   title glyph draw (`func_4338`), title chase (`func_4689`) or demo game jumps from `func_6F77` through `ToHowManyPlayers`
+   to `HowManyPlayers`.
+5. **Player select (`HowManyPlayers`):** Prompts for 1–5 players (`D_0051`). Before a digit is typed, Ctrl-V followed by Ctrl-C
+   opens `RankOrCartoonNumber`. After a digit, only Return and Space act: Return starts a new game (`func_52FC`) and Space goes
+   to `ResetHandler`. The count cannot be changed once typed.
 6. **Active play (`func_52FC` → `func_530F`):** Resets all players (`func_54D4`), plays the opening tune once (`func_7D38`),
    shows READY! (`func_5850`), places Pac-Man and ghosts (`func_53E6`), and loops `func_530F` (`func_7861`, `func_86EA`,
    `func_6A7C`, `func_570C`).
 
 ### 4.4 Attract mode and demonstration
 
-The attract loop has three phases:
+The attract loop has three phases and repeats until Space is pressed. One full loop lasts about 62 s (Derived: 63,189,700
+cycles counted on a processor model from one `ResetHandler` to the next, at 1.022727 MHz):
 
 1. **Logo splash (`func_52BB`):** Displays the striped PAC / MAN graphic for ~2.73 s (Derived) or until Space.
 2. **Title cast and chase (`ResetHandler`, `func_4689`):** Reveals the four ghosts beside their names, dot/energizer
@@ -244,7 +249,12 @@ The attract loop has three phases:
    (`func_5659`, `func_7BBC`), no points are added, and no bonus item spawns (`func_7AAC` skips `D_0057`). At every
    junction, `func_7861` increments `gPointer_1B` and reads the next scripted direction from the 71-byte table `D_47DA`
    (starting at offset +1 because `inc gPointer_1B` runs before the load). When a ghost catches Pac-Man, `func_8B9D` runs
-   the death animation and jumps back to `ResetHandler`.
+   the death animation and jumps back to `ResetHandler`. A ghost eaten in the demo always shows 200, because `func_8B9D`
+   leaves before it doubles `D_0068`. The demo normally plays out the same way every time: Pac-Man eats 127 cells, two of
+   them energizers, and one ghost, and is caught after about 36 s (Derived: 36,873,000 cycles counted on a processor model in three successive
+   loops, each with the same result). One leftover can change it: `func_54D4` clears the pending eat pause `D_00F3`, and the
+   demo does not call it. When a game ends or Reset is pressed within two steps of eating a dot, `D_00F3` carries over. A value of
+   2 puts Pac-Man out of step, and he is caught after about 20.5 s with 88 cells eaten (Derived: counted the same way).
 
 ---
 
@@ -259,8 +269,8 @@ Pac-Man is a 10×10-pixel lit figure stored in a 3-byte × 10-row hi-res sprite 
 from centre `(D_0060, D_0061)`). He has no alternate forms or power-ups beyond the global frightened state of the ghosts.
 While moving, `D_0066` advances once per 2-pixel step and selects a 4-step mouth cycle (`func_79A4`: step 0 = closed
 circle, steps 1 and 3 = half-open, step 2 = wide-open) oriented in his current direction `D_0062` (0 = down, 1 = up, 2 =
-right, 3 = left). When stopped against a wall at a junction, `func_7861` forces `D_0066` = 2 (wide-open mouth facing the
-wall).
+right, 3 = left). When stopped against a wall at a junction, `func_7861` forces `D_0066` = 2 (wide-open mouth) and
+turns him to face the wanted direction, even when that way is a wall too.
 
 ### 5.2 Controls
 
@@ -271,6 +281,11 @@ direction keys therefore have no effect in joystick mode, and only Ctrl-S, Esc a
 mode (`D_00F5` = 0), `func_7861` polls input on every pass of the main loop (`func_530F`); in joystick mode (`D_00F5` = 1),
 `func_7861` polls input only when Pac-Man's delay `D_0059` reaches 0 (once per delay expiry), keeping the 99-iteration
 paddle timing loop (`func_701E`) from slowing every idle pass.
+
+The two modes also differ in memory. In keyboard mode `D_0063` keeps the last direction key until another is pressed, so a key
+pressed between junctions is used at the next junction that allows it, or at a later one. In joystick mode only the stick's
+position at the junction counts. `func_53E6` resets the wanted direction to left at the start of every
+turn and then reads the input once, so in joystick mode the stick replaces it at once.
 
 | Input | Source | Default binding | Action |
 |---|---|---|---|
@@ -332,6 +347,9 @@ all three keep running even while Pac-Man stands stopped against a wall, because
 reloads `D_0059`. The frightened countdown (`D_00E1`/`D_00E2`) is a single shared counter inside `func_8763` decremented
 whenever any of the four ghosts' delays reaches 0 (including ghosts inside the house and eyes).
 
+Because nothing waits for a clock, a pass takes longer when more figures move in it. So the game's real speed depends on the
+rank's delays and on the cost of a pass, which §10.3 gives in seconds and pixels.
+
 ### 6.2 Maze cells, energizers and bonus items
 
 - **Maze table (`D_61CA`+$70):** 28 columns × 32 rows ($380 = 896 bytes), copied from the master table `D_61CA`+$3F0 by
@@ -344,13 +362,16 @@ whenever any of the four ghosts' delays reaches 0 (including ghosts inside the h
 - **Energizer flashing (`func_570C`):** Every 81 passes (`D_5733` = 80 for all ranks 0–15; `func_570C` tests for 0 before
   decrementing, so 80 decrements plus the reload pass equal 81 passes), `func_570C` alternates erasing (`func_5743`) and
   redrawing (`func_57BE`) whichever of the four corner cells ($625D, $6271, $657D, $6591) remain nonzero. Eating an
-  energizer also calls `func_5743` immediately so the eaten corner disappears at once.
+  energizer in a game calls `func_5743` immediately, which erases every energizer still in the maze, so the others go dark too
+  until a later flash draws them again.
 - **Bonus item (`func_6A7C`, `func_79CD`, `func_6CB2`):** `D_0057` starts at 64 ($40) at the beginning of each maze
   (`func_531E`, `func_54D4`). When `D_0057` reaches 0 (after 64 eaten dots/energizers), `func_6A7C` loads the rank's sprite
   address and duration from `D_6AFE` (rank capped at 26), reloads `D_0057` to 96 ($60) so a second bonus spawns after 160
   eaten items, and sets `D_00E7` = 1. (Because a maze holds 248 items and 64 + 96 + 96 = 256 > 248, at most **two** bonus
   items appear per rank.) While `D_00E7` = 1, the bonus item is drawn at column $13, row $66 (`func_6EDA`) and counts down
-  16-bit timer `D_005A`/`D_005B` (256 to 512 Pac-Man delay expiries by rank). Pac-Man eats it (`func_79CD`) when `D_0061` =
+  16-bit timer `D_005A`/`D_005B` (256 to 512 Pac-Man delay expiries by rank). That is about 11 s at rank 1 (Derived: 256 ×
+  9 passes × 4,924 cycles ÷ 1,022,727, with the pass costs of §10.3), about 10 s at rank 13 (352 × 4 × 7,130) and about 15 s
+  from rank 23 on (512 × 4 × 7,715). Pac-Man eats it (`func_79CD`) when `D_0061` =
   $6B and `D_0060` is in $8A–$8D; `D_00E7` changes to 2, the timer resets to 48 ($30) Pac-Man delay expiries to display the
   score value (`D_6CD4`[rank] × 100) at ($91, $68), and `func_6CB2` awards the points and plays `func_7C61`. When the timer
   hits 0, `func_6AEB` erases the area and clears `D_00E7`.
@@ -371,8 +392,11 @@ every pass of `func_86EA`.
 
 - **House release (`func_53E6`, `func_8988`):** Ghost 1 starts outside the house facing left on a 14-step scripted opening
   route copied from `D_8A44` (`func_6E79`). Ghosts 2, 3 and 4 start inside (`D_0081` = 1), bouncing between rows $55 and
-  $5D until their per-rank release countdown `D_0082` (loaded from `D_5446`+$5E, +$6E, +$7E) reaches 0. Ghost 3 leaves
-  first (48 moves at rank 1 down to 4 at ranks 14–15), followed by Ghost 2 (112 down to 8) and Ghost 4 (144 down to 4–10).
+  $5D until their per-rank release countdown `D_0082` (loaded from `D_5446`+$5E, +$6E, +$7E) reaches 0. The
+  countdowns are 48 moves for Ghost 3 at rank 1 and 4 at ranks 14–15, 112 down to 8 for Ghost 2, and 144 down to 4–10 for
+  Ghost 4. Ghost 3 passes the door first, then Ghost 2, then Ghost 4, at rank 13 too, where Ghost 4's countdown ends first.
+  With Pac-Man left idle, they pass the door about 2.7, 6.1 and 8.4 s after the turn starts at rank 1, and all three within
+  0.9 s at rank 15 (Derived: cycles counted on a processor model).
   When `D_0082` reaches 0 inside the house, `func_8988` writes the exit path and immediately checks `D_00E9` at that moment:
   if scatter (`D_00E9` ≠ 0), it appends the ghost's 16-byte scripted exit route from `D_8A3A` (`func_6EA5`); if chase
   (`D_00E9` = 0), it appends a left turn (`3, $FF`) into live AI. When the ghost later reaches ($8B, $47), `func_8988`
@@ -383,20 +407,37 @@ every pass of `func_86EA`.
   and subsequent scatter phases (`D_00E9` = 1) last 140 ($008C) expiries. However, because `func_6D60` reloads
   `D_00EA`/`D_00EB` to 1,028 ($0404) on an energizer and `func_6D49` switches `D_00E9` to 0 (chase) without reloading the
   timer when frightened mode expires, the chase phase that follows a frightened period lasts whatever remains of those
-  1,028 ticks rather than 600.
+  1,028 expiries rather than 600. At rank 1, with Pac-Man idle and no ghost eaten, that was about 37 s (Derived: counted on a
+  processor model). The timer also runs while ghosts are frightened, which shows at rank 15 (§15.3). At rank 1 the three lengths are about 6.9 s, 26 s and 6.1 s (Derived: 160, 600 and 140 × 9
+  passes × 4,924 cycles ÷ 1,022,727), and at rank 15 about 4.8 s, 18 s and 4.2 s (× 4 passes × 7,715 cycles).
 - **Junction AI (`func_8C50`, `src/code_8E1E.s`):** When a ghost's direction list reaches an $FF sentinel at a junction,
   `func_8C50` looks up a routine index in `D_8CB4`+$A (`junction × 4 + (D_00E0 - 1)`) and calls the routine in `D_8DBE` with
   current direction in A and target `(X, Y)` — either Pac-Man's `(D_0060, D_0061)` in chase mode, or the ghost's corner
-  from `D_8CB4` in scatter or frightened mode. Fifty-four of the 64 junctions share one routine across all four ghosts; 10
-  junctions assign a distinct routine to one ghost (Ghost 1 at $0C; Ghost 2 at $08, $1A, $25; Ghost 3 at $21, $2C, $3E;
-  Ghost 4 at $0A, $14, $1E), breaking up pursuit packs.
+  from `D_8CB4` in scatter or frightened mode. There are 48 routines. The 30 junctions with two exits are corners, and
+  four routines serve them: each returns the exit the ghost did not come in by and reads no target. The other 34 junctions
+  have three or four exits, and each has a routine of its own (those of $17 and $18 run the same code), which compares the
+  target with the ghost's position and with fixed coordinates of the maze. In 94%
+  of the cases such a routine picks the exit whose next step ends nearest to the target, and it never picks a wall (Derived:
+  each shared routine executed on a processor model for every way in and a grid of 754 target points, 81,432 cases, with
+  Pac-Man facing left and outside the tunnel; distance is columns plus rows).
+- **Pac-Man's direction and the tunnel (`func_9073`, `func_90B7`):** At 12 junctions ($21, $22, $25, $26, $2A, $2C, $2D, $2F,
+  $33, $3A, $3D, $3E) the answer also depends on the way Pac-Man faces (`D_0062`), in a few percent of the cases. While
+  Pac-Man is in the side tunnel (`D_0069` = 1), every ghost that comes to a tunnel junction, $1A or $1D, from the maze side
+  goes into the tunnel after him, whatever its target. This holds in scatter and frightened mode too.
+- **Ten junctions with an odd ghost out (`D_8CB4`+$A):** At 10 of those 34 junctions one ghost has a second routine: Ghost
+  1 at $0C; Ghost 2 at $08, $1A, $25; Ghost 3 at $21, $2C, $3E; Ghost 4 at $0A, $14, $1E. At $1E, $25, $2C and $3E the
+  second routine never returns what the shared one does, so that ghost always leaves by another exit than the others would. At
+  $3E that is often the way it came: Ghost 3, coming down, turns back up in 494 of the 754 cases. Ghost 4's routine at $14
+  turns it back in 145, and the shared routine at $26 turns any ghost back in 105.
+  At $0A and $14 it differs in 89% and 76% of the cases, and at the other four in 9% to 28% (Derived: the same count). So
+  ghosts that chase in a line separate at these points. That this is their purpose is Inferred.
 - **Frightened state (`func_6D60`, `func_8763`, `func_88A2`, `func_8B9D`):** Eating an energizer on ranks 1–20 sets
   `D_0078` = 1 on every non-eyes ghost, resets the ghost-eat value `D_0068` to 2 (200 points), sets `D_00E4` = 1, loads
   the shared frightened counter `D_00E1`/`D_00E2` from `D_6DEE`+1 (total moves across all four ghosts combined, including
   in-house ghosts and eyes — e.g. 352 at rank 1 is roughly 88 moves per ghost), sets the mode timer `D_00EA`/`D_00EB` to
   $0404 (1,028) and `D_00E9` = 1, and reverses outside ghosts (`func_80C1`). On ranks 21 and above, `func_6D60` returns
   immediately with no effect. While frightened, ghosts use their slower delay (`D_8723`+$20) and target their `D_8CB4`
-  scatter corners rather than random turns. When `D_00E2` = 0 and `D_00E1` < $80 (the final 128 shared ghost moves),
+  scatter corners; no routine of the game reads a random number. When `D_00E2` = 0 and `D_00E1` < $80 (the final 128 shared ghost moves),
   `func_88A2` flashes the ghost white whenever bit 4 of `D_00E1` is 0 (alternating every 16 shared ghost moves). Eating a
   frightened ghost adds a rank-indexed extension (`D_6DEE`+$2B: 48 shared ghost moves at rank 1 down to 16 at ranks 8–15)
   to `D_00E1`/`D_00E2`, freezes the maze to show the score popup (`func_7DB8`) while still advancing any existing eyes
@@ -420,7 +461,7 @@ every pass of `func_86EA`.
 ### 6.4 Scoring, lives and multiplayer turns
 
 Scores are stored as three BCD bytes (up to 999,999; `D_0052`–`D_0054` active player, `D_0000`–`D_0002` high score) and
-drawn right-to-left without leading zeros (`func_70F5`). `func_7091` updates the high score whenever the active player's
+drawn right-to-left without leading zeros (`func_70F5`), so a new score shows a single 0. `func_7091` updates the high score whenever the active player's
 score is greater than or equal to `D_0000`–`D_0002` and then calls `func_7124`, which awards 1 extra life once when
 `D_0054` ≥ $01 (10,000 points) and bit 7 of `D_0058` is set, playing the extra-life fanfare (`func_7C51`). Each player
 starts with `D_0058` = $83 (3 lives, extra-life flag set).
@@ -437,28 +478,33 @@ starts with `D_0058` = $83 (3 lives, extra-life flag set).
 After clearing a maze, `func_6CF4` calls `func_8155`, which checks `D_0055` before incrementing it: rank 2 plays Cartoon 1
 (`func_81AE`), rank 5 plays Cartoon 2 (`func_83D0`), and rank 9 plays Cartoon 3 (`func_8486`). Above rank 9, `func_8155`
 repeatedly subtracts 13 (`$0D`), so the three cartoons repeat after ranks 15, 18, 22, 28, 31, 35, and so on (every 13
-ranks). All three cartoons are silent and use Ghost 1 (orange) on a blank screen (`func_8189`):
+ranks). All three cartoons are silent and use Ghost 1 on a blank screen (`func_8189`). They last about 5.5, 4.2 and 8.0 s (Derived:
+5,586,000, 4,336,000 and 8,200,600 cycles counted on a processor model):
 
 1. **Cartoon 1 (`func_81AE`):** Orange Ghost 1 (delay 29) chases Pac-Man (delay 32) left across row $7A until Pac-Man
    crosses x < $21. After a short pause (8 × 100 calls to `func_6CE8` at 1,014 cycles each, Derived: 811,200 cycles, ~0.79 s
    at 1.022727 MHz), a 19×19-pixel lit giant Pac-Man (in a 4-byte × 20-row block, `func_8259`, `D_82D8`, delay 6, starting
-   at x = 0) chases the still-orange Ghost 1 (delay 7, starting at x = $38) back to the right until giant Pac-Man reaches
-   x = $A0.
+   at x = 0) chases Ghost 1 (delay 7, starting at x = $38) back to the right until giant Pac-Man reaches x = $A0, without
+   catching it. The ghost has its ordinary picture but shows blue, because it now stands on even columns instead of odd ones
+   (§12.1).
 2. **Cartoon 2 (`func_83D0`):** Orange Ghost 1 (delay 33) chases Pac-Man (delay 40) left past a 2×6-pixel white vertical
-   peg at x = $80–$81, y = $7C–$81. Between x = $79 and $73, Ghost 1 slows to delay 160 and draws four short orange vertical
-   bars stretching behind it (`@L_847E`). At x = $71 it halts, erases a block to its right, draws two short torn-edge lines
-   at x = $74 and $76, and remains stuck while Pac-Man exits left at x < $10.
-3. **Cartoon 3 (`func_8486`):** Orange Ghost 1 (delay 33) chases Pac-Man (delay 38) left while leaving a continuous trail of
-   3-pixel-tall blue vertical marks (`y` = $7D–$7F) behind it. After a pause (8 × 100 calls to `func_6CE8` at 1,014 cycles
-   each, Derived: 811,200 cycles, ~0.79 s at 1.022727 MHz, without clearing the trail), Pac-Man (starting at x = $10, delay
-   34) chases a small undulating ribbon-like figure (`D_854A`, two alternating 3-byte × 10-row frames starting ahead at x =
-   $37, delay 39) back to the right until Pac-Man reaches x = $B0.
+   peg at x = $80–$81, y = $7C–$81. From x = $79 to $73, Ghost 1 slows to delay 160, and each step adds a short vertical bar
+   (`func_83D0`), so the orange hem of the ghost stretches back to the peg. At x = $71 the stretched hem disappears, two short
+   lines at x = $74 and $76 leave a white torn corner on the ghost, and an orange scrap stays at the peg until the peg is next
+   drawn. The ghost stands still while Pac-Man exits left at x < $10.
+3. **Cartoon 3 (`func_8486`):** Orange Ghost 1 (delay 33) chases Pac-Man (delay 38) left with a white patch at the lower
+   right corner of its hem. The patch is a 3-pixel line at `D_0070` + 3, y = $7D–$7F, which the code draws anew after each step
+   and erases with the ghost, so nothing stays behind on the screen. Both figures disappear when Pac-Man passes x = $20. After
+   a pause (8 × 100 calls to `func_6CE8` at 1,014 cycles each, Derived: 811,200 cycles, ~0.79 s at 1.022727 MHz), Pac-Man
+   (starting at x = $10, delay 34) chases a small undulating ribbon-like figure (`D_854A`, two alternating 3-byte × 10-row
+   frames starting ahead at x = $37, delay 39) to the right until Pac-Man reaches x = $B0. He does not catch it.
 
 ### 6.6 Who can be hurt by what
 
 Collision detection (`func_8B34`, called from `func_88A2` for each non-eyes ghost) triggers when a ghost and Pac-Man share
 either exact x (`D_0060` = `D_0070`) or exact y (`D_0061` = `D_0071`) and differ by less than 6 pixels on the other axis.
-No other hazard exists in the maze.
+The test runs each time a ghost moves, not when Pac-Man does. All figures stand on odd columns and rows and move by 2, so it
+fires at a distance of 0, 2 or 4 pixels. No other hazard exists in the maze.
 
 | Threat / object | Pac-Man (normal) | Ghost (normal) | Ghost (frightened) | Ghost (eyes) | Ghost (in house) |
 |---|---|---|---|---|---|
@@ -479,11 +525,11 @@ ranks rise.
 | Element | First rank | Count per maze | Behaviour | Source |
 |---|---|---|---|---|
 | Maze walls | Rank 1 | 142 lines (72 H, 70 V) | Drawn once per turn in blue (`D_5DBF`+$1AA); movement is constrained by the 64-junction graph `D_760A` | `func_5D53`, `func_75F1` |
-| Ghost-house door | Rank 1 | 1 (2 horizontal lines, rows $4D–$4E, x $87–$93) | Drawn on turn setup and redrawn whenever a ghost leaves the house; impassable to Pac-Man | `func_8A7D`, `func_8988` |
+| Ghost-house door | Rank 1 | 1 (2 horizontal lines, rows $4D–$4E, x $87–$93) | Orange above white when the turn starts; redrawn whenever a ghost leaves the house, in orange or green (§15.3); impassable to Pac-Man | `func_8A7D`, `func_8988` |
 | Dot | Rank 1 | 244 | 2×2 white square; awards 10 points, plays 2-tone chirp, adds eat pause on every rank, counts toward bonus and rank clear | `func_6172`, `func_7AAC` |
 | Energizer | Rank 1 | 4 (corners: cells (1,3), (1,23), (26,3), (26,23)) | 4×4-pixel lit white blob (in a 2-byte × 8-row block) flashing every 81 loop passes; awards 50 points and triggers frightened mode on ranks 1–20 | `func_570C`, `func_6D60` |
-| Side tunnel | Rank 1 | 1 (row $59, junctions $1A and $1D) | Wraps Pac-Man and ghosts between x = $3B/$3D and $DB/$DD; halves ghost speed | `func_7B2F`, `func_8A9C` |
-| Bonus item | Rank 1 | Up to 2 spawns (after 64 and 160 cells eaten) | Appears below ghost house for 256–512 Pac-Man delay expiries; 9 distinct sprites across ranks 1–26; worth 100–5,000 points | `func_6A7C`, `D_6AFE`, `D_6CD4` |
+| Side tunnel | Rank 1 | 1 (row $59, junctions $1A and $1D) | Wraps Pac-Man and ghosts between x = $3B/$3D and $DB/$DD; doubles a ghost's delay | `func_7B2F`, `func_8A9C` |
+| Bonus item | Rank 1 | Up to 2 spawns (after 64 and 160 cells eaten) | Appears below ghost house for 256–512 Pac-Man delay expiries (§6.2); 9 distinct sprites across ranks 1–26; worth 100–5,000 points | `func_6A7C`, `D_6AFE`, `D_6CD4` |
 | Shadow / Inky (Ghost 1) | Rank 1 | 1 | Orange; starts outside house door; targets Pac-Man in chase, upper-right ($C9,$19) in scatter/fright; unique AI at junction $0C | `D_0084`, `D_8CB4` |
 | Speedy / Pinky (Ghost 2) | Rank 1 | 1 | Violet; starts left side of house (2nd out); targets upper-left ($51,$19) in scatter/fright; unique AI at junctions $08, $1A, $25 | `D_0098`, `D_8CB4` |
 | Bashful / Blinky (Ghost 3) | Rank 1 | 1 | White; starts centre of house (1st out); targets lower-left ($51,$87) in scatter/fright; unique AI at junctions $21, $2C, $3E | `D_00AC`, `D_8CB4` |
@@ -503,8 +549,8 @@ maze, scaling difficulty through speed, frightened duration, release timers and 
 This game has no written narrative or ending. Its entire cast and framing appear on the title screen (`ResetHandler`,
 `D_434F`), which introduces the four antagonists under the heading "Character / Nickname": Shadow (Inky), Bashful (Blinky),
 Speedy (Pinky) and Pokey (Clyde). The three wordless cartoons between ranks (`func_8155`) provide brief slapstick beats:
-a giant Pac-Man turning the chase back on the orange ghost, the orange ghost snagging and tearing itself on a small peg,
-and Pac-Man chasing a small wiggly ribbon back across the screen after the ghost leaves a trail behind it. No text story,
+a giant Pac-Man turning the chase back on the ghost; the ghost catching its hem on a small peg and tearing it; and the ghost,
+with a white patch on its hem, chasing Pac-Man off before Pac-Man chases a small wiggly ribbon back across the screen. No text story,
 dialogue or credits roll exists on the disk.
 
 ---
@@ -546,27 +592,49 @@ expiries (`D_005A`/`D_005B`).
 | 10 | Galaxian (2,000, 320) | 5 / 6 | 64 (+16) | 5 / 14 / 18 | Shorter frightened time |
 | 11 | Bell (3,000, 352) | 5 / 6 | 192 (+16) | 8 / 16 / 16 | Immediate eat pause drops to 0 (0 + 1); longer frightened reprieve |
 | 12 | Bell (3,000, 352) | 5 / 6 | 64 (+16) | 8 / 16 / 18 | Shorter frightened time; Ghost 4 release rises to 18 |
-| 13 | Key (5,000, 352) | 4 / 5 | 64 (+16) | 8 / 8 / 4 | Pac-Man reaches top speed (4); Ghost 4 release drops to 4 |
+| 13 | Key (5,000, 352) | 4 / 5 | 64 (+16) | 8 / 8 / 4 | Pac-Man's shortest delay (4), and his top real speed (§10.3); Ghost 4 release drops to 4 |
 | 14 | Key (5,000, 352) | 4 / 5 | 64 (+16) | 4 / 8 / 10 | Eyes reach top speed (1); Ghost 3 release 4 |
-| 15 | Key (5,000, 352) | 4 / 4 | 65,535 (+16) | 4 / 8 / 9 | Ghosts match Pac-Man top speed (4); eat pause 1 + 0 (carry quirk, §5.3); anomalous $FFFF fright timer; Cartoon 1 repeats |
+| 15 | Key (5,000, 352) | 4 / 4 | 65,535 (+16) | 4 / 8 / 9 | Ghosts match Pac-Man's delay (4); eat pause 1 + 0 (carry quirk, §5.3); anomalous $FFFF fright timer; Cartoon 1 repeats |
 | 16 | Key (5,000, 352) | 4 / 4 | 176 (+16) | 4 / 8 / 9 | Frightened time returns to 176 |
 | 17 | Key (5,000, 352) | 4 / 4 | 16 (+16) | 4 / 8 / 9 | Shortest non-zero frightened time (16 moves) |
 | 18–19 | Key (5,000, 352) | 4 / 4 | 48 (+16) | 4 / 8 / 9 | Short frightened time (48); Cartoon 2 repeats after rank 18 |
 | 20 | Key (5,000, 352) | 4 / 4 | 176 (+16) | 4 / 8 / 9 | Last rank with frightened ghosts |
 | 21–22 | Key (5,000, 352) | 4 / 4 | None (0) | 4 / 8 / 9 | Energizers score 50 pts only; Cartoon 3 repeats after rank 22 |
-| 23 | "HAL" sprite (5,000, 512) | 4 / 4 | None (0) | 4 / 8 / 9 | Unique Rank 23 Easter-egg bonus sprite (`$6C8E`); bonus duration rises to 512 |
+| 23 | "HAL" sprite (5,000, 512) | 4 / 4 | None (0) | 4 / 8 / 9 | Bonus sprite of this rank only (`$6C8E`); bonus duration rises to 512 |
 | 24–26+ | Key (5,000, 512) | 4 / 4 | None (0) | 4 / 8 / 9 | Returns to Key sprite at duration 512; caps at rank 26 (`func_6A7C`) |
 
 ### 10.3 Pacing
 
-Lower movement delay values mean faster actors (each actor moves 2 pixels every N passes of `func_530F`). Pac-Man begins
+A lower delay moves a figure more often (each moves 2 pixels every N passes of `func_530F`). Pac-Man begins
 slightly faster than the ghosts (delay 9 vs 10), maintains a 1-pass advantage from rank 1 through rank 14, and reaches
 parity (4 vs 4) at rank 15, while ghost turning delay falls from 19 down to 5 and ghost-house release intervals collapse
 from 48–144 moves to 4–9 moves.
 
+The delays overstate the rise in real speed, because a pass costs more cycles when the figures move in it more often. The
+table gives both. Its fastest Pac-Man is at ranks 13 and 14: at rank 15 his delay is the same, the ghosts move more often, and
+he is about 7% slower while the ghosts are about 16% faster.
+
+| Rank | Cycles per pass | Pac-Man, pixels per second | Ghosts, pixels per second | Frightened time, seconds |
+|---|---:|---:|---:|---:|
+| 1 | 4,924 | 46 | 42 | 6.8 |
+| 2 | 5,117 | 50 | 44 | 4.7 |
+| 3 | 5,426 | 54 | 47 | 4.6 |
+| 5 | 5,828 | 58 | 50 | 3.3 |
+| 7 | 5,871 | 58 | 50 | 4.2 |
+| 9 | 6,403 | 64 | 53 | 1.2 |
+| 11 | 6,435 | 64 | 53 | 2.8 |
+| 13 | 7,130 | 72 | 57 | 0.8 |
+| 14 | 7,160 | 71 | 57 | 0.8 |
+| 15 | 7,715 | 66 | 66 | 649 |
+
+All four columns are Derived. The cycles per pass are the mean over 25 s of the demo's route, counted on a processor model in
+keyboard mode with catches and frightened mode switched off. A speed is 2 pixels × 1,022,727 ÷ (cycles per pass × delay), along
+a straight corridor with nothing to eat and without the extra pass that Ghosts 3 and 4 get in some corridors (§6.3). The frightened time is counted the same way, with Pac-Man standing still and no
+ghost eaten. At ranks 16 and 20 it is 1.7 s, at ranks 18 and 19 0.5 s, and at rank 17 0.1 s.
+
 ```mermaid
 xychart-beta
-    title "Actor movement delay by rank (lower is faster)"
+    title "Movement delay by rank (lower moves more often)"
     x-axis ["R1", "R2", "R3", "R4", "R5", "R6", "R7", "R8", "R9", "R10", "R11", "R12", "R13", "R14", "R15"]
     y-axis "Loop passes per 2-pixel step" 0 --> 12
     line [9, 8, 7, 7, 6, 6, 6, 6, 5, 5, 5, 5, 4, 4, 4]
@@ -600,8 +668,8 @@ Because every rank uses the single maze in `D_61CA`+$3F0 and `D_760A`, there is 
   at pixel coordinates (65, 23), (65, 143), (215, 23) and (215, 143); Ghost 1 starts outside the ghost-house door at ($8B,
   $47) and Ghosts 2–4 start inside at ($7F, $5D), ($8B, $55) and ($99, $5D); the bonus item spawns beneath the house at
   column $13, row $66 (eaten at y = $6B, x = $8A–$8D); the single wrap-around side tunnel links junctions $1A ($5F, $59)
-  and $1D ($B9, $59). The core idea is a symmetric loop network where corner energizers anchor counterattacks and the
-  mid-height tunnel offers an escape route that halves ghost speed.
+  and $1D ($B9, $59). The idea (Inferred): a symmetric network of loops, where the corner energizers are the places to turn on
+  the ghosts and the tunnel at mid-height is an escape route that slows the ghosts, although those at its mouths follow him in (§6.3).
 
 ---
 
@@ -619,7 +687,7 @@ graphics page 1 for the splash screen, title screen, cartoons and gameplay (`fun
 | PAC / MAN splash | Hi-res page 1 | `func_52BB` | ~2.73 s timeout (Derived) or Space → title screen / `HowManyPlayers` |
 | Title & chase | Hi-res page 1 | `ResetHandler`, `func_4689` | Automatic transition to demo after 4 ghosts eaten; Space → `HowManyPlayers` |
 | Demo maze | Hi-res page 1 | `func_5303` (`D_00E8` = 1) | Plays until Pac-Man dies → `ResetHandler`; Space → `HowManyPlayers` |
-| Player count prompt | Text page 2 | `HowManyPlayers` | 1–5 selects count, then Return → new game (`func_52FC`) or Space → `ResetHandler`; Ctrl-V then Ctrl-C → `RankOrCartoonNumber` |
+| Player count prompt | Text page 2 | `HowManyPlayers` | 1–5 selects count, then Return → new game (`func_52FC`) or Space → `ResetHandler`; before a digit, Ctrl-V then Ctrl-C → `RankOrCartoonNumber` |
 | Rank / cartoon prompt | Text page 2 | `RankOrCartoonNumber` | Line starting with C → 1/2/other plays Cartoon 1/2/3 → `HowManyPlayers`; any other line → 1–21 patches starting rank → `HowManyPlayers` |
 | Gameplay HUD & maze | Hi-res page 1 | `func_5659` | Play controls, Ctrl-S (mute), Esc (pause), Reset → `ResetHandler` |
 | Cartoons 1–3 | Hi-res page 1 | `func_8155` | Automatic return to next rank (or `HowManyPlayers` if invoked from `RankOrCartoonNumber`) |
@@ -627,34 +695,36 @@ graphics page 1 for the splash screen, title screen, cartoons and gameplay (`fun
 ### 11.2 Play-screen layout mock-up
 
 ```text
-+------------------------------------------+
-| PLAYER #1   +------------+   PLAYER #2   |
-|    00000    | o . . .  o |      00000    |
-|             | . +----+ . |               |
-| PLAYER #3   | . |G2G3| . |   PLAYER #4   |
-|    00000    |<  +----+  >|      00000    |
-|             |   READY!   |               |
-| HISCORE     | . . P . .  |   PLAYER #5   |
-|    00000    | o . . .  o |      00000    |
-|             +------------+               |
-| [P] [P]                        [Bonus]   |
-+------------------------------------------+
++--------------------------------------------+
+| PLAYER #1   +----------------+  PLAYER #2  |
+|         0   | . . . .  . . . |         0   |
+|             | o +--+    +--+ o             |
+| PLAYER #3   | . . . .  . . . |  PLAYER #4  |
+|         0   +---+ .      . +---+       0   |
+| HISCORE         . +-door-+ .    PLAYER #5  |
+|         0   <     |G2G3G4|     >       0   |
+|             +---+ . READY! +---+           |
+|             | o . . . P  . . o |           |
+| [P] [P]     +----------------+    [Bonus]  |
++--------------------------------------------+
 ```
 
 ### 11.3 In-game display and feedback
 
 - **Score slots (`func_550A`, `D_55C7`, `D_7141`):** Only the active number of players (`1..D_0051`) plus HISCORE (slot
-  0, left middle) are drawn, each with an underlined header and 6-digit BCD score directly below. During play, `func_58B3`
+  0, left middle) are drawn, each with an underlined header and a score of up to six digits directly below. During play, `func_58B3`
   flashes the active player's header on for 9 Pac-Man delay expiries (`D_5903` = 8, toggled on the tick after reaching 0)
   and off for 5 expiries (`ror D_00E5` = 4, toggled on the tick after reaching 0).
 - **Spare lives (`func_56CF`):** Drawn in the bottom-left margin at row $B2, starting at x = 9 and stepping right by 12
-  pixels (`D_96FA`+$5BE, Pac-Man facing left). Because `func_56CF` decrements the life count once before drawing, 3 lives
+  pixels (`D_96FA`+$5BE, Pac-Man with his mouth wide open to the right). Because `func_56CF` decrements the life count once before drawing, 3 lives
   show 2 spare icons; none are drawn during demo mode.
 - **Current rank indicator (`func_6F13`):** Draws the current rank's bonus item icon at column $21, row $B0 in the
   bottom-right margin (one icon, not a multi-icon history bar).
-- **Status messages:** `READY!` (`D_5890`, slanted letters) appears under the ghost house before each turn for 8 × 255
+- **Status messages:** `READY!` (`D_5890`, slanted letters) appears under the ghost house at the start of a game and after
+  each death, but not when a cleared maze leads to the next rank (`func_6CF4`). It stays for 8 × 255
   calls to `func_6CE8` at 1,014 cycles each (Derived: 2,068,560 cycles, ~2.02 s at 1.022727 MHz) and is then erased
-  (`func_5850`). `GAME OVER` (`D_811D`) appears in the same spot during demo mode and when all players run out of lives
+  (`func_5850`). `func_53E6` then waits 4 × 255 units more (Derived: 1,034,280 cycles, ~1.01 s) before play starts. A ghost
+  becomes visible only when it first moves. `GAME OVER` (`D_811D`) appears in the same spot during demo mode and when all players run out of lives
   (`func_6EC3`).
 - **Score popups:** Eating a frightened ghost draws `200`, `400`, `800` or `1600` (stacked two digits over two digits for
   `1600`) at the ghost's position (`func_7DB8`). Eating a bonus item displays its numeric score below the ghost house for
@@ -671,26 +741,30 @@ hi-res renders of the data blocks in `assets/MANIFEST.json`.
 ### 12.1 Style and colour treatment
 
 - **Splash logo (`D_4A7A`):** Blocky two-line "PAC" / "MAN" lettering filling nearly the whole screen, with the C shaped
-  like a right-facing Pac-Man silhouette. Alternating palette bits ($FE/$FF) on 2-pixel horizontal steps create vertical
-  green and orange stripes across the letters.
+  like a right-facing Pac-Man silhouette. Each row is drawn in one colour group and the next row in the other
+  ($FE and $FF switch it), so the letters are filled with thin horizontal stripes of green and orange.
 - **Maze (`D_5DBF`+$1AA):** Thin single-pixel blue outlines drawn from 72 horizontal and 70 vertical segments on even x
   columns with bit 7 set. Dots are crisp 2×2 white squares (`func_6172`); energizers are 4×4-pixel lit white blobs stored
-  in 2-byte × 8-row blocks (`D_61CA`).
+  in 2-byte × 8-row blocks (`D_61CA`). At first the house door is an orange line above a white one: both are
+  drawn in orange, but the lower one lies over the blue top wall of the house, and lit pixels side by side show white (§15.3). A figure changes the colour group of
+  every byte it touches, so a wall beside a violet, white or green ghost can turn from blue to violet until the ghost moves on.
 - **Pac-Man (`D_96E8`, `D_96FA`):** Solid white 10×10-pixel circle and wedge-mouth sprites (stored in 3-byte × 10-row
-  blocks, 7 pre-shifted bit alignments). Adjacent lit bits keep Pac-Man pure white across every horizontal position.
+  blocks, 7 pre-shifted bit alignments). Adjacent lit bits keep Pac-Man white at every horizontal position. When he dies
+  (`func_7EC0`), his mouth faces up and widens over the frames until only an upright sliver is left, and the last frame is a small
+  orange and blue burst.
 - **Ghosts (`D_9E5C`, `D_9E74`):** Because ghosts start on odd x coordinates and step by 2, alternating vertical pixel
   stripes hold a steady NTSC colour: Shadow is orange (`$A472`, palette 1), Speedy is violet (`$A544`, palette 0), Bashful
   is solid white (`$A616`), Pokey is green (`$A472`, palette 0), and frightened ghosts are blue (`$A3A0`, palette 1) flashing
   solid white (`$A616`). Eaten ghosts shrink to two small white eyes (`$A28E`). An unreachable black-and-white sprite set
-  (`D_9E5C` entries 0–5) gives each of the four ghosts a distinct monochrome silhouette instead of colour stripes.
+  (`D_9E5C` entries 0–4) gives each of the four ghosts a distinct monochrome silhouette instead of colour stripes.
 - **Bonus items (`D_6AFE`):** Nine sprites stored in 3-byte × 12-row blocks (lit extents from 5×12 for the key up to 21×12
   for cherries) using both hi-res colour palettes: cherries (orange fruit, green stem), strawberry (orange speckled body,
   green leaves), peach/orange (orange/green striped fruit), apple (orange/blue body with green stem), melon/grapes (green
-  rounded fruit with stem), Galaxian flagship (white/orange/blue vertical ship), bell (white body, orange clapper), key
+  rounded fruit with stem), Galaxian flagship (white/orange/blue vertical ship), bell (white body with orange at the top, the right edge and the clapper), key
   (white/blue notched key), and on rank 23 only, a 13×9-pixel lit text sprite displaying "HAL" over four small box-like
-  digits/glyphs (`$6C8E`).
+  digits/glyphs (`$6C8E`). In colour, fringes turn the letters violet and the glyphs green and white, which hides the word.
 - **Title font (`D_450A`+$49):** Custom 7×9-pixel proportional-looking glyph set with mixed upper- and lower-case letters
-  (glyphs 1 and 2, y and p, drop 2 pixels as descenders in `func_42D0`).
+  (glyphs 1 and 2, y and p, drop 2 pixels as descenders in `func_42D0`). Its one-pixel strokes pick up blue and orange fringes.
 
 ### 12.2 Asset budget
 
@@ -715,18 +789,19 @@ speaker operand in both routines ($C030 ↔ $C020 `TAPEOUT`, `func_6F77`). No so
 Pitch derivations below use the Apple II 6502 clock of 1.022727 MHz:
 - `func_7BAC` plays 4 clicks per delay byte N (`D_0005`), with half-period = 9×N + 11 cycles (inner loop `dey`/`iny`/`dey`/`bne`
   = 9×N - 1 cycles plus `ldy` 3, `bit SPKR` 4, `dex` 2, `bne` 3) and Derived frequency = 1,022,727 / (18×N + 22) Hz.
-- `func_7CF7` plays L clicks per note (N, L) with half-period = 30×N + 11 cycles (inner loop adds three `pha`/`pla`
-  pairs = 21 cycles) and Derived frequency = 1,022,727 / (60×N + 22) Hz.
+- `func_7CF7` plays L clicks per note (N, L) with half-period = 31×N + 11 cycles and Derived frequency = 1,022,727 / (62×N + 22) Hz. The
+  inner loop adds three `pha`/`pla` pairs (21 cycles), and both of its branches jump back across a page boundary, which costs
+  one cycle more each time.
 
 | Sound / tune | Routine & data | Trigger | Stop condition | Pitch / loop parameters (Derived at 1.022727 MHz) |
 |---|---|---|---|---|
-| Opening tune | `func_7D38` → `func_7D0D`, `D_7D3F` | Once per new game, before the first turn (`func_5659`, `D_00F4` = 0) | Ends after 29 note pairs (zero terminator) | Delays 46–87 (~195–368 Hz), lengths 32–160 clicks, 30-unit pause (`func_7D7B`) per note; Derived total ~4.90 s (5,010,992 cycles) |
+| Opening tune | `func_7D38` → `func_7D0D`, `D_7D3F` | Once per new game, before the first turn (`func_5659`, `D_00F4` = 0) | Ends after 29 note pairs (zero terminator) | Delays 46–87 (~356 down to ~189 Hz), lengths 32–160 clicks, 30-unit pause (`func_7D7B`) per note; Derived total ~5.03 s (4,265,628 cycles of clicks, the sum of length × (31×N + 11), + 29 × 30 × 1,014 of pauses) |
 | Eat dot | `func_7BDC` (`@L_7BE3`) | Each dot eaten in active play (`func_7AAC`) | Ends after 2 entries ($30, $1C) | Two 4-click chirps: ~1,154 Hz ($30) then ~1,944 Hz ($1C) |
 | Eat energizer | `func_7C45` (`@L_7C4C`) | Each energizer eaten in active play (`func_7AAC`) | Ends after 4 entries ($40, $40, $40, $30) | Three ~871 Hz tones ($40) rising to ~1,154 Hz ($30) |
 | Eat ghost | `func_7BE6`, `D_7BED` | Each frightened ghost eaten (`func_7DB8`) | Ends after 87 entries | Rising sweep from delay $50 (~700 Hz) down to $10 (~3,299 Hz) |
 | Eat bonus item | `func_7C61`, `D_7C68` | Bonus item eaten (`func_6CB2`) | Ends after 25 entries | Rising 3-step tone from $70 (~502 Hz) through $69 and $60 to $50 (~700 Hz) |
 | Extra life | `func_7C51` | Reaching 10,000 points (`func_7124`) | Ends after 80 repeats of delay $20 | Steady ~1,710 Hz tone (80 × 4 = 320 clicks) |
-| Pac-Man death | `func_7C82`, `D_7C8F` (entries 6 down to 1) | Each of the 6 death animation frames (`func_7EC0`) | Ends after frame 1 sound finishes | Six descending/chirping lists ($7C9D down to $7CE4), ending with high short bursts ($10 down to $03) |
+| Pac-Man death | `func_7C82`, `D_7C8F` (entries 6 down to 1) | Each of the 6 death animation frames (`func_7EC0`) | Ends after frame 1 sound finishes | Six lists in turn, $7C9D up to $7CE4: the first rises in pitch, the next four fall, and the last is a short high burst (delays $20 down to $03) |
 | Unused scene tone | `func_7CF0`, `D_7C9D` | Called only by unreachable `func_858C` (shares data with death frame 6) | Ends after 18 entries ($20 down to $12) | Rising chirp ~1,710 Hz to ~2,956 Hz |
 
 ---
@@ -740,7 +815,7 @@ Full memory maps, soft-switch tables and binary formats live in [ARCHITECTURE.md
 |---|---|
 | Target media | Single 5.25-inch DOS 3.3 disk (volume 100); Applesoft greeting RUNNER runs BNPACMAN (custom DOS abbreviation BN for BRUN) |
 | Program footprint | 27,136 bytes loaded at $1000; 39-byte loader (`RelocateProgram`) copies 113 pages by +$3000 and enters `MainProgramStart` at $4027 |
-| Code inventory | 233 functions (5,420 instructions; 229 matched, 4 low-level helpers unmatched: `func_537C`, `func_591B`, `func_5B58`, `func_8B13`), 54 data blocks, 21 self-modifying operands |
+| Code inventory | 233 functions (5,420 instructions), all matched, 54 data blocks, 21 self-modifying operands |
 | Display | Hi-res page 1 ($2000–$3FFF, 280×192) for play and title; text page 2 ($0800–$0BFF) for setup prompts (reused during play for the four ghosts' direction lists) |
 | Timing | No hardware timer or VBL sync; software delay loops (`func_6CE8`, `func_7BAC`, `func_7CF7`) and main-loop pass counters (`D_0059`, `D_0080`) |
 | Input | Keyboard (`KBD`/`KBDSTRB`, Monitor `RDKEY`/`GETLN1`), analog joystick (`PTRIG`, `PADDL0`, `PADDL1`), and 4-state `AN0`–`AN2`/`BUTN0` switch reader (`func_6FD0`) |
@@ -760,14 +835,16 @@ subtle behaviours a port should preserve, and offers an inferred design assessme
 |---|---|
 | Title screen pairs **Shadow / Inky** (Ghost 1) and **Bashful / Blinky** (Ghost 3) (`D_434F`, `ResetHandler`) | Ghost 1 (orange, outside house) is labelled Shadow / Inky and Ghost 3 (white, inside house) is labelled Bashful / Blinky — swapping the traditional arcade nicknames Blinky and Inky between Shadow and Bashful |
 | `NormalOrCustomizedKeyboard`: "NORMAL OR CUSTOMIZED KEYBOARD (N/C)?" (`D_4A01`) | Checks only for C ($C3); pressing **any** key other than C accepts the normal defaults without validating for N |
-| `RankOrCartoonNumber`: "RANK OR CARTOON?" / "RANK NUMBER? (1-21)" / "CARTOON NUMBER? (1-3)" (`D_41DC`) | Any input whose first byte is not C enters rank selection; inside cartoon selection, 1 plays Cartoon 1, 2 plays Cartoon 2, and **any other character** plays Cartoon 3; inside rank selection, typing a single "0" is rejected, but typing two digits "00" passes the `< 22` check and patches the starting rank to 0 (reading index 0 of all rank tables, including bonus sprite address `$0000` with table duration 0, which wraps on decrement to 65,536 ticks) |
-| `BlackWhiteOrColor`: "BLACK & WHITE OR COLOR? (B / C)" (`D_4886`) | The prompt and full black-and-white rendering path (`D_5DBF` B&W walls, `D_9E5C` B&W ghost sprites, `D_001D` = 0) are implemented, but `func_4821` jumps directly over `BlackWhiteOrColor` to `ChooseKeyboardJoystickMode`, locking the game into colour mode (`D_001D` = 1) |
+| `RankOrCartoonNumber`: "RANK OR CARTOON?" / "RANK NUMBER? (1-21)" / "CARTOON NUMBER? (1-3)" (`D_41DC`) | Any input whose first byte is not C enters rank selection; inside cartoon selection, 1 plays Cartoon 1, 2 plays Cartoon 2, and **any other character** plays Cartoon 3; inside rank selection, typing a single "0" is rejected, but typing two digits "00" passes the `< 22` check and patches the starting rank to 0 (reading index 0 of all rank tables, including bonus sprite address `$0000` with table duration 0, which wraps on decrement to 65,536 ticks). §15.3, item 7, gives the rest of rank 0 |
+| `BlackWhiteOrColor`: "BLACK & WHITE OR COLOR? (B / C)" (`D_4886`) | The prompt and full black-and-white rendering path (`D_5DBF` B&W walls, `D_9E5C` B&W ghost sprites, `D_001D` = 0) are implemented, but `ToChooseKeyboardJoystickMode` jumps directly over `BlackWhiteOrColor` to `ChooseKeyboardJoystickMode`, locking the game into colour mode (`D_001D` = 1) |
+| `HowManyPlayers`: "OR <SPACE> TO GO BACK TO DEMO." (`D_427C`) | Space does not resume the demo: it jumps to `ResetHandler`, which shows the splash, the title page and the chase again before a new demo starts, about 22 s later (Derived: 12.0 s to the chase and 10.0 s of chase, counted on a processor model) |
 
 ### 15.2 Content that exists but is not used
 
-- **Black-and-white display mode (`BlackWhiteOrColor`, `D_4886`, B&W tables):** Unreachable because `func_4821` jumps past
+- **Black-and-white display mode (`BlackWhiteOrColor`, `D_4886`, B&W tables):** Unreachable because `ToChooseKeyboardJoystickMode` jumps past
   `BlackWhiteOrColor` (`src/code_4821.s`). Leaves unused the B&W prompt text (`D_4886`), the 142-line B&W wall table
-  (`D_5DBF` first 426 bytes), and the 6 distinct monochrome ghost sprites (`D_9E5C` entries 0–5).
+  (`D_5DBF` first 426 bytes), and five monochrome ghost pictures, one frightened and one for each ghost (`D_9E5C` entries 0–4; entry 5 is the pair of
+  eyes that the colour game draws as well).
 - **Fourth intermission cartoon (`func_858C`, `func_7CF0`, `func_8173`):** Unreachable (`func_8155` dispatches only to
   Cartoons 1–3). Draws an empty crossroads of eight blue wall lines with Pac-Man at the centre ($81, $57) and all four
   ghosts closing in from north, south, west and east; when they reach 20 pixels away, Pac-Man draws a short 3–4 pixel bar
@@ -778,8 +855,9 @@ subtle behaviours a port should preserve, and offers an inferred design assessme
 - **Collision grace / near-miss routine (`func_8B83`):** Bypassed by `jmp func_8B9D` at the end of `func_8B34`
   (`src/code_8A7D.s`). Would have checked `D_0067` and `D_001F` (every 64 Pac-Man steps, or 251 if frightened) to grant a
   4-call grace window (`D_0067` = 4) before settling a catch.
-- **Unused helper routines:** `func_4854` (Monitor `VTABZ` page-2 wrapper) and `func_591B`'s pixel-clearing code (only its
-  trailing bitmask table at `func_591B`+$A is read by `func_5913`).
+- **Unused helper routines:** `func_4854` (which sets the text row through the Monitor's `VTABZ`) and the code of `func_591B`,
+  which would clear one pixel and is called by nothing. `func_5913` reads the first of the two mask tables behind that code; the
+  second, the clearing masks, has no other reader.
 - **Unread copyright block (`D_4064`):** 224 bytes at $4064 containing a high-bit ASCII 1983 Atari, Inc. copyright and
   all-rights-reserved notice followed by 9 trailing bytes; no traced instruction reads it.
 - **Unused 64-byte direction table (`D_6DEE`+$4B to +$8A):** 64 bytes of values 0–3 immediately following the frightened
@@ -788,19 +866,25 @@ subtle behaviours a port should preserve, and offers an inferred design assessme
   logo line table; never read by `func_5260`. (Two other candidate ASCII runs inside `D_5DBF` at $5EE6 and $6090 are active
   maze wall coordinate triples, not text.)
 
+- **Small unread values:** the last two bytes of each 8-byte junction record in `D_760A`, and the last two entries of the
+  bonus-value table `D_6CD4`, which `func_6CB2` reads only up to rank 15.
+
 ### 15.3 Behaviours worth knowing
 
 A faithful port should preserve these non-obvious rules found in the matched source:
 
-1. **Rank 15 anomalous frightened timer (`D_6DEE`):** Rank 15's entry is $FFFF (65,535 ghost moves — over 186× rank 1's
-   352), likely a sentinel meant to disable frightened mode that `func_8763` instead counts down normally. Eating a
-   frightened ghost while the remaining count is ≥ $FFF0 adds $0010 (`D_6DEE`+$2B) and wraps the 16-bit counter past 0,
+1. **Rank 15 anomalous frightened timer (`D_6DEE`):** Rank 15's entry is $FFFF (65,535 ghost moves — 186 times rank 1's
+   352), which `func_8763` counts down like any other value. That would last about 649 s (Derived, §10.3), so on this rank an
+   energizer leaves a ghost frightened until it is eaten or the turn or rank ends. From about 34 s after the energizer on, the
+   mode timer runs out again and again and reverses the ghosts while they are still frightened. Whether $FFFF was meant to switch
+   frightened mode off is not recorded (§16). Eating a frightened ghost while the remaining count is ≥ $FFF0 adds $0010 (`D_6DEE`+$2B) and wraps the 16-bit counter past 0,
    ending frightened mode almost immediately.
 2. **Frightened ghosts are deterministic, not random (`func_8C50`):** Frightened ghosts route toward their four fixed
    scatter corners (`D_8CB4`) using the same junction routines as scatter mode.
 3. **Eating a ghost extends frightened time and advances eyes (`func_8B9D`, `func_7DB8`, `func_805D`):** Each eaten ghost
    adds 16–48 moves to `D_00E1`/`D_00E2`, and during the score-popup freeze, any already-eaten eyes continue stepping
-   toward the ghost house (12 steps per popup).
+   toward the ghost house (12 steps per popup). Each of those steps also takes 1 from the frightened count. From rank 8 on, where
+   a ghost adds only 16 moves, eating one while two pairs of eyes are out shortens the frightened time.
 4. **Demo mode ignores maze completion (`func_7AAC`):** While `D_00E8` ≠ 0, `func_7AAC` decrements `D_0056` without testing
    for zero, so the demo cannot advance ranks even if it cleared the board.
 5. **Esc resume key is consumed as input (`func_6F77`):** Pressing a direction key to unpause immediately registers that
@@ -811,9 +895,20 @@ A faithful port should preserve these non-obvious rules found in the matched sou
 7. **Rank byte wrap at 256 (`func_6CF4`):** Clearing rank 255 wraps `D_0055` to 0; rank 0 indexes slot 0 of `D_6AFE`
    (sprite address $0000, table duration 0). Because `func_6A7C` decrements the 16-bit timer before checking for zero,
    duration 0 wraps to $FFFF and keeps the garbage zero-page sprite on screen for 65,536 Pac-Man delay expiries unless
-   eaten.
+   eaten, for 0 points. The other zeros of rank 0 wrap in the same way: an energizer frightens the ghosts for 65,536 shared moves,
+   and the three ghosts in the house wait 256 moves each, so the first leaves after about 12 s (Derived: counted on a processor
+   model).
 8. **Per-ghost speed asymmetry (`func_8763`):** On corridors where bit 1 of the perpendicular coordinate is 0, Ghosts 3 and
    4 receive +1 delay while Ghosts 1 and 2 receive +0.
+9. **The house door changes colour (`func_8A7D`, `func_8988`):** The door is orange when a turn starts. A ghost that leaves the
+   house has it redrawn with the byte that the last drawn figure left in `D_001E`: orange after Pac-Man ($80), green after a
+   ghost ($00 or $01), orange with stray pixels after a pair of eyes ($A5, item 6). The $01 of Ghost 1 and of a frightened ghost
+   also adds one stray pixel to each byte of the door. So the door turns green and back during play.
+10. **The chosen starting rank persists (`RankOrCartoonNumber`, `func_54D4`):** The number is written into an instruction of
+    `func_54D4`. Every later new game starts at that rank until another is chosen or the program is loaded again. The sound
+    switch and the customized keys persist the same way.
+11. **Nothing is random:** no routine reads a random number or a clock. The same inputs at the same passes give the same game,
+    which is why the demo repeats (§4.4).
 
 ### 15.4 Strengths and follow-up opportunities (Inferred)
 
@@ -823,8 +918,8 @@ A faithful port should preserve these non-obvious rules found in the matched sou
   hi-res colour fringing cleanly without runtime bit-shifting for the five main actors.
 - **What a follow-up would address:** Restoring the bypassed `BlackWhiteOrColor` prompt (or offering a toggle key) would
   make the already-completed monochrome art accessible to monochrome monitor users; fixing Rank 15's $FFFF frightened entry
-  and validating two-digit "00" in `RankOrCartoonNumber` would remove two clear table bugs; and completing the remaining
-  four unmatched utility functions will close full source matching.
+  and refusing "00" in `RankOrCartoonNumber` would remove two traps for the player; and pacing the main loop by a clock would
+  stop Pac-Man from slowing down at rank 15.
 
 ---
 
@@ -840,9 +935,11 @@ A faithful port should preserve these non-obvious rules found in the matched sou
 3. **Why were `BlackWhiteOrColor`, `func_5695`, `func_858C` and `func_8B83` left bypassed in the shipped binary?** Each is
    complete enough to run (`BlackWhiteOrColor` and `func_858C` include dedicated data blocks), and knowing whether they
    were cut for QA, memory or release timing cannot be determined from the disk.
-4. **Do the remaining four unmatched helpers (`func_537C`, `func_591B`, `func_5B58`, `func_8B13`) hide any subtle edge
-   cases?** Their call sites and original bytes are accounted for, but matching them into `src/` is needed before this
-   document can move from Draft to Final.
+4. **Is rank 15's frightened time of $FFFF a mistake?** Ranks 14 and 16 have 64 and 176. The value could be a typing error, a
+   marker for "no frightened mode" that the code never tests, or a deliberate reward. A port has to decide whether to keep it.
+5. **Why do ten junctions give one ghost a routine of its own?** What each routine returns is known (§6.3). Whether the author
+   meant to separate the ghosts, to give each a character, or to repair a bad path is not recorded, and it matters to anyone who
+   wants to replace the 48 routines with one rule.
 
 ---
 

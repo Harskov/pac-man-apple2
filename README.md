@@ -36,10 +36,10 @@ with AI assistance, and accepted only when the pinned toolchain rebuilt it to ma
 | M4 Core | done | 212/212 core functions matched; FORMATS.md present |
 | M5 Gameplay | done | 0/0 gameplay functions matched (no function carries the label) |
 | M6 Complete | done | 233/233 game functions matched; check ok=True |
-| M7 Documented | done | docs.py check ok on the tree as it stands; last recorded ok=True (2026-12-20T06:20:14Z) |
+| M7 Documented | done | docs.py check ok on the tree as it stands; last recorded ok=True (2026-12-20T06:50:12Z) |
 | M8 Behaviour-verified | not required | last behaviour compare ok=None at never |
 | M9 Reverse-engineered | done | names without checked evidence: 0; matches since the last name pass: 0; named types with two layouts: 0 |
-| M10 Designed | current | GAME-DESIGN-DOCUMENT.md Draft; gdd.py check ok=True; written at 229 of 233 game functions matched; last name pass 2026-12-18T02:42:44Z; now 233 of 233 game functions matched; last name pass 2026-12-20T06:24:25Z; former names: 2 |
+| M10 Designed | done | GAME-DESIGN-DOCUMENT.md Final; gdd.py check ok=True; coverage current |
 
 The milestones and why they come in this order: [ROADMAP.md](ROADMAP.md).
 
