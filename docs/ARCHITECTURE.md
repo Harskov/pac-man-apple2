@@ -29,12 +29,12 @@ and each ghost he reaches doubles the points value D_0068 (2, 4, 8, 16, in hundr
 
 When D_0068 reaches $32, `func_4689` sets D_00E8 and starts the demonstration game at `func_5303`. In this game Pac-Man
 takes his moves from the list at D_47DA (`func_7861` reads one byte through gPointer_1B at each junction) instead of from
-the player. While D_00E8 is set, no sound plays and no points are scored, and "GAME OVER" stays on the screen
+the player. While D_00E8 is set, the play makes no sound and scores no points, and "GAME OVER" stays on the screen
 (`func_5850`, `func_58B3`). Space, read by `func_6F77`, jumps through `ToHowManyPlayers` to `HowManyPlayers`.
 
 `HowManyPlayers` (`src/code_4217.s`) asks "HOW MANY PLAYERS? (1 - 5)". Return then starts a game at `func_52FC`, and Space
 goes back to the demonstration. Ctrl-V followed by Ctrl-C opens `RankOrCartoonNumber`. That question sets the starting rank
-(1-21) by writing it into an operand of `func_54D4`, or shows one of the three cartoons.
+(1-21, or 0 when "00" is typed) by writing it into an operand of `func_54D4`, or shows one of the three cartoons.
 
 ## The main loop
 

@@ -4,7 +4,7 @@ The game's own words come from its strings; the others name what the code does, 
 
 | Term | Meaning | Evidence |
 |---|---|---|
-| rank | the level number, D_0055; 1 at the start (or 1-21 chosen), plus 1 when a maze is cleared; the speed, bonus and frightened-time tables are read by it | the string "RANK NUMBER? (1-21)"; `func_6CF4`, `func_6D1E` |
+| rank | the level number, D_0055; 1 at the start (or 1-21 chosen, or 0 typed as 00), plus 1 when a maze is cleared; the speed, bonus and frightened-time tables are read by it | the string "RANK NUMBER? (1-21)"; `func_6CF4`, `func_6D1E` |
 | cartoon | a short scene shown between ranks, three in all | the string "CARTOON NUMBER? (1-3)"; `func_8155` |
 | demo | the demonstration game the title page plays, with Pac-Man's moves read from D_47DA; D_00E8 is set during it | the string "OR <SPACE> TO GO BACK TO DEMO."; `func_4689`, `func_7861` |
 | Points | the word drawn after the dot's and energizer's values on the title page | the picture D_450A; `func_44F1` |
