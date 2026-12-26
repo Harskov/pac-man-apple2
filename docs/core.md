@@ -64,7 +64,7 @@ D_8CB4+$A, which has one byte for each junction and ghost, and the routine's add
 The target is Pac-Man's position. While the ghost is frightened or D_00E9 is set, the target is the ghost's own point near
 a corner of the maze, from the first words of D_8CB4: x $C9, row $19 for ghost 1, x $51, row $19 for ghost 2, x $51,
 row $87 for ghost 3 and x $C9, row $87 for ghost 4. `func_808C` switches D_00E9 on a timer (1 for $8C counts, then 0
-for $258) and reverses every ghost at each switch (`func_80C1`). Eyes take their way home from the table at
+for $258) and reverses every ghost outside the house at each switch (`func_80C1`). Eyes take their way home from the table at
 D_9E74+$4EC. Inside the house `func_8988` moves the ghost along fixed points to the door at x $8B, row $47.
 
 `func_88A2` draws a ghost from the pointer table at D_9E5C: its own picture, the frightened one, or the eyes. Near the end
@@ -83,7 +83,7 @@ leading zeros. Eating ghosts after one energizer scores 200, 400, 800 and 1600 (
 `func_7124` gives one extra life at 10,000 points, once, and the flag is bit 7 of D_0058. The low bits of D_0058 count the
 lives, three at the start. `func_56CF` draws the spare ones.
 
-The bonus item appears under the ghost house after 64 dots, then after each further 96 (`func_6A7C`, D_0057). Its picture
+The bonus item appears under the ghost house after 64 dots and energizers, then after each further 96 (`func_6A7C`, D_0057). Its picture
 and its time come from the 4-byte table at D_6AFE by rank, at most 26. Its value is the rank's entry of D_6CD4, at most 15,
 in hundreds: 100, 300, 500, 500, 700, 700, 1000, 1000, 2000, 2000, 3000, 3000 and 5000 from rank 13 on. `func_79CD`
 eats it, `func_6CB2` scores it, and `func_6F13` draws the rank's item in the bottom line.
