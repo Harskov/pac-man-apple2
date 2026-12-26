@@ -1,4 +1,15 @@
-; @reference func_803F
+; moves the position in D_000C and D_0010 5 pixels right and 4 down, the reverse of func_7DA9
+; nothing in the program calls it
+func_803F:
+        clc
+        lda     D_000C
+        adc     #$05
+        sta     D_000C
+        clc
+        lda     D_0010
+        adc     #$04
+        sta     D_0010
+        rts
 func_804E:
         clc
         lda     D_000C

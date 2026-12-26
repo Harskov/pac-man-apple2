@@ -42,11 +42,11 @@
   {
    "id": "unlabelled",
    "measures": {
-    "fuzzy_match_percent": 0.0,
-    "matched_code": 0,
-    "matched_code_percent": 0.0,
-    "matched_functions": 0,
-    "matched_functions_percent": 0.0,
+    "fuzzy_match_percent": 100.0,
+    "matched_code": 15,
+    "matched_code_percent": 100.0,
+    "matched_functions": 1,
+    "matched_functions_percent": 100.0,
     "total_code": 15,
     "total_functions": 1
    },
@@ -54,12 +54,12 @@
   }
  ],
  "measures": {
-  "complete_units": 43,
-  "fuzzy_match_percent": 99.87,
-  "matched_code": 11111,
-  "matched_code_percent": 99.87,
-  "matched_functions": 233,
-  "matched_functions_percent": 99.57,
+  "complete_units": 44,
+  "fuzzy_match_percent": 100.0,
+  "matched_code": 11126,
+  "matched_code_percent": 100.0,
+  "matched_functions": 234,
+  "matched_functions_percent": 100.0,
   "total_code": 11126,
   "total_functions": 234,
   "total_units": 44
@@ -1715,24 +1715,24 @@
      "size": 11
     },
     {
-     "fuzzy_match_percent": 0.0,
+     "fuzzy_match_percent": 100.0,
      "name": "func_803F",
      "size": 15
     }
    ],
    "measures": {
-    "complete_units": 0,
-    "fuzzy_match_percent": 93.24,
-    "matched_code": 207,
-    "matched_code_percent": 93.24,
-    "matched_functions": 7,
-    "matched_functions_percent": 87.5,
+    "complete_units": 1,
+    "fuzzy_match_percent": 100.0,
+    "matched_code": 222,
+    "matched_code_percent": 100.0,
+    "matched_functions": 8,
+    "matched_functions_percent": 100.0,
     "total_code": 222,
     "total_functions": 8,
     "total_units": 1
    },
    "metadata": {
-    "complete": false,
+    "complete": true,
     "module_name": "code_803F",
     "progress_categories": [
      "core",
