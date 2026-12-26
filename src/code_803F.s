@@ -1,3 +1,4 @@
+; @reference func_803F
 func_804E:
         clc
         lda     D_000C

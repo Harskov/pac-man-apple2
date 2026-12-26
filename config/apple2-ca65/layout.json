@@ -1462,18 +1462,23 @@
       "segment": 1,
       "name": "D_7F13",
       "start": 32531,
-      "end": 32846,
+      "end": 32831,
       "block": "bytes",
       "file": "src/data/D_7F13.s"
     },
     {
       "kind": "code",
       "segment": 1,
-      "unit": "code_804E",
-      "file": "src/code_804E.s",
-      "start": 32846,
+      "unit": "code_803F",
+      "file": "src/code_803F.s",
+      "start": 32831,
       "end": 33053,
       "functions": [
+        {
+          "name": "func_803F",
+          "addr": 32831,
+          "size": 15
+        },
         {
           "name": "func_804E",
           "addr": 32846,

@@ -28,6 +28,11 @@
       "at": "2026-12-15T22:57:47Z"
     },
     {
+      "addr": "0x803F",
+      "why": "unreached: 15 bytes ($803F-$804D) after the last picture of D_7F13 and right before func_804E; decodes from its first byte as 9 instructions ending in rts with no byte left over, has no branch, and reads and writes D_000C and D_0010, adding 5 and 4: the reverse of func_7DA9, which subtracts them, in the form of func_804E, which adds 4 and 4; no jsr, jmp or table word names it",
+      "at": "2026-12-26T07:19:01Z"
+    },
+    {
       "addr": "0x858C",
       "why": "code nothing in the program calls: $858C-$86E9 decodes to one routine ending in rts, and its calls go to routines the game uses elsewhere (func_6F46, func_6F2F, func_8180, func_8189, func_7D80, func_699E, func_86FC, func_8712), as those of the three routines func_8155 jumps to ($81AE, $83D0, $8486); func_8155 does not jump to this one",
       "at": "2026-12-15T22:57:46Z"

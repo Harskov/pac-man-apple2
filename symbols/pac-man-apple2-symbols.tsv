@@ -135,13 +135,13 @@ func_7DB8	code_7D7B	function	matched	core	called from func_467C, func_8B9D; it r
 func_7E1F	code_7D7B	function	matched	core	called from func_7DB8, func_7EC0, func_8486; it reaches no soft switch and no ROM routine
 func_7E4F	code_7D7B	function	matched	core	called from func_7E1F; it reaches no soft switch and no ROM routine
 func_7EC0	code_7EC0	function	matched	core	called from func_8B9D; it reaches no soft switch and no ROM routine
-func_804E	code_804E	function	matched	core	called from func_7E1F; it reaches no soft switch and no ROM routine
-func_805D	code_804E	function	matched	core	called from func_7DB8; it reaches no soft switch and no ROM routine
-func_808C	code_804E	function	matched	core	called from func_7861; it reaches no soft switch and no ROM routine
-func_80C1	code_804E	function	matched	core	called from func_6D60, func_808C; it reaches no soft switch and no ROM routine
-func_80E3	code_804E	function	matched	core	called from func_5850, func_58B3, func_6EC3; it reaches no soft switch and no ROM routine
-func_8107	code_804E	function	matched	core	called from func_80E3; it reaches no soft switch and no ROM routine
-func_8112	code_804E	function	matched	core	called from func_80E3; it reaches no soft switch and no ROM routine
+func_804E	code_803F	function	matched	core	called from func_7E1F; it reaches no soft switch and no ROM routine
+func_805D	code_803F	function	matched	core	called from func_7DB8; it reaches no soft switch and no ROM routine
+func_808C	code_803F	function	matched	core	called from func_7861; it reaches no soft switch and no ROM routine
+func_80C1	code_803F	function	matched	core	called from func_6D60, func_808C; it reaches no soft switch and no ROM routine
+func_80E3	code_803F	function	matched	core	called from func_5850, func_58B3, func_6EC3; it reaches no soft switch and no ROM routine
+func_8107	code_803F	function	matched	core	called from func_80E3; it reaches no soft switch and no ROM routine
+func_8112	code_803F	function	matched	core	called from func_80E3; it reaches no soft switch and no ROM routine
 func_8155	code_8155	function	matched	core	called from RankOrCartoonNumber, func_6CF4; it reaches no soft switch and no ROM routine
 func_8180	code_8155	function	matched	core	called from func_83D0, func_8486, func_858C; it reaches no soft switch and no ROM routine
 func_8189	code_8155	function	matched	core	called from func_81AE, func_83D0, func_8486; it reaches no soft switch and no ROM routine
@@ -232,3 +232,4 @@ func_5695	code_5659	function	matched	core	reached by the trace; it reaches no so
 func_56C3	code_5659	function	matched	core	called from func_5695; it reaches no soft switch and no ROM routine
 func_591B	code_5913	function	matched	core	reached by the trace; it reaches no soft switch and no ROM routine
 func_8B83	code_8A7D	function	matched	core	reached by the trace; it reaches no soft switch and no ROM routine
+func_803F	code_803F	function	asm		
