@@ -17,12 +17,12 @@
    "id": "core",
    "measures": {
     "fuzzy_match_percent": 100.0,
-    "matched_code": 9687,
+    "matched_code": 9702,
     "matched_code_percent": 100.0,
-    "matched_functions": 212,
+    "matched_functions": 213,
     "matched_functions_percent": 100.0,
-    "total_code": 9687,
-    "total_functions": 212
+    "total_code": 9702,
+    "total_functions": 213
    },
    "name": "core"
   },
@@ -38,19 +38,6 @@
     "total_functions": 19
    },
    "name": "platform"
-  },
-  {
-   "id": "unlabelled",
-   "measures": {
-    "fuzzy_match_percent": 100.0,
-    "matched_code": 15,
-    "matched_code_percent": 100.0,
-    "matched_functions": 1,
-    "matched_functions_percent": 100.0,
-    "total_code": 15,
-    "total_functions": 1
-   },
-   "name": "unlabelled"
   }
  ],
  "measures": {
@@ -1735,8 +1722,7 @@
     "complete": true,
     "module_name": "code_803F",
     "progress_categories": [
-     "core",
-     "unlabelled"
+     "core"
     ],
     "source_path": "src/code_803F.s"
    },

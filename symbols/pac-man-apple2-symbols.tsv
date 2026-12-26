@@ -232,4 +232,4 @@ func_5695	code_5659	function	matched	core	reached by the trace; it reaches no so
 func_56C3	code_5659	function	matched	core	called from func_5695; it reaches no soft switch and no ROM routine
 func_591B	code_5913	function	matched	core	reached by the trace; it reaches no soft switch and no ROM routine
 func_8B83	code_8A7D	function	matched	core	reached by the trace; it reaches no soft switch and no ROM routine
-func_803F	code_803F	function	matched		
+func_803F	code_803F	function	matched	core	reached by the trace; it reaches no soft switch and no ROM routine
