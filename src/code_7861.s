@@ -1,6 +1,6 @@
 ; Counts down the delay at $59 and returns until it reaches zero. Then it reloads the delay from a table,
-; takes the next direction (D_0062) from the junction record at gPointer_16 when Pac-Man stands on a junction,
-; and moves his position (D_0060, D_0061) by 2.
+; takes the wanted direction (D_0063) as his direction (D_0062) where the junction record at gPointer_16 allows it,
+; or between junctions when it is the opposite one, and moves his position (D_0060, D_0061) by 2.
 func_7861:
         lda     D_00F5
         bne     @L_7868
@@ -308,7 +308,7 @@ func_7A5F:
         lda     (gPointer_16),y
         beq     func_7A1E
         jmp     func_7AAC
-; points gPointer_16 at column D_006B of row D_006A in the maze table at D_61CA+$70, 32 bytes a row
+; points gPointer_16 at row D_006B of column D_006A in the maze table at D_61CA+$70, 32 bytes a column
 func_7A6B:
         lda     #>(D_61CA+$70)
         sta     gPointerHi_17

@@ -1,6 +1,6 @@
 ; ORs eight rows of two pattern bytes into the screen through (gPointer_12), from the table whose
 ; address func_61B6 or func_7159 stores in both operands; D_0003, times 16, picks the entry.
-; Probably a sprite or tile draw (not confirmed).
+; It draws an energizer for func_61B6 and a digit for func_7159.
 func_693A:
         lda     #$F8
         sta     D_0018

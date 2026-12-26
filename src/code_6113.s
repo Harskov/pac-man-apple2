@@ -1,6 +1,6 @@
-; Walks the table at D_61CA+$70 ($623A), 32 bytes a row, 27 rows, and reads entries 1 to 30 of each row.
+; Walks the table at D_61CA+$70 ($623A), 32 bytes for each of 27 columns of cells, and reads entries 1 to 30 of each.
 ; A nonzero entry with bit 0 set calls func_6172 at the cell's coordinates (D_000E, D_0011).
-; Any other nonzero entry calls func_61B6 one step lower in both. Both coordinates step by 6.
+; Any other nonzero entry calls func_61B6 one pixel further left and up. Both coordinates step by 6.
 func_6113:
         lda     #<(D_61CA+$70)
         sta     gPointer_16
@@ -43,7 +43,7 @@ func_6113:
         lda     D_0019
         cmp     #$1F
         bcc     @L_6127
-; the loop leaves the carry set, so this adds 32: the next row of the table
+; the loop leaves the carry set, so this adds 32: the next column of cells
         lda     gPointer_16
         adc     #$1F
         sta     gPointer_16
@@ -58,7 +58,7 @@ func_6113:
         bcc     @L_611F
         rts
 ; ORs a two-pixel mask from the table below into two screen rows at D_000C/D_0010; D_0003,
-; doubled, picks the mask for the pixel position. Probably a dot of the maze.
+; doubled, picks the mask for the pixel position. It draws a dot of the maze.
 func_6172:
         jsr     func_5933
         asl     D_0003

@@ -89,7 +89,7 @@ func_7DB8:
         jsr     func_7D80
         jmp     func_79A4
 ; copies 30 bytes from the table at (gPointer_16) into the buffer at D_7E70, runs func_7E4F once per count in D_0003,
-; then calls func_6A20 with the buffer address minus that count
+; then calls func_6A20 with the buffer address minus the offset func_780A gives, which func_6A20 adds again
 func_7E1F:
         jsr     func_7DA9
         jsr     func_5933

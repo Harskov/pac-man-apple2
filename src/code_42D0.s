@@ -1,6 +1,6 @@
-; Draws a string of glyphs from the record at (gPointer_14),y: the first byte is a
-; length (counted up to zero), the second the row, then one glyph code a byte until a
-; byte with bit 7 set. Leaves Y past the record's end in D_000B.
+; Draws a string of glyphs from the record at (gPointer_14),y: the first byte is the
+; byte column, which steps by 1 after each glyph, the second the row, then one glyph code
+; a byte until a byte with bit 7 set. Leaves the offset past the record in D_000B.
 func_42D0:
         lda     (gPointer_14),y
         sta     D_0004

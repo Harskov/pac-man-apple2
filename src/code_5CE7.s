@@ -12,7 +12,7 @@ func_5CF0:
         sta     D_000F
 ; Steps X (0-6) and Y one or two places per pass through func_5CE7, and counts
 ; the 16-bit D_000C/D_000D up to D_000E/D_000F. Each pass clears bit 7 of the byte
-; at (gPointer_12),y and ORs in D_001E. Probably a hi-res line; D_001D picks the step.
+; at (gPointer_12),y and ORs in D_001E. It draws a horizontal line; D_001D picks the step.
 func_5CF6:
         jsr     func_5B58
         jsr     func_5933

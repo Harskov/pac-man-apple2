@@ -1,6 +1,6 @@
 ; Clears the byte at (gPointer_16),y and counts it off in D_0056 (and in D_0057 while D_00E8 is zero).
 ; While D_00E8 is zero, a byte of 2 or more adds 50 in decimal to the three-byte number at D_0052, and a byte of 0 or 1 adds 10
-; and plays the tone at $7BE3. Probably eating a dot or an energizer; when D_0056 reaches zero it jumps to func_6CF4.
+; and plays the tone at $7BE3. The byte is a dot (1) or an energizer (2); when D_0056 reaches zero it jumps to func_6CF4.
 func_7AAC:
         clc
         jsr     func_6D1E

@@ -52,7 +52,7 @@ func_8189:
         rts
 ; Calls func_8189 to set the start positions, then moves D_0060 left 2 every 32 turns and D_0070 left 2 every 29 turns until D_0060 is below $21.
 ; Then waits 8 delays of func_6CE8, puts D_0060 at 0 and D_0070 at $38, and moves them right 2 every 6 and 7 turns until D_0060 reaches $A0.
-; Probably an intermission scene: func_8155 jumps here when D_0055 is 2; func_8259 draws the image at D_0060 on the way back.
+; This is the first cartoon: func_8155 jumps here when D_0055 is 2; func_8259 draws the image at D_0060 on the way back.
 func_81AE:
         jsr     func_6F46
         jsr     func_6F2F
